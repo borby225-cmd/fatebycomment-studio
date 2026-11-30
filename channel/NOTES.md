@@ -22,5 +22,8 @@
 
 ## Episodes
 - Comment FC ep01 "Money or minutes?": rendered 2026-11-30 (series/comment-fc/ep01, renders/comment-fc-ep01.mp4).
-  YouTube PRIVATE review upload: hZaV6YdIjC8. Not public. Instagram: not posted.
+  PUBLISHED 2026-11-30 with owner approval.
+  YouTube: https://www.youtube.com/watch?v=hZaV6YdIjC8 (public)
+  Instagram: https://www.instagram.com/reel/DgXQwr2tvt1/ (media id 17884542828632193), posted 11:09 UTC
+  Vote closes 24h after posting: 2026-12-01 11:09 UTC.
 - Old test video sbSqSFTQiSM still on the channel (private): delete failed twice on YouTube quota; retry.
