@@ -1,7 +1,8 @@
 # Comment FC, Episode 1: "Money or minutes?"
 
 Hook: "Pick wrong and Leo's career is over." (hookscore 83 STRONG on the full hook line; formula: Binary Cliffhanger)
-Length: ~38.5s at 165 wpm. Humanizer: 81.1 PASS. Loop: last line "Pick wrong." echoes the hook.
+Length: ~37.8s at 165 wpm. Humanizer: 81.1 PASS. Loop: last line "...decides Leo's career." echoes "Leo's career" from the hook.
+"Pick wrong." was cut as a closing line: on its own it reads as an instruction to choose badly.
 
 ## Voiceover
 ```
@@ -18,8 +19,7 @@ Nine hundred a week, and a debut on Saturday.
 Against Harbour City.
 His mum asks what he actually wants, and Leo, who has never chosen anything, says he'll check the comments.
 So. Money or minutes?
-Most liked comment decides episode two.
-Pick wrong.
+Most liked comment decides Leo's career.
 ```
 
 ## On-screen cards (6 words max, inside the 1080x1920 safe zone: y 230-1440, right 230px clear)
