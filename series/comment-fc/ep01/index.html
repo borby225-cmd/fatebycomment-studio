@@ -1,0 +1,199 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Comment FC ep01</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="timeline.js"></script>
+<script>
+// Comment FC ep01: a 180x320 indexed framebuffer, scaled x6 to 1080x1920.
+const W=180,H=320,S=6;
+const cv=document.getElementById('c'),cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;
+const sm=document.createElement('canvas');sm.width=W;sm.height=H;const sx=sm.getContext('2d');
+const img=sx.createImageData(W,H);
+const fb=new Uint8Array(W*H), fb2=new Uint8Array(W*H);
+// ENDESGA-32 (free palette) + index 32: Leo's gold boot, protected from every palette effect.
+const PAL=['be4a2f','d77643','ead4aa','e4a672','b86f50','733e39','3e2731','a22633','e43b44','f77622','feae34','fee761','63c74d','3e8948','265c42','193c3e','124e89','0099db','2ce8f5','ffffff','c0cbdc','8b9bb4','5a6988','3a4466','262b44','181425','ff0044','68386c','b55088','f6757a','e8b796','c28569','ffc23a'].map(h=>[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]);
+const GOLD=32,INK=25;
+function nearest(r,g,b,limit){let bi=0,bd=1e9;for(let i=0;i<32;i++){if(limit&&!limit.includes(i))continue;const p=PAL[i];const d=(p[0]-r)**2*0.3+(p[1]-g)**2*0.59+(p[2]-b)**2*0.11;if(d<bd){bd=d;bi=i}}return bi}
+function makeLut(f){const l=new Uint8Array(33);for(let i=0;i<32;i++){const[r,g,b]=f(PAL[i]);l[i]=nearest(r,g,b)}l[GOLD]=GOLD;return l}
+const LUT={id:makeLut(p=>p),
+ night:makeLut(([r,g,b])=>[r*0.42,g*0.5,b*0.85+18]),
+ dawn:makeLut(([r,g,b])=>[r*0.75+20,g*0.65+8,b*0.7+10]),
+ rain:makeLut(([r,g,b])=>{const y=(r*0.3+g*0.59+b*0.11);return[y*0.25+r*0.62,y*0.25+g*0.62,y*0.25+b*0.72]}),
+ d1:makeLut(([r,g,b])=>[r*0.7,g*0.7,b*0.72]),d2:makeLut(([r,g,b])=>[r*0.45,g*0.45,b*0.5]),d3:makeLut(([r,g,b])=>[r*0.2,g*0.2,b*0.25]),
+ w1:makeLut(([r,g,b])=>[r+(255-r)*0.4,g+(255-g)*0.4,b+(255-b)*0.4]),w2:makeLut(([r,g,b])=>[r+(255-r)*0.75,g+(255-g)*0.75,b+(255-b)*0.75])};
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+// ---------- helpers ----------
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>clamp((t-a)/(b-a),0,1), eo=t=>1-(1-t)**3;
+function hash(n){n=Math.imul(n^61^(n>>>16),9);n^=n>>>4;n=Math.imul(n,0x27d4eb2d);return((n^(n>>>15))>>>0)/4294967296}
+function px(x,y,c){x|=0;y|=0;if(x>=0&&y>=0&&x<W&&y<H)fb[y*W+x]=c}
+function rect(x,y,w,h,c){for(let j=0;j<h;j++)for(let i=0;i<w;i++)px(x+i,y+j,c)}
+function dith(x,y,w,h,c1,c2,lv){for(let j=0;j<h;j++)for(let i=0;i<w;i++){const X=x+i,Y=y+j;px(X,Y,BAYER[(Y&3)*4+(X&3)]<lv?c2:c1)}}
+function vgrad(x,y,w,h,cs){const n=cs.length-1;for(let j=0;j<h;j++){const f=j/(h-1)*n,k=Math.min(n-1,f|0),lv=Math.round((f-k)*16);for(let i=0;i<w;i++){const X=x+i,Y=y+j;px(X,Y,BAYER[(Y&3)*4+(X&3)]<lv?cs[k+1]:cs[k])}}}
+function line(x0,y0,x1,y1,c){x0|=0;y0|=0;x1|=0;y1|=0;let dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,e=dx+dy;for(;;){px(x0,y0,c);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}}}
+function spr(a,x,y,map,flip,sc=1){for(let j=0;j<a.length;j++){const r=a[j];for(let i=0;i<r.length;i++){const ch=r[flip?r.length-1-i:i];if(ch==='.')continue;const c=map[ch];if(c!==undefined)for(let u=0;u<sc;u++)for(let v=0;v<sc;v++)px(x+i*sc+u,y+j*sc+v,c)}}}
+const leo=(x,y,m=LMAP,a=LEO)=>spr(a,x,y,m,false,2);
+// ---------- original 5x7 pixel font ----------
+const G={A:".###.|#...#|#...#|#####|#...#|#...#|#...#",B:"####.|#...#|#...#|####.|#...#|#...#|####.",C:".###.|#...#|#....|#....|#....|#...#|.###.",D:"####.|#...#|#...#|#...#|#...#|#...#|####.",E:"#####|#....|#....|####.|#....|#....|#####",F:"#####|#....|#....|####.|#....|#....|#....",G:".###.|#...#|#....|#.###|#...#|#...#|.####",H:"#...#|#...#|#...#|#####|#...#|#...#|#...#",I:"###|.#.|.#.|.#.|.#.|.#.|###",J:"..###|...#.|...#.|...#.|#..#.|#..#.|.##..",K:"#...#|#..#.|#.#..|##...|#.#..|#..#.|#...#",L:"#....|#....|#....|#....|#....|#....|#####",M:"#...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#",N:"#...#|##..#|#.#.#|#..##|#...#|#...#|#...#",O:".###.|#...#|#...#|#...#|#...#|#...#|.###.",P:"####.|#...#|#...#|####.|#....|#....|#....",Q:".###.|#...#|#...#|#...#|#.#.#|#..#.|.##.#",R:"####.|#...#|#...#|####.|#.#..|#..#.|#...#",S:".####|#....|#....|.###.|....#|....#|####.",T:"#####|..#..|..#..|..#..|..#..|..#..|..#..",U:"#...#|#...#|#...#|#...#|#...#|#...#|.###.",V:"#...#|#...#|#...#|#...#|#...#|.#.#.|..#..",W:"#...#|#...#|#...#|#.#.#|#.#.#|#.#.#|.#.#.",X:"#...#|#...#|.#.#.|..#..|.#.#.|#...#|#...#",Y:"#...#|#...#|.#.#.|..#..|..#..|..#..|..#..",Z:"#####|....#|...#.|..#..|.#...|#....|#####",
+"0":".###.|#...#|#..##|#.#.#|##..#|#...#|.###.","1":".#.|##.|.#.|.#.|.#.|.#.|###","2":".###.|#...#|....#|...#.|..#..|.#...|#####","3":"####.|....#|....#|.###.|....#|....#|####.","4":"...#.|..##.|.#.#.|#..#.|#####|...#.|...#.","5":"#####|#....|####.|....#|....#|#...#|.###.","6":".###.|#....|#....|####.|#...#|#...#|.###.","7":"#####|....#|...#.|..#..|..#..|..#..|..#..","8":".###.|#...#|#...#|.###.|#...#|#...#|.###.","9":".###.|#...#|#...#|.####|....#|....#|.###.",
+".":".|.|.|.|.|.|#",",":"..|..|..|..|..|.#|#.","'":"#|#|.|.|.|.|.","!":"#|#|#|#|#|.|#","?":".###.|#...#|....#|...#.|..#..|.....|..#..","-":"...|...|...|###|...|...|...",":":".|#|.|.|.|#|.","+":".....|..#..|..#..|#####|..#..|..#..|.....","=":"....|....|####|....|####|....|....","£":"..##.|.#..#|.#...|####.|.#...|.#...|#####","/":"....#|...#.|...#.|..#..|.#...|.#...|#....","@":".###.|#...#|#.###|#.#.#|#.##.|#....|.###.","_":".....|.....|.....|.....|.....|.....|#####",">":"#...|##..|###.|####|###.|##..|#...","*":".....|..#..|#####|.###.|.#.#.|.....|.....","^":".....|..#..|##.##|.#.#.|.#.#.|.....|.....","#":".#.#.|#####|.#.#.|.#.#.|#####|.#.#.|....."};
+const GL={};for(const k in G)GL[k]=G[k].split('|');
+function tw(s){let w=0;for(const ch of s){w+=ch===' '?3:(GL[ch]?GL[ch][0].length+1:4)}return Math.max(0,w-1)}
+function text(s,x,y,c,sh=INK,scale=1){let X=x;for(const ch of s){if(ch===' '){X+=3*scale;continue}const g=GL[ch];if(!g){X+=4*scale;continue}for(let j=0;j<7;j++)for(let i=0;i<g[j].length;i++)if(g[j][i]==='#'){for(let a=0;a<scale;a++)for(let b=0;b<scale;b++){if(sh>=0)px(X+i*scale+a+1,y+j*scale+b+1,sh);}}for(let j=0;j<7;j++)for(let i=0;i<g[j].length;i++)if(g[j][i]==='#')for(let a=0;a<scale;a++)for(let b=0;b<scale;b++)px(X+i*scale+a,y+j*scale+b,c);X+=(g[0].length+1)*scale}return X}
+function ctext(s,cxp,y,c,sh=INK,scale=1){text(s,Math.round(cxp-tw(s)*scale/2),y,c,sh,scale)}
+function wrap(s,maxw){const ws=s.split(' '),lines=[];let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(tw(t)>maxw&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
+// ---------- windows ----------
+function win(x,y,w,h,fill=16){rect(x+1,y,w-2,h,INK);rect(x,y+1,w,h-2,INK);rect(x+1,y+1,w-2,h-2,19);rect(x+2,y+2,w-4,h-4,20);dith(x+3,y+3,w-6,h-6,fill,24,6)}
+// ---------- sprites ----------
+const LEO=["...k..k..k...","..khk.khkkhk.","..khhkhhhhhk.",".khhhhhhhhhk.",".khhssssshhk.",".kssesssessk.",".ksssssssssk.","..kssSSSssk..","...kkssskk...","..krrrwrrrk..",".krrrrwrrrrk.","krsRrrwrrRrsk","krsRrrwrrRrsk","krsRrrrrrRrsk","kssRrrrrrRssk",".kkkbbbbbkkk.","...kbbbbbk...","...kbbkbbk...","...kssksSk...","...kwwkwwk...","...kwwkwwk...","..knnnkGGGk..","..kkkkkkkkk.."];
+const LEOSIT=LEO.slice(0,15).concat([".kkkbbbbbkkk.","..kbbbbbbbk..","..kssskSSsk..","..kwwwkwwwk..",".knnnnkGGGGk.",".kkkkkkkkkkk."]);
+const LMAP={k:INK,h:6,s:30,S:31,e:INK,r:8,R:7,w:19,b:23,n:24,G:GOLD};
+const MUM=["....kkkkk....","...kmmmmmk...","..kmmmmmmmk..",".kmmsssssmmk.",".kmseessesmk.",".kmssssssmmk.",".kmmsSSSsmmk.","..kmkssskmk..","..kccccccck..",".kcccdcdccck.","kscccdddccsk.","kscccccccccsk","kscccccccccsk",".kkcccccccckk","..kpppppppk..","..kpppppppk..","..kpppppppk..","...kssksSk...","...kssksSk...","..knnnknnnk..","..kkkkkkkkk.."];
+const MMAP={k:INK,m:5,s:30,S:31,e:INK,c:13,d:12,p:22,n:6};
+const PLEO=["....k...k...k.......","...khk.khk.khk......","..khhhkhhhkhhhk.....",".khhhhhhhhhhhhhk....",".khhhhhhhhhhhhhhk...","khhhssssssssshhhk...","khhsssssssssssshk...","khssskksssssskkssk..","khssskessssskesssk..",".kssssssssssssssk...",".kssssssSSsssssssk..",".kssssssssssssssk...","..ksssskkkkkssssk...","..kssssssssssssk....","...kkssssssssskk....",".....kkssssskk......","...kkrrkkkkkrrkk....","..krrrrrwwwrrrrrk...",".krrrrrrrwrrrrrrrk..",".krrrrrrrwrrrrrrrk.."];
+const PMUM=["....kkkkkkkkk.......","...kmmmmmmmmmk......","..kmmmmmmmmmmmk.....",".kmmmmmmmmmmmmmk....",".kmmmssssssssmmmk...","kmmmssssssssssmmk...","kmmsskksssskkssmmk..","kmmsskesssskessmmk..","kmmsssssssssssssmk..","kmmssssssSSsssssmk..",".kmsssssssssssssmk..",".kmmsssskkkkssssmk..",".kmmssssssssssssmmk.","..kmmkkssssssskkmk..","..kmm..kkssskk.kmk..","..kkkcccckkkcccckk..",".kcccccccdccccccck..","kccccccccdcccccccck.","kccccccccdcccccccck.","kccccccccdcccccccck."];
+const BALL=[".kk.","kwwk","kwgk",".kk."];
+const HAND=["..kk....",".kwwk...",".kwwkkk.","kkwwwwwk","kwwwwwwk","kwwwwwwk",".kwwwwk.","..kkkk.."];
+const COIN=[["..kkk..",".kGGGk.","kGGyGGk","kGyGGGk","kGGGGGk",".kGGGk.","..kkk.."],["...k...","..kGk..","..kGk..","..kyk..","..kGk..","..kGk..","...k..."]];
+const PHONE=["kkkkkk","k2222k","k2222k","k2222k","k2222k","kkkkkk","kk..kk"];
+// ---------- timeline ----------
+const L=TL.lines, DUR=TL.dur; window.DUR=DUR;
+const at=id=>L.find(l=>l.id===id);
+const T={s2:at('l03').t0,s3:at('l05').t0,s3b:13.0,s4:at('l06').t0,s5:at('l07').t0,s5b:at('l08').t0,s6:at('l09').t0,s6off:at('l10').t0,s6b:at('l11').t0,s7:at('l12').t0,s7b:36.7,s8:at('l13').t0};
+// subtitle pages: wrap each line, split into pages of 3 rows, time each page by its first word
+const BOXX=4,BOXW=138,BOXY=184,BOXH=50,TEXTW=BOXW-14;
+const PAGES=[];
+for(const l of L){const rows=wrap(l.text,TEXTW);const words=l.words;let wi=0;const pg=[];for(let r=0;r<rows.length;r+=3)pg.push(rows.slice(r,r+3));
+ let consumed=0;pg.forEach((p,k)=>{const nW=p.join(' ').split(' ').length;const t0=k===0?l.t0:(words[Math.min(consumed,words.length-1)]||[l.t0])[0];consumed+=nW;PAGES.push({id:l.id,rows:p,t0,chars:p.join(' ').length})});}
+for(let i=0;i<PAGES.length;i++){const nx=PAGES[i+1];PAGES[i].t1=nx?nx.t0:DUR}
+// ---------- cards (6 words max) ----------
+const CARDS=[[0,at('l02').t0,'PICK WRONG = CAREER OVER',19,7],[at('l02').t0,T.s2,'LEO MARSH, 16',11],[11.2,T.s4,'31 GOALS. 140 PUPILS.',11],[T.s5,T.s5b,'HARBOUR CITY: £40K A WEEK',10],[T.s6off,T.s6b,'NORTHGATE: £900 + DEBUT',11],[T.s6b,T.s7,'VS HARBOUR CITY',19,7],[T.s8,at('l14').t0,'MONEY OR MINUTES?',11],[at('l14').t0,DUR,'TOP COMMENT DECIDES',11]];
+function drawCard(t){for(const[a,b,s,c,f]of CARDS){if(t<a||t>=b)continue;const rows=wrap(s,124);const h=rows.length*10+8;const slide=a===0?0:Math.round((1-eo(seg(t,a,a+0.25)))*-40);win(BOXX,40+slide,BOXW,h,f||24);rows.forEach((r,i)=>ctext(r,BOXX+BOXW/2,44+slide+i*10,c));}}
+function drawDialog(t,portrait){const p=PAGES.find(p=>t>=p.t0&&t<p.t1);if(!p)return;win(BOXX,BOXY,BOXW,BOXH,16);let x0=BOXX+7;
+ if(portrait){spr(portrait.a,BOXX+5,BOXY+5,portrait.map);x0=BOXX+28}
+ const total=p.chars,el=t-p.t0,typed=Math.floor(Math.min(total,el*Math.max(40,total/Math.max(0.6,(p.t1-p.t0)*0.75))));let n=typed;
+ p.rows.forEach((r,i)=>{const s=r.slice(0,Math.max(0,n));n-=r.length+1;text(s,x0,BOXY+7+i*12,19)});
+ if(typed>=total&&Math.floor(t*4)%2===0)text('>',BOXX+BOXW-10,BOXY+BOXH-9,19,-1)}
+// ---------- scenes ----------
+function pitch(y0,stripes=[14,13]){for(let y=y0;y<H;y++){const k=Math.floor((y-y0)/10)%2;rect(0,y,W,1,stripes[k])}}
+function scene1(t){ // night pitch, floodlight, CAREER bar
+ vgrad(0,0,W,150,[25,24,23]);for(let i=0;i<40;i++){const x=hash(i*7)*W|0,y=hash(i*13)*120|0;if(hash(i+(t*2|0))>0.2)px(x,y,20)}
+ // stand
+ rect(0,118,W,32,24);for(let x=0;x<W;x+=3)for(let y=120;y<148;y+=4)if(hash(x*31+y)>0.55)px(x,y,22);
+ pitch(150);rect(0,175,W,1,19);
+ // floodlight
+ rect(16,66,3,84,22);rect(10,62,16,6,20);rect(11,63,14,4,11);
+ for(let y=68;y<240;y++){const w=(y-42)*0.55;for(let x=Math.round(18-w*0.2);x<18+(y-68)*0.55;x++)if((x+y)%2===0&&hash(x*3+y*5)<0.55)px(x,y,fb[y*W+x]===INK?INK:(y>150?12:22))}
+ const lx=77,ly=128;leo(lx,ly);
+ // CAREER bar
+ const drain=eo(seg(t,0.4,2.4)),hp=Math.round(76*(1-drain*0.92));
+ win(20,70,120,22,24);text('CAREER',26,74,19);rect(26,83,108,5,INK);rect(27,84,106,3,25);
+ const blink=Math.floor(t*8)%2;rect(27,84,Math.max(2,Math.round(106*hp/76)),3,drain>0.6?(blink?26:8):(drain>0.3?10:12));
+ // cursor = the viewer
+ if(t>at('l02').t0+0.9){const bob=Math.floor(t*4)%2;const y=Math.round(110+(1-eo(seg(t,at('l02').t0+0.9,at('l02').t0+1.3)))*-60)+bob;spr(HAND,lx+20,y,{k:INK,w:19},false)}
+ drawCard(t);drawDialog(t)}
+function stars(n,x,y,c){for(let i=0;i<5;i++)text(i<n?'*':'^',x+i*7,y,i<n?c:22,-1)}
+function scene2(t){ // status screen
+ rect(0,0,W,H,25);dith(0,0,W,H,25,24,3);
+ win(4,40,138,140,16);rect(10,48,24,24,INK);rect(11,49,22,22,23);spr(PLEO,12,51,LMAP);
+ text('LEO MARSH',40,50,19);text('AGE 16',40,62,11);text('CLASS: STRIKER',40,72,20);
+ rect(10,86,126,1,22);
+ const a=seg(t,T.s2+0.4,T.s2+1.0);text('LEFT FOOT',10,94,19);if(a>0){stars(Math.ceil(a*5),86,94,GOLD)}
+ const b=seg(t,T.s2+1.2,T.s2+1.6);text('RIGHT FOOT',10,108,19);if(b>0)stars(1,86,108,20);
+ text('PACE',10,122,19);stars(4,86,122,11);text('DECISIONS',10,136,19);stars(0,86,136,11);
+ if(Math.floor(t*6)%2===0&&t>T.s2+1.0)text('NONE',86,146,26,-1);
+ // boot icon (the protected gold)
+ spr(["..kkkk","kkGGGk","kGGGGk","kkkkkk"],120,64,{k:INK,G:GOLD});
+ if(t>=at('l04').t0+0.2){const s=Math.round((1-eo(seg(t,at('l04').t0+0.2,at('l04').t0+0.5)))*30);win(14,150+s,118,28,16);text('RIGHT FOOT',20,154+s,11);text('USE: STANDING ON.',20,165+s,19)}
+ drawDialog(t)}
+function school(t,cam){vgrad(0,0,W,140,[17,18,20]);for(let i=0;i<5;i++){const x=(i*47-cam*0.3)%230-20;rect(x|0,30+i%2*8,26,6,19);rect((x|0)+4,26+i%2*8,16,5,19)}
+ rect(0,120,W,20,21);for(let x=-((cam*0.6|0)%12);x<W;x+=12)rect(x,112,8,10,22);pitch(140,[12,13])}
+function scene3(t){ if(t<T.s3b){ // school pitch, goals counter
+ const cam=(t-T.s3)*6;school(t,cam);rect(142,150,2,28,19);rect(142,150,18,2,19);rect(158,150,2,28,19);for(let y=152;y<178;y+=3)for(let x=144;x<158;x+=3)px(x,y,20);
+ leo(26,132);const k=((t-T.s3)/0.42)%1;const bx=Math.round(52+k*96),by=Math.round(172-Math.sin(k*Math.PI)*30);spr(BALL,bx,by,{k:INK,w:19,g:20});
+ const g=Math.min(31,Math.floor(eo(seg(t,T.s3+0.2,T.s3b-0.4))*31));win(40,66,100,22,24);text('GOALS',48,73,19);ctext(String(g).padStart(2,'0'),120,73,g===31?11:19);
+ if(k>0.92)rect(146,154,12,22,19);
+ } else { // tiny school
+ vgrad(0,0,W,150,[17,18,20]);pitch(150,[12,13]);rect(0,150,W,3,21);
+ rect(56,108,68,42,4);rect(56,104,68,5,5);for(let i=0;i<3;i++){rect(62+i*20,116,10,9,17);rect(62+i*20,130,10,9,17)}rect(84,134,12,16,6);
+ win(44,74,92,22,16);ctext('PUPILS: 140',90,81,19);leo(140,132);}
+ drawCard(t);drawDialog(t)}
+let curLut=LUT.id;
+function scene4(t){ // bedroom, dawn by palette steps, two phones
+ rect(0,0,W,H,27);dith(0,0,W,200,27,28,2);rect(0,200,W,H-200,5);dith(0,200,W,H-200,5,6,6);
+ rect(20,60,60,50,INK);vgrad(22,62,56,46,[16,17,18]);rect(49,62,2,46,INK);rect(22,84,56,2,INK);
+ rect(96,150,74,8,4);rect(96,158,4,26,5);rect(166,158,4,26,5);leo(34,134);
+ for(let i=0;i<2;i++){const ring=Math.floor(t*10+i*3)%3===0;const x=108+i*34,y=140+(ring?-1:0);spr(PHONE,x,y,{k:INK,'2':i?8:11});if(Math.floor(t*3+i)%2===0){text('!',x+2,y-12,i?8:11)}}
+ ctext('HC',111,128,11);ctext('NR',145,128,8);
+ const st=Math.floor(seg(t,T.s4+0.2,T.s4+1.4)*3);curLut=[LUT.night,LUT.dawn,LUT.dawn,LUT.id][st];
+ drawDialog(t)}
+function scene5(t){ if(t<T.s5b){ // gold stadium tilt + item fanfare
+ const tilt=Math.round(eo(seg(t,T.s5,T.s5+1.2))*60);vgrad(0,0,W,H,[17,18,19]);
+ const y0=40+tilt;rect(14,y0,152,150,20);rect(14,y0,152,6,GOLD);for(let i=0;i<8;i++)rect(20+i*18,y0+12,8,120,19);rect(14,y0+132,152,30,21);
+ for(let i=0;i<6;i++){const x=24+i*26;rect(x,y0-14,2,14,22);rect(x+2,y0-14,10,6,i%2?8:11)}
+ rect(60,y0+30,60,36,11);rect(62,y0+32,56,32,GOLD);ctext('HC',90,y0+43,INK,-1,2);
+ if(t>T.s5+1.3){const k=Math.floor(t*8)%2;win(20,120,140,46,16);spr(COIN[k],28,136,{k:INK,G:GOLD,y:19});text('GOT',42,128,19);text('£40,000',42,138,11);text('A WEEK!',42,150,19)}
+ } else { // under-21 bench, time passing
+ rect(0,0,W,H,23);dith(0,0,W,H,23,22,3);rect(0,200,W,H-200,24);
+ rect(20,166,140,6,4);rect(24,172,4,12,5);rect(152,172,4,12,5);leo(76,124,LMAP,LEOSIT);ctext('U-21',90,108,20);
+ const day=Math.floor(Math.max(0,t-T.s5b)*3.2);win(118,60,48,40,16);ctext(['MON','TUE','WED','THU','FRI','SAT','SUN'][day%7],142,66,19);ctext(String(2026+Math.floor(day/4)),142,80,11);
+ const web=seg(t,T.s5b+0.8,T.s6-0.3);for(let i=0;i<6;i++){const a=i*0.3;line(0,40,Math.round(Math.cos(a)*90*web),Math.round(40+Math.sin(a)*90*web),20)}
+ for(let r=1;r<=4;r++)if(web*4>r){for(let i=0;i<5;i++){const a0=i*0.3,a1=(i+1)*0.3;line(Math.round(Math.cos(a0)*r*20),Math.round(40+Math.sin(a0)*r*20),Math.round(Math.cos(a1)*r*20),Math.round(40+Math.sin(a1)*r*20),20)}}}
+ drawCard(t);drawDialog(t)}
+function scene6(t){ // Northgate: rain, small ground, league table, offer
+ vgrad(0,0,W,150,[22,21,20]);rect(10,104,160,46,5);rect(10,100,160,5,6);for(let x=14;x<166;x+=10)rect(x,108,6,36,7);rect(60,96,60,8,24);ctext('ROVERS',90,97,20,-1);
+ pitch(150,[13,14]);for(let i=0;i<14;i++){const x=Math.round(hash(i*5)*W),y=Math.round(160+hash(i*9)*120);rect(x,y,10,2,22)}
+ for(let i=0;i<70;i++){const x=(hash(i*3)*W+t*40)%W,y=(hash(i*7)*H+t*160)%H;line(x,y,x-2,y+5,20)}
+ if(t<T.s6off){win(18,40,144,58,24);const rows=[['17','DALEWICK','14'],['18','PORT ASH','11'],['19','KINGSMOOR','9'],['20','NORTHGATE','2']];rows.forEach((r,i)=>{const hl=i===3;if(hl&&Math.floor(t*4)%2)rect(22,46+i*12,136,10,7);text(r[0],26,48+i*12,19);text(r[1],46,48+i*12,hl?11:19);text(r[2],138,48+i*12,19)})}
+ else {win(28,56,124,44,16);text('£900 / WEEK',36,62,19);text('+ DEBUT: SAT',36,76,11);spr(["kkkk","kGGk","kGGk","kkkk"],132,62,{k:INK,G:8})}
+ leo(77,134);curLut=LUT.rain;drawCard(t);drawDialog(t)}
+function battle(t){ rect(0,0,W,H,25);vgrad(0,40,W,110,[15,16,24]);rect(0,150,W,90,14);dith(0,150,W,90,14,13,4);
+ // giant Harbour City crest (boss)
+ const sh=Math.floor(t*12)%2;const bx=96,by=48+sh;rect(bx,by,70,80,INK);rect(bx+2,by+2,66,76,GOLD);rect(bx+6,by+6,58,68,11);rect(bx+10,by+10,50,40,20);ctext('HC',bx+35,by+22,INK,-1,2);rect(bx+14,by-10,42,10,GOLD);for(let i=0;i<4;i++)rect(bx+16+i*11,by-16,4,6,GOLD);
+ // tiny Northgate party
+ spr(LEO,24,150,LMAP);spr(LEO,8,160,{...LMAP,r:22,R:23,h:5});spr(LEO,40,166,{...LMAP,r:22,R:23,h:27});
+ drawDialog(t)}
+function scene6b(t){ const k=seg(t,T.s6b,T.s6b+0.55);battle(t);if(k<1){ // encounter swirl over the previous frame
+ fb2.set(fb);const a=(1-k)*6;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const dx=x-90,dy=y-150,r=Math.hypot(dx,dy),th=Math.atan2(dy,dx)+a*Math.max(0,1-r/160);const X=Math.round(90+Math.cos(th)*r),Y=Math.round(150+Math.sin(th)*r);fb[y*W+x]=(X>=0&&Y>=0&&X<W&&Y<H)?fb2[Y*W+X]:INK}
+ const lv=Math.round((1-Math.abs(k*2-1))*16);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(BAYER[(y&3)*4+(x&3)]<lv)fb[y*W+x]=19}
+ drawCard(t)}
+function scene7(t){ if(t<T.s7b){ // kitchen, mum
+ rect(0,0,W,H,10);dith(0,0,W,200,10,3,5);rect(0,200,W,H-200,4);for(let x=0;x<W;x+=12)rect(x,200,1,120,5);
+ rect(0,150,60,6,5);rect(0,156,60,28,1);rect(120,70,40,34,INK);vgrad(122,72,36,30,[17,18,20]);
+ spr(MUM,26,138,MMAP,false,2);leo(104,138);if(Math.floor(t*2)%2)text('?',38,124,19);
+ drawDialog(t,t<at('l12').words[7][0]?{a:PMUM,map:MMAP}:{a:PLEO,map:LMAP});
+ } else { // phone screen
+ rect(0,0,W,H,24);rect(26,40,128,180,INK);rect(30,46,120,168,20);rect(30,46,120,14,23);text('COMMENTS',36,49,19);
+ const cm=[['@KEV_99','MONEY!!',11],['@NORTHGATE4LIFE','MINUTES',8],['@SCOUT_DAD','TAKE THE DEBUT',19],['@GOLDBOOT','MONEY OBVIOUSLY',11]];
+ cm.forEach((c,i)=>{const show=t>T.s7b+0.25*i;if(!show)return;rect(34,64+i*36,112,32,19);text(c[0],38,68+i*36,16,-1);text(c[1],38,80+i*36,INK,-1)});
+ drawDialog(t)}}
+function scene8(t){ rect(0,0,W,H,25);dith(0,0,W,H,25,24,2);pitch(176);leo(118,130);
+ win(4,62,108,70,16);ctext('WHAT WILL LEO DO?',58,68,11);rect(10,79,94,1,22);
+ text('A MONEY',22,86,19);text('HARBOUR CITY',30,96,20);text('B MINUTES',22,110,19);text('NORTHGATE',30,120,20);
+ // the cursor hesitates: it swings A/B, then stops between them on "decides"
+ const stop=t>at('l14').t0+0.8;const sel=stop?0.5:(Math.floor((t-T.s8)*1.6)%2);const y=Math.round(84+sel*24)+(stop?0:Math.floor(t*4)%2);spr(HAND,10,y,{k:INK,w:19});
+ if(t>at('l14').t1+0.1&&Math.floor(t*3)%2===0){win(10,140,98,20,24);ctext('COMMENT A OR B',59,146,11)}
+ drawCard(t);drawDialog(t)}
+// ---------- render ----------
+function render(t){curLut=LUT.id;fb.fill(INK);
+ if(t<T.s2)scene1(t);else if(t<T.s3)scene2(t);else if(t<T.s4)scene3(t);else if(t<T.s5)scene4(t);else if(t<T.s6)scene5(t);else if(t<T.s6b)scene6(t);else if(t<T.s7)scene6b(t);else if(t<T.s8)scene7(t);else scene8(t);
+ let lut=curLut;
+ // no flash: the first frame is the cover
+ const cuts=[T.s2,T.s3,T.s4,T.s5,T.s6,T.s7,T.s8];for(const c of cuts){const d=t-c;if(d>=0&&d<0.12)lut=d<0.06?LUT.d2:LUT.d1}
+ // screen shake on the hook (3-2-1 px) and on the encounter
+ let ox=0;const shk=(s)=>{const d=t-s;if(d>=0&&d<0.33){ox=[3,-3,2,-2,1,-1,0,0][Math.floor(d*24)]||0}};shk(0.05);shk(T.s6b+0.55);
+ const d=img.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=clamp(x-ox,0,W-1);const c=PAL[lut[fb[y*W+X]]];const o=(y*W+x)*4;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255}
+ sx.putImageData(img,0,0);cx.drawImage(sm,0,0,W*S,H*S)}
+window.render=render;
+const EV=[];PAGES.forEach(p=>{const rate=Math.max(40,p.chars/Math.max(0.6,(p.t1-p.t0)*0.75));EV.push({t:p.t0,type:'type',dur:+(p.chars/rate).toFixed(3)})});
+[T.s2,T.s3,T.s3b,T.s4,T.s5,T.s5b,T.s6,T.s7,T.s7b,T.s8].forEach(t=>EV.push({t,type:'cut'}));
+EV.push({t:0.05,type:'shake'},{t:T.s6b,type:'swirl'},{t:T.s6b+0.55,type:'shake'},{t:T.s5+1.3,type:'item'},{t:T.s6off,type:'window'},{t:at('l04').t0+0.2,type:'window'},{t:at('l02').t0+0.9,type:'cursor'});
+for(let i=0;i<31;i++){const tt=T.s3+0.2+(T.s3b-0.6-T.s3)*(1-Math.cbrt(1-i/31));EV.push({t:+tt.toFixed(3),type:'tick'})}
+for(let i=0;i<3;i++)EV.push({t:T.s4+0.2+i*0.4,type:'step'});
+for(let t=T.s4+0.2;t<T.s5;t+=0.6)EV.push({t:+t.toFixed(3),type:'ring'});
+for(let k=0;;k++){const t=T.s8+k/1.6;if(t>at('l14').t0+0.8)break;EV.push({t:+t.toFixed(3),type:'cursor'})}
+for(let i=0;i<4;i++)EV.push({t:T.s7b+0.25*i,type:'pop'});
+EV.sort((a,b)=>a.t-b.t);window.EV=EV;
+window.TEXTS=t=>{const out=[];const p=PAGES.find(p=>t>=p.t0&&t<p.t1);for(const[a,b,s]of CARDS)if(t>=a+0.25&&t<b)out.push({id:'card',text:s,x0:BOXX*S,y0:40*S,x1:(BOXX+BOXW)*S,y1:70*S});return out};
+document.fonts&&document.fonts.ready;window.READY=true;
+</script></body></html>

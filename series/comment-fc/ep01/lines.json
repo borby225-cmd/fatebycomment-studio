@@ -1,0 +1,106 @@
+[
+ {
+  "id": "l01",
+  "text": "Pick wrong and Leo's career is over.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l02",
+  "text": "He's sixteen. Your comment decides.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l03",
+  "text": "Leo Marsh. Left foot only.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l04",
+  "text": "The right one is mostly for standing on.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l05",
+  "text": "Last season he scored thirty-one goals for his school, which has a hundred and forty pupils.",
+  "asr": "Last season he scored 31 goals for his school, which has 140 pupils.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l06",
+  "text": "Monday morning. Two clubs. Call.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "Monday morning, two clubs call."
+ },
+ {
+  "id": "l07",
+  "text": "Harbour City. Champions. Forty thousand a week.",
+  "asr": "Harbour City champions 40,000 a week.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l08",
+  "text": "He'd play in the under-twenty-ones. Possibly forever.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "He'd play in the under 20 ones, possibly forever."
+ },
+ {
+  "id": "l09",
+  "text": "Northgate Rovers. Bottom of the league.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l10",
+  "text": "Nine hundred a week, and a debut on Saturday.",
+  "asr": "900 a week, and a debut on Saturday.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l11",
+  "text": "Against Harbour City.",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lang": "en-gb",
+  "asr": "Against Harbor City"
+ },
+ {
+  "id": "l12",
+  "text": "His mum asks what he actually wants, and Leo, who has never chosen anything, says he'll check the comments.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l13",
+  "text": "So. Money or minutes?",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l14",
+  "text": "Most liked comment decides Leo's career.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ }
+]
