@@ -19,3 +19,8 @@
   (proxy_execute GET /repos/borby225-cmd/fatebycomment-studio/git/blobs/<sha>, base64, up to 100MB) -> upload_local_file -> s3key
   -> YOUTUBE_MULTIPART_UPLOAD_VIDEO / INSTAGRAM_POST_IG_USER_MEDIA. Checksums matched end to end.
 - TikTok: blocked on TikTok developer app scopes (needs Content Posting API: video.upload, video.publish). Until then, deliver a TikTok-ready file for manual upload.
+
+## Episodes
+- Comment FC ep01 "Money or minutes?": rendered 2026-11-30 (series/comment-fc/ep01, renders/comment-fc-ep01.mp4).
+  YouTube PRIVATE review upload: hZaV6YdIjC8. Not public. Instagram: not posted.
+- Old test video sbSqSFTQiSM still on the channel (private): delete failed twice on YouTube quota; retry.
