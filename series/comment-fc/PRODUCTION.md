@@ -7,6 +7,10 @@ The owner asked for more effort per episode than ep01. Every episode meets all o
 - A vote is a comment that clearly picks one option (A/B, the option's word, or an obvious synonym). Ignore spam, abuse, bots, the channel's own comments.
 - Decision = the single most-liked vote across both platforms. If the top votes on each platform disagree, the one with more likes wins. Exact tie, or no votes at all: **Mum decides** (in-story, and the episode says so).
 - Record the tally (both platforms, counts per option, the winning comment, handle, likes, platform) in `canon.md`.
+- How (verified 2026-11-30):
+  - YouTube: `YOUTUBE_LIST_COMMENT_THREADS2` part=snippet, videoId, order=relevance, maxResults=100, textFormat=plainText; page with nextPageToken. Votes = topLevelComment.snippet.textOriginal, likeCount, authorDisplayName. Exclude authorChannelId UCnk1Mrm8yXU2XXWzD-VFU3A (our channel's own A/B explainer comments).
+  - Instagram: `INSTAGRAM_GET_IG_MEDIA_COMMENTS` with fields `id,text,from,like_count,timestamp` (the handle is in `from.username`; plain `username` comes back empty). Page with paging.cursors.after. Exclude from.username == fatebycomment.
+- Pinning is not possible through either platform's API. Instead, at publish time post our own explainer comments (`YOUTUBE_POST_COMMENT`, `INSTAGRAM_POST_IG_MEDIA_COMMENTS`): "A = ..." and "B = ...", and put the A/B key in the YouTube description and the Instagram caption.
 
 ## 2. Credit the top commenter (cold open, first 3-4 s)
 - Like creators who reply to a comment with a video: the episode opens on the winning comment as a reply sticker, but redrawn in our pixel-RPG style (not a screenshot):
