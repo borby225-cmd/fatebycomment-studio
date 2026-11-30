@@ -14,5 +14,8 @@
 ## Pipeline status
 - Upload path verified: private YouTube test video sbSqSFTQiSM; Instagram container 18136873855819318 created, NOT published.
 - lemo-opuscar library at ~/lemo-opuscar, core + voice packages installed.
-- Blocker: lemo-opuscar needs ffmpeg 7+; this machine has 6.1.
-- Blocker: no way yet to move full-size videos from this machine to Composio (test clip went via base64, only works for tiny files).
+- ffmpeg 7 installed by scripts/bootstrap.sh (static build); lemo-opuscar ready.
+- Delivery route verified: render -> commit to renders/ on branch `studio` -> push -> Composio sandbox fetches the blob via GitHub API
+  (proxy_execute GET /repos/borby225-cmd/fatebycomment-studio/git/blobs/<sha>, base64, up to 100MB) -> upload_local_file -> s3key
+  -> YOUTUBE_MULTIPART_UPLOAD_VIDEO / INSTAGRAM_POST_IG_USER_MEDIA. Checksums matched end to end.
+- TikTok: blocked on TikTok developer app scopes (needs Content Posting API: video.upload, video.publish). Until then, deliver a TikTok-ready file for manual upload.
