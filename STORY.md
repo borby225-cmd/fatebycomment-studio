@@ -1,0 +1,31 @@
+# Story: Comment FC
+
+One footballer's whole career, decided by the most-liked comment. Chosen 2026-11-30 from research: a named recurring main character plus an "A or B?" ending over-indexes, and nobody runs a comment-driven sports series (`research/`).
+
+## Characters
+- **Leo Marsh**: 16 at the start. Striker. Left foot only; the right one is "mostly for standing on". Has never chosen anything for himself and hands every decision to the comments (the premise and the running joke). Sprite: spiky dark hair, red top, navy shorts, white socks, black right boot, **gold left boot** (the protected colour, the series' visual thread). Stats shown in ep 1: left foot 5/5, right foot 1/5, pace 4/5, decisions 0/5 ("NONE").
+- **Mum**: brown hair, green cardigan. Asks the sensible question every time and is ignored. Breaks ties: if the vote is tied or empty, Mum decides.
+
+## World (all fictional: no real clubs, badges, kits, players or managers)
+- **Harbour City**: rich champions. Gold and white stadium, crest "HC" (gold shield with a crown). Offer in ep 1: £40,000 a week, but he'd play in the under-21s, "possibly forever".
+- **Northgate Rovers**: bottom of the league (20th, 2 points), small rainy ground with a "ROVERS" sign. Offer in ep 1: £900 a week and a debut on Saturday, against Harbour City.
+- Other league clubs on the table: Dalewick (17th, 14 pts), Port Ash (18th, 11), Kingsmoor (19th, 9).
+- Leo's school: 140 pupils; he scored 31 goals for it last season.
+
+## Episode rules
+1. One decision per episode, binary, said once as "A or B?" near the end.
+2. Consequences persist. Never quietly undo a choice.
+3. The next episode opens by crediting the winning comment (pixel reply card, then "YOU CHOSE: X").
+4. Decision = the single most-liked vote across YouTube and Instagram, 24 h after posting. Tie or no votes: Mum decides.
+5. Stakes escalate over the series: club, position, transfer, captaincy, injury gamble, national team, retirement.
+6. Narration: deadpan commentator (`channel/voice.md`), short lines, one longer sentence per episode for rhythm.
+7. About 30-45 s, 9:16, burned-in subtitles, last line loops into the hook.
+
+## Canon
+| Ep | Choice offered | Result | Winning comment |
+|---|---|---|---|
+| 1 | A = MONEY (Harbour City) / B = MINUTES (Northgate Rovers) | vote open until 2026-12-01 11:09 UTC | (leading at last check: "Minutes!!!", @berintan_tudor_14, Instagram, 3 likes) |
+
+## Episode 1: "Money or minutes?" (published 2026-11-30)
+Script: `series/comment-fc/ep01-script.md`. Hook: "Pick wrong and Leo's career is over." Two clubs call Leo on Monday morning; Mum asks what he actually wants; he says he'll check the comments. Ends on the menu: WHAT WILL LEO DO? A MONEY (HARBOUR CITY) / B MINUTES (NORTHGATE).
+Phone comments shown in ep 1 (fictional handles): @KEV_99 "MONEY!!", @NORTHGATE4LIFE "MINUTES", @SCOUT_DAD "TAKE THE DEBUT", @GOLDBOOT "MONEY OBVIOUSLY".

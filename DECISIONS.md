@@ -1,0 +1,25 @@
+# Decisions
+
+Newest at the bottom. Each entry: date, decision, who decided, why.
+
+## 2026-11-30
+- **Platforms: YouTube and Instagram, TikTok later.** Owner. TikTok needs the owner's own developer app with posting scopes; until then TikTok files are uploaded by hand.
+- **Composio is the connector for everything** (YouTube, Instagram, GitHub, research tools). Owner's preference.
+- **Voice reference: three @whatifbagel reels, style only.** Owner. Deadpan sports-commentator narration, absurd hypotheticals; never their premises or lines.
+- **Research before every cycle with `/ig-viral`.** Owner.
+- **No scraping services for Instagram research** (the skill's rule); YouTube via public listings; Instagram from a session on the owner's computer. Ours. (The three reference transcripts were fetched once through ScrapeCreators at the owner's request, $0.004.)
+- **Series: Comment FC**, idea #1 of four ranked. Owner chose it. Reason: named recurring MC + binary choice over-index in research; no sports competitor; fits the established voice. Kept as a second series idea: "Born by Comment" (a whole life, one year per episode).
+- **Fictional clubs and players only.** Ours. Avoids trademark/defamation risk and any overlap with the reference account.
+- **Ep 1 script approved by the owner**, with one change: the closing line "Pick wrong." was cut (on its own it tells viewers to pick badly); the loop now comes from "Most liked comment decides Leo's career." Owner asked that "So. Money or minutes?" is said only once: it is.
+- **Style: 16-bit Pixel RPG, not Sports Telestrator.** Ours, during production. Telestrator needs real broadcast footage; the series is fictional. The RPG style's menus, status screens and encounters map onto the choice mechanic, and one sprite is reusable.
+- **Voice: Kokoro bm_george at speed 1.15** (1.0 made ep 1 50 s; 1.15 gave 44.9 s with all lines passing speech-to-text).
+- **No white flash on frame 1.** Ours: the first frame is the platform cover.
+- **Ep 1 approved and published** on YouTube and Instagram by the owner's instruction.
+- **Push straight to `main`.** Owner.
+- **Delete the YouTube test video.** Owner. Blocked by YouTube quota so far.
+- **Vote rule: the single most-liked vote across both platforms; tie or none, Mum decides.** Owner asked for the top comments of YouTube and Instagram; tie-break is ours.
+- **Credit the top commenter in-style** (pixel reply card, not a screenshot). Owner.
+- **More effort per episode** (production standard in `WORKFLOW.md`). Owner.
+- **Ep 2 production runs automatically right after the vote count** (scheduled task), but goes PRIVATE for review; publishing still needs the owner's approval. Owner asked for production; the approval gate is the standing rule.
+- **Pinning can't be automated** (no API). Workaround: our own A/B explainer comments, A/B key in captions/descriptions, owner pins by hand when possible. Owner asked us to try.
+- **Persistent memory in CLAUDE.md, PROGRESS.md, WORKFLOW.md, STORY.md, DECISIONS.md**, no secrets. Owner. Older notes (`channel/NOTES.md`, `series/comment-fc/BIBLE.md`, `canon.md`, `PRODUCTION.md`) now point here.

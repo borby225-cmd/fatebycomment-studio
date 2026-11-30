@@ -1,0 +1,72 @@
+# Workflow
+
+How every job in this project is done. Verified methods only; if one changes, update it here.
+
+## 0. Setup in a fresh session
+`sh scripts/bootstrap.sh` from the repo root. It installs:
+- **ffmpeg 7** (static build from johnvansickle.com into `~/opt`, linked in `~/.local/bin`). The library rejects ffmpeg 6.
+- **agent-reach** CLI (`uv tool install`), the skill is in `.claude/skills/agent-reach`.
+- **lemo-opuscar** library at `~/lemo-opuscar` (`$LIB`) with the core and voice packages (Kokoro TTS, faster-whisper).
+- copies `channel/voice.md` to `~/.claude/instagram/voice.md` (read by the ig-* skills).
+
+## 1. Research (start of every content cycle): `/ig-viral`
+- Rank by **outlier multiple** = views / that account's median. 2x+ is a hit, 5x+ is what we reference.
+- **YouTube** (works from the cloud): `~/.local/share/uv/tools/agent-reach/bin/yt-dlp --flat-playlist -J "ytsearch30:<query>"` and `.../channel/<UC id>/shorts` for view counts. Full video pages and auto-captions are bot-checked from this machine, so hooks come from titles.
+- **Instagram**: not reachable from the cloud. The skill forbids scraping services for research. Do it from a session on the owner's computer (signed in), or from owner screenshots of Reels tabs.
+- Write a dated note in `research/`, the raw TSV, and run `python3 ~/.claude/skills/ig-viral/swipe.py <tsv> --out research/swipe-<date>.md`.
+
+## 2. Script: `/ig-reel` then `/ig-human`
+- Read `channel/voice.md` and `STORY.md` first. Continue the canon; never undo a choice.
+- Three hooks, score with `python3 ~/.claude/skills/ig-reel/hookscore.py hooks.txt`; the winner must be **70+** (ep 1: 83).
+- Time with `beats.py script.txt --target <s>`: hook under 3 s, no beat over 4 s without a visual change, last line echoes a hook word (the loop).
+- `python3 ~/.claude/skills/ig-human/detect.py script.txt` must PASS (ep 1: 81.1). No em dashes.
+- End on a binary choice spoken once ("A or B?"), then the "most liked comment decides" line.
+- Show the owner the script for approval unless the run is the scheduled post-vote production (then it goes with the private review upload).
+- Save as `series/comment-fc/epNN-script.md` (voiceover + on-screen cards with times).
+
+## 3. Production standard (from ep 2 on: more effort than ep 1)
+Style: lemo-opuscar **16-bit Pixel RPG**, adapted to 9:16. Engine: copy `series/comment-fc/ep01/index.html` into the new episode folder and extend it; never edit a finished episode.
+- Framebuffer 180x320 indexed (ENDESGA-32 + protected gold index 32 for Leo's left boot), scaled x6 to 1080x1920, 24 fps.
+- **Safe zone** (Reels/Shorts UI): text only inside output y 230-1440 (framebuffer y 38-240) and away from the right 230 px (framebuffer x > 142). Dialog box = burned-in subtitles at framebuffer y 184-234; cards at y 40.
+- Leo and other characters drawn at 2x; portraits 20x20; original 5x7 pixel font (capitals).
+- **Required upgrades over ep 1:**
+  - real animation, not held poses: Leo walk cycle (4+ frames), kick, celebrate, slump; new characters get sprites and portraits with 2+ expressions;
+  - at least one proper match moment (players moving, ball physics, a reacting crowd, a score bar);
+  - camera: side-scroll with parallax, integer-pixel pushes/tilts, screen shake on impacts;
+  - nothing static longer than ~2.5 s; a visual change on every beat;
+  - palette carries mood (night/rain/dawn tables, a palette flood for the big moment);
+  - more foley and a score that follows the beats.
+- **Cold open, top-commenter credit (3-4 s):** the winning comment as a reply sticker redrawn in pixel style: window with speech-bubble tail, avatar block, `@handle`, the comment text typing, a pixel heart with the real like count, platform tag YT/IG; then a "YOU CHOSE: X" stamp. Exact words ("..." only to fit). Skip offensive winners.
+- **End card:** the A/B menu with a hesitating hand cursor and "COMMENT A OR B".
+
+### Production steps (lemo-opuscar)
+Run from `$LIB=~/lemo-opuscar`, project folder `P=series/comment-fc/epNN` (absolute path):
+1. `TREATMENT.md` (three structures, shot list, sound table) before touching the demo.
+2. Voice: `lines.json` (`voice: bm_george`, `lang: en-gb`, `speed: 1.15`; numbers spelled out, an `asr` field for how Whisper writes them) then `.venv/bin/python core/tts/tts.py $P/lines.json $P/voice` and `.venv/bin/python core/tts/asr_check.py $P/lines.json $P/voice --lang en --model small.en` until 0 mismatches. Ep 1 fix: "Monday morning. Two clubs. Call." to stop "call" being heard as "called".
+3. Timeline: voice durations + gaps into `timeline.json` / `timeline.js` (with word timestamps from `voice/words.json` for subtitle page breaks).
+4. Picture: `index.html` (page contract: `window.render(t)`, `window.DUR`, `window.READY`, `window.EV` sound cues). Review: `node core/render/still.mjs $P <times> --size 1080x1920` and `core/render/sheet.py` contact sheets; fix everything in one round.
+5. Sound: `node core/render/events.mjs $P --size 1080x1920`, then `.venv/bin/python $P/mix.py` (original chiptune + foley + voice, music ~10 dB under voice, ducked).
+6. Frames: `node core/render/video.mjs $P --size 1080x1920 --fps 24 --workers 4 --out $P/out/video.mp4`.
+7. Master: `sh core/render/mux.sh $P/out/video.mp4 $P/mix.wav $P/comment-fc-epNN.mp4 24 0` (-14 LUFS, grain 0).
+8. Deliver in the folder: mp4, `poster.jpg`, `subtitles_en.srt` (`core/render/srt.py`), `TREATMENT.md`, `CREDITS`, one-command `build.sh`. Check the first frame is clean (it is the cover).
+
+## 4. Delivery route (cloud machine to the platforms)
+1. Copy the final mp4 to `renders/`, commit, push to `main`. Get the blob SHA: `git ls-tree HEAD renders/<file>`.
+2. In the Composio workbench: `proxy_execute("GET", "/repos/borby225-cmd/fatebycomment-studio/git/blobs/<sha>", "github")`, base64-decode, check the md5 against `md5sum` locally, then `upload_local_file(path)` to get an `s3key` (works up to 100 MB).
+3. **Review upload:** `YOUTUBE_MULTIPART_UPLOAD_VIDEO` with `privacyStatus: private`, categoryId 17, the s3key. Send the owner the file (SendUserFile) and the private link.
+4. **Publish, only after explicit approval:**
+   - YouTube: `YOUTUBE_UPDATE_VIDEO` `privacy_status: public`.
+   - Instagram: `INSTAGRAM_POST_IG_USER_MEDIA` (ig_user_id, `media_type: REELS`, `share_to_feed: true`, caption, `video_file` with the s3key) then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` (`max_wait_seconds: 240`), then `INSTAGRAM_GET_IG_MEDIA` for the permalink.
+   - Put the A/B key in the YouTube description and the Instagram caption (caption pattern: punchline, one-word beat, "most liked comment decides", 4-5 hashtags; no em dashes).
+   - Post explainer comments from our accounts: `YOUTUBE_POST_COMMENT` (videoId, channelId, text) and `INSTAGRAM_POST_IG_MEDIA_COMMENTS`: "A = ..." and "B = ...". Remind the owner to pin by hand (no API can pin).
+5. Record IDs, links and post time in `PROGRESS.md`, the post in `channel/log.md`, and the open vote in `STORY.md`.
+
+## 5. Vote count (24 h after the Instagram post)
+- YouTube: `YOUTUBE_LIST_COMMENT_THREADS2` part=snippet, videoId, order=relevance, maxResults=100, textFormat=plainText, page with nextPageToken. Use `topLevelComment.snippet` textOriginal, likeCount, authorDisplayName. Exclude authorChannelId `UCnk1Mrm8yXU2XXWzD-VFU3A` (our own comments).
+- Instagram: `INSTAGRAM_GET_IG_MEDIA_COMMENTS` with fields `id,text,from,like_count,timestamp` (handle is `from.username`; the plain `username` field comes back empty). Page with `paging.cursors.after`. Exclude `fatebycomment`.
+- A vote = a comment that clearly picks one option (A/B, the option word, an obvious synonym). Ignore spam, abuse, bots.
+- **Decision = the single most-liked vote across both platforms.** Exact tie or no votes: Mum decides (in-story, and the episode says so).
+- Record the full tally (per platform, per option), the winning comment, handle, likes and platform in `STORY.md`.
+
+## 6. Scheduling
+- Use `create_trigger` with `run_once_at` (UTC) to fire into the session, for vote counts. Write the prompt so it works from a fresh container: point it at `CLAUDE.md`'s resume checklist.
