@@ -1,0 +1,119 @@
+[
+ {
+  "id": "l01",
+  "text": "First game: Harbour City.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l02",
+  "text": "The club you said no to.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l03",
+  "text": "You chose minutes. Leo gets ninety of them.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "You chose minutes. Leo gets 90 of them."
+ },
+ {
+  "id": "l04",
+  "text": "Harbour City haven't lost all season.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l05",
+  "text": "Northgate have scored four goals since August, and two of those were other teams scoring in their own net.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "Northgate have scored 4 goals since August, and two of those were other teams scoring in their own net."
+ },
+ {
+  "id": "l06",
+  "text": "Eighty-ninth minute. Nil-nil.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "Eighty-ninth minute, nil-nil."
+ },
+ {
+  "id": "l07",
+  "text": "Leo has touched the ball twice.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l08",
+  "text": "Then their captain, Dane Kessler, clips his ankle in the box.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l09",
+  "text": "Penalty.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l10",
+  "text": "Their keeper has watched all thirty-one of Leo's school goals.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "Their keeper has watched all 31 of Leo's school goals."
+ },
+ {
+  "id": "l11",
+  "text": "Every single one was left-footed.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l12",
+  "text": "Leo looks at the keeper. Then the crowd.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l13",
+  "text": "Then, somehow, his phone.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l14",
+  "text": "Left foot, the one he's waiting for?",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "l15",
+  "text": "Or the right one, which has scored zero goals in sixteen years?",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "Or the right one, which has scored zero goals in 16 years?"
+ },
+ {
+  "id": "l16",
+  "text": "Most liked comment takes Leo's first penalty.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ }
+]
