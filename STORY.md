@@ -24,8 +24,12 @@ One footballer's whole career, decided by the most-liked comment. Chosen 2026-11
 ## Canon
 | Ep | Choice offered | Result | Winning comment |
 |---|---|---|---|
-| 1 | A = MONEY (Harbour City) / B = MINUTES (Northgate Rovers) | vote open until 2026-12-01 11:09 UTC | (leading at last check: "Minutes!!!", @berintan_tudor_14, Instagram, 3 likes) |
+| 1 | A = MONEY (Harbour City) / B = MINUTES (Northgate Rovers) | **B: MINUTES. Leo signs for Northgate Rovers** (£900 a week, debut Saturday vs Harbour City). Vote closed 2026-12-01 11:09 UTC. Tally: B 5 votes, A 1 (all on Instagram; YouTube had none) | "Minutes!!!" by @berintan_tudor_14 (Instagram, 14 likes) |
 
 ## Episode 1: "Money or minutes?" (published 2026-11-30)
 Script: `series/comment-fc/ep01-script.md`. Hook: "Pick wrong and Leo's career is over." Two clubs call Leo on Monday morning; Mum asks what he actually wants; he says he'll check the comments. Ends on the menu: WHAT WILL LEO DO? A MONEY (HARBOUR CITY) / B MINUTES (NORTHGATE).
 Phone comments shown in ep 1 (fictional handles): @KEV_99 "MONEY!!", @NORTHGATE4LIFE "MINUTES", @SCOUT_DAD "TAKE THE DEBUT", @GOLDBOOT "MONEY OBVIOUSLY".
+
+### Episode 1 vote, full tally (counted 2026-12-01 11:16 UTC)
+- Instagram: @berintan_tudor_14 "Minutes!!!" B 14 likes; @akin9_38 "A MONEY" A 2; @golanabujanb "B minutes" B 1; @rynchubchub___ "B" 0; @aldin_r6 "B" 0; @luzny181 "B" 0.
+- YouTube: no votes (only our own A/B explainer comments, excluded).

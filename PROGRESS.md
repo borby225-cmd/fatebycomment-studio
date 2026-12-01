@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-01.
 
 ## Status in one paragraph
 Comment FC episode 1 ("Money or minutes?") is published on YouTube and Instagram. The audience vote closes 2026-12-01 11:09 UTC. A scheduled task fires at 11:15 UTC that day to count the vote, credit the top commenter, and produce episode 2 (uploaded PRIVATE for the owner's review). TikTok is not connected yet.
@@ -19,9 +19,9 @@ Comment FC episode 1 ("Money or minutes?") is published on YouTube and Instagram
 | Ep | Title | Status | YouTube | Instagram |
 |---|---|---|---|---|
 | 1 | Money or minutes? | PUBLISHED 2026-11-30 (owner approved) | [hZaV6YdIjC8](https://www.youtube.com/watch?v=hZaV6YdIjC8) public | [DgXQwr2tvt1](https://www.instagram.com/reel/DgXQwr2tvt1/), media id `17884542828632193`, posted 11:09 UTC |
-| 2 | (from the vote) | scheduled: production starts 2026-12-01 11:15 UTC | - | - |
+| 2 | (penalty episode) | in production since 2026-12-01 11:15 UTC | - | - |
 
-Votes seen so far on ep 1 (checked 2026-11-30 ~11:50 UTC): Instagram "Minutes!!!" by @berintan_tudor_14, 3 likes. YouTube: only the channel's own A/B explainer comments (excluded).
+Ep 1 vote result: **B MINUTES** (5 votes to 1, all Instagram). Winner "Minutes!!!" by @berintan_tudor_14, 14 likes. Full tally in STORY.md.
 
 ## Scheduled tasks
 - `trig_014iqitugpeJhqAxirtXb7Fv`, once at **2026-12-01 11:15 UTC**, fires into the original session: count the ep 1 vote on both platforms, record it in `STORY.md`, produce ep 2 per `WORKFLOW.md`, upload PRIVATE, draft Instagram, retry the test-video delete, report to the owner.
@@ -39,8 +39,7 @@ Votes seen so far on ep 1 (checked 2026-11-30 ~11:50 UTC): Instagram "Minutes!!!
 4. Grow the Instagram research sample to 6+ accounts (owner's Saved collection is the fastest source).
 
 ## Open problems
-- **YouTube quota:** the Composio-managed YouTube app shares a daily quota. Deleting the private test video `sbSqSFTQiSM` failed twice with `quotaExceeded`; uploads could fail the same way. Fix: the owner creates their own Google Cloud project (YouTube Data API v3 + OAuth client) and enters it as a custom auth config in Composio. Pending the owner.
-- **Old test video** `sbSqSFTQiSM` (private, 3 s) still on the channel. Retry the delete.
+- **YouTube quota:** the Composio-managed YouTube app shares a daily quota. It blocked deleting the test video twice on 2026-11-30 (deleted on 2026-12-01); uploads could fail the same way on a busy day. Fix: the owner creates their own Google Cloud project (YouTube Data API v3 + OAuth client) and enters it as a custom auth config in Composio. Pending the owner.
 - **TikTok:** Composio has no managed TikTok auth; the owner's own TikTok developer app lacks the scopes. Needs the Content Posting API product with Direct Post, scopes `video.upload`, `video.publish`, `user.info.basic`. Unaudited apps can only post privately. Until then, deliver a TikTok-ready file for manual upload.
 - **Pinning comments:** neither API supports it. The owner can't pin yet (account verification). Workaround in `WORKFLOW.md`.
 - **Cloud-machine limits:** YouTube full video pages bot-check this machine (titles and view counts via `yt-dlp --flat-playlist` still work); instagram.com is not reachable from here.
