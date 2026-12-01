@@ -28,7 +28,7 @@ One footballer's whole career, decided by the most-liked comment. Chosen 2026-11
 | Ep | Choice offered | Result | Winning comment |
 |---|---|---|---|
 | 1 | A = MONEY (Harbour City) / B = MINUTES (Northgate Rovers) | **B: MINUTES. Leo signs for Northgate Rovers** (£900 a week, debut Saturday vs Harbour City). Vote closed 2026-12-01 11:09 UTC. Tally: B 5 votes, A 1 (all on Instagram; YouTube had none) | "Minutes!!!" by @berintan_tudor_14 (Instagram, 14 likes) |
-| 2 | A = LEFT FOOT (the keeper knows) / B = RIGHT FOOT (0 goals ever) for Leo's first penalty | vote opens when ep 2 is published | |
+| 2 | A = LEFT FOOT (the keeper knows) / B = RIGHT FOOT (0 goals ever) for Leo's first penalty | vote open until 2026-12-02 16:35 UTC | |
 
 ## Episode 1: "Money or minutes?" (published 2026-11-30)
 Script: `series/comment-fc/ep01-script.md`. Hook: "Pick wrong and Leo's career is over." Two clubs call Leo on Monday morning; Mum asks what he actually wants; he says he'll check the comments. Ends on the menu: WHAT WILL LEO DO? A MONEY (HARBOUR CITY) / B MINUTES (NORTHGATE).
@@ -38,5 +38,5 @@ Phone comments shown in ep 1 (fictional handles): @KEV_99 "MONEY!!", @NORTHGATE4
 - Instagram: @berintan_tudor_14 "Minutes!!!" B 14 likes; @akin9_38 "A MONEY" A 2; @golanabujanb "B minutes" B 1; @rynchubchub___ "B" 0; @aldin_r6 "B" 0; @luzny181 "B" 0.
 - YouTube: no votes (only our own A/B explainer comments, excluded).
 
-## Episode 2: "Left or right?" (produced 2026-12-01, private review)
+## Episode 2: "Left or right?" (published 2026-12-01)
 Script: `series/comment-fc/ep02-script.md`. Cold open credits "Minutes!!!" by @berintan_tudor_14 (IG, 14 likes) and stamps YOU CHOSE: MINUTES. Leo's Northgate debut is against Harbour City (unbeaten). 89th minute, 0-0, Leo has touched the ball twice; Kessler clips his ankle in the box: penalty. The keeper knows all 31 of Leo's goals were left-footed. Leo looks at the keeper, the crowd, then his phone. Ends on the menu: LEO SHOOTS WITH... A LEFT FOOT / B RIGHT FOOT.

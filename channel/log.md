@@ -1,1 +1,2 @@
 2026-11-30  Comment FC ep01  formula: Binary Cliffhanger  "Pick wrong and Leo's career is over."  YT hZaV6YdIjC8  IG DgXQwr2tvt1
+2026-12-01  Comment FC ep02  formula: Binary Cliffhanger (statement-first hook)  "First game: Harbour City. The club you said no to."  YT j4ScgpWFZfY  IG Dgaa-RavPRi

@@ -16,7 +16,7 @@ Newest at the bottom. Each entry: date, decision, who decided, why.
 - **No white flash on frame 1.** Ours: the first frame is the platform cover.
 - **Ep 1 approved and published** on YouTube and Instagram by the owner's instruction.
 - **Push straight to `main`.** Owner.
-- **Delete the YouTube test video.** Owner. Blocked by YouTube quota so far.
+- **Delete the YouTube test video.** Owner. Done 2026-12-01 (quota blocked it on 2026-11-30).
 - **Vote rule: the single most-liked vote across both platforms; tie or none, Mum decides.** Owner asked for the top comments of YouTube and Instagram; tie-break is ours.
 - **Credit the top commenter in-style** (pixel reply card, not a screenshot). Owner.
 - **More effort per episode** (production standard in `WORKFLOW.md`). Owner.
@@ -31,3 +31,4 @@ Newest at the bottom. Each entry: date, decision, who decided, why.
 - **Ep 2 choice: left foot vs right foot for the penalty.** Ours, built on the series' running joke (left foot only). The keeper knowing the left foot makes both options real.
 - **Dane Kessler** introduced as Harbour City captain; all names fictional. Ours.
 - **Ep 2 uploaded PRIVATE, Instagram drafted only**, per the standing approval rule.
+- **Ep 2 approved and published** on YouTube and Instagram by the owner. Next vote count + ep 3 production scheduled the same way as ep 2 (the owner's standing request from 2026-11-30).
