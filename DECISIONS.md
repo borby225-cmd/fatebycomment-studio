@@ -23,3 +23,11 @@ Newest at the bottom. Each entry: date, decision, who decided, why.
 - **Ep 2 production runs automatically right after the vote count** (scheduled task), but goes PRIVATE for review; publishing still needs the owner's approval. Owner asked for production; the approval gate is the standing rule.
 - **Pinning can't be automated** (no API). Workaround: our own A/B explainer comments, A/B key in captions/descriptions, owner pins by hand when possible. Owner asked us to try.
 - **Persistent memory in CLAUDE.md, PROGRESS.md, WORKFLOW.md, STORY.md, DECISIONS.md**, no secrets. Owner. Older notes (`channel/NOTES.md`, `series/comment-fc/BIBLE.md`, `canon.md`, `PRODUCTION.md`) now point here.
+
+## 2026-12-01
+- **Ep 1 result: B MINUTES** (5 votes to 1, all on Instagram; winner "Minutes!!!" by @berintan_tudor_14, 14 likes). Per the vote rule.
+- **Research for ep 2 reused the 2026-11-30 passes** rather than a new /ig-viral run a day later (the skill says formulas last a season; run monthly). Ours.
+- **Ep 2 hook is statement-first** ("First game: Harbour City. The club you said no to.", hookscore 100) to test the Instagram research lead against ep 1's question-style hook. Ours.
+- **Ep 2 choice: left foot vs right foot for the penalty.** Ours, built on the series' running joke (left foot only). The keeper knowing the left foot makes both options real.
+- **Dane Kessler** introduced as Harbour City captain; all names fictional. Ours.
+- **Ep 2 uploaded PRIVATE, Instagram drafted only**, per the standing approval rule.

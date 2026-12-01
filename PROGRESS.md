@@ -19,21 +19,34 @@ Comment FC episode 1 ("Money or minutes?") is published on YouTube and Instagram
 | Ep | Title | Status | YouTube | Instagram |
 |---|---|---|---|---|
 | 1 | Money or minutes? | PUBLISHED 2026-11-30 (owner approved) | [hZaV6YdIjC8](https://www.youtube.com/watch?v=hZaV6YdIjC8) public | [DgXQwr2tvt1](https://www.instagram.com/reel/DgXQwr2tvt1/), media id `17884542828632193`, posted 11:09 UTC |
-| 2 | (penalty episode) | in production since 2026-12-01 11:15 UTC | - | - |
+| 2 | Left or right? | RENDERED 2026-12-01, uploaded PRIVATE for owner review (not public) | [j4ScgpWFZfY](https://www.youtube.com/watch?v=j4ScgpWFZfY) private | drafted, not posted (caption below) |
 
 Ep 1 vote result: **B MINUTES** (5 votes to 1, all Instagram). Winner "Minutes!!!" by @berintan_tudor_14, 14 likes. Full tally in STORY.md.
 
+## Episode 2 Instagram caption (draft, awaiting approval)
+```
+You chose minutes. Now Leo has to take his first penalty.
+
+A = left foot (the keeper knows)
+B = right foot (0 goals ever)
+
+Most liked comment decides.
+
+#football #animation #pixelart #footballcareer #commentfc
+```
+
 ## Scheduled tasks
-- `trig_014iqitugpeJhqAxirtXb7Fv`, once at **2026-12-01 11:15 UTC**, fires into the original session: count the ep 1 vote on both platforms, record it in `STORY.md`, produce ep 2 per `WORKFLOW.md`, upload PRIVATE, draft Instagram, retry the test-video delete, report to the owner.
+- `trig_014iqitugpeJhqAxirtXb7Fv` (ep 1 vote count + ep 2 production) fired 2026-12-01 11:15 UTC and completed. None pending. When ep 2 is published, schedule its vote count for 24 h after the Instagram post.
 
 ## Done
 - 2026-11-30: repo set up (skills, bootstrap, voice profile from 3 reference reels); Composio connections; upload and delivery route verified end to end.
 - 2026-11-30: niche research on YouTube (354 Shorts, 14 channels) and Instagram (43 reels, 4 accounts, done from a session on Fuji). See `research/`.
 - 2026-11-30: series chosen (Comment FC), ep 1 scripted, approved, rendered (16-bit Pixel RPG, 9:16, 44.9 s), approved, published on both platforms.
 - 2026-11-30: vote counting verified (both platforms return comments with like counts and handles).
+- 2026-12-01: ep 1 vote counted (B MINUTES); test video deleted; ep 2 scripted (hook 100, humanizer 78), produced to the new standard (46.5 s), uploaded PRIVATE.
 
 ## Next
-1. 2026-12-01 11:15 UTC: scheduled vote count + ep 2 production (see above). Send the owner the tally, script, private link and file.
+1. Owner reviews ep 2 (private link + file sent 2026-12-01).
 2. After the owner approves ep 2: publish on YouTube + Instagram, post the A/B explainer comments, A/B key in description/caption, remind the owner to pin.
 3. After ep 2 is out: compare ep 1's comment rate with the research benchmark (about 1 comment per 600-2,400 views).
 4. Grow the Instagram research sample to 6+ accounts (owner's Saved collection is the fastest source).
