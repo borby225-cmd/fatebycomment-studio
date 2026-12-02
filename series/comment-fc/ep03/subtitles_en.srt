@@ -1,59 +1,83 @@
 1
-00:00:00,250 --> 00:00:03,362
-Their keeper studied 31 of Leo's goals.
+00:00:00,250 --> 00:00:02,462
+The best comment got 0 likes.
 
 2
-00:00:03,362 --> 00:00:05,922
-One of you beat him in one comment.
+00:00:02,462 --> 00:00:03,860
+You didn't read it.
 
 3
-00:00:05,972 --> 00:00:08,003
-Six steps, like a right-footer.
+00:00:03,960 --> 00:00:05,309
+Sorry, David.
 
 4
-00:00:08,003 --> 00:00:13,806
-Which is bold, because in sixteen years Leo's right foot has done nothing except hold him up.
+00:00:05,459 --> 00:00:07,626
+The rest of you picked the right foot.
 
 5
-00:00:13,806 --> 00:00:16,578
-The keeper buys it. He dives the wrong way.
+00:00:07,626 --> 00:00:10,161
+0 goals in 16 years.
 
 6
-00:00:16,578 --> 00:00:18,910
-Leo switches feet at the last step.
+00:00:10,161 --> 00:00:13,276
+Their keeper studied 31 left-footed goals.
 
 7
-00:00:18,910 --> 00:00:20,758
-Left foot. Bottom corner.
+00:00:13,276 --> 00:00:14,964
+He's ready for the left.
 
 8
-00:00:20,758 --> 00:00:23,461
-Goal. Northgate 1, Harbour City 0.
+00:00:14,964 --> 00:00:18,915
+Leo swings his right foot for the first time in 16 years.
 
 9
-00:00:23,561 --> 00:00:30,537
-The champions' first loss all season, and it's to a team that had scored four goals since August, two of them by accident.
+00:00:18,915 --> 00:00:20,323
+He scuffs it.
 
 10
-00:00:30,587 --> 00:00:33,181
-Ninety-third minute. Kessler's furious.
+00:00:20,323 --> 00:00:22,503
+The keeper dives left anyway.
 
 11
-00:00:33,181 --> 00:00:35,190
-He shoves Leo in the chest.
+00:00:22,503 --> 00:00:28,319
+The ball rolls down the middle at about 4 miles an hour, and nobody in the stadium is breathing.
 
 12
-00:00:35,190 --> 00:00:37,360
-Right in front of the referee.
+00:00:28,319 --> 00:00:30,024
+It crosses the line.
 
 13
-00:00:37,360 --> 00:00:40,086
-If Leo goes down, Kessler's sent off.
+00:00:30,074 --> 00:00:32,777
+Goal. Northgate 1, Harbour City 0.
 
 14
-00:00:40,186 --> 00:00:42,530
-Stay on your feet, or go down?
+00:00:32,877 --> 00:00:35,379
+The champions' first loss all season.
 
 15
-00:00:42,580 --> 00:00:45,669
+00:00:35,379 --> 00:00:37,591
+To a foot that had never scored.
+
+16
+00:00:37,641 --> 00:00:40,235
+Ninety-third minute. Kessler's furious.
+
+17
+00:00:40,235 --> 00:00:42,244
+He shoves Leo in the chest.
+
+18
+00:00:42,244 --> 00:00:44,414
+Right in front of the referee.
+
+19
+00:00:44,414 --> 00:00:47,140
+If Leo goes down, Kessler's sent off.
+
+20
+00:00:47,240 --> 00:00:49,584
+Stay on your feet, or go down?
+
+21
+00:00:49,634 --> 00:00:52,723
 Most liked comment decides Leo's next move.

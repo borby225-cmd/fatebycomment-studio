@@ -1,64 +1,107 @@
 [
  {
   "id": "l01",
-  "text": "Their keeper studied thirty-one of Leo's goals.",
+  "text": "The best comment got zero likes.",
   "voice": "bm_george",
   "speed": 1.15,
   "lang": "en-gb",
-  "sub": "Their keeper studied 31 of Leo's goals.",
-  "asr": "Their keeper studied 31 of Leo's goals."
+  "sub": "The best comment got 0 likes.",
+  "asr": "The best comment got zero likes."
  },
  {
   "id": "l02",
-  "text": "One of you beat him in one comment.",
+  "text": "You didn't read it.",
   "voice": "bm_george",
   "speed": 1.15,
   "lang": "en-gb",
-  "sub": "One of you beat him in one comment."
+  "sub": "You didn't read it."
  },
  {
   "id": "l03",
-  "text": "Six steps, like a right-footer.",
+  "text": "Sorry, David.",
   "voice": "bm_george",
   "speed": 1.15,
   "lang": "en-gb",
-  "sub": "Six steps, like a right-footer."
+  "sub": "Sorry, David."
  },
  {
   "id": "l04",
-  "text": "Which is bold, because in sixteen years Leo's right foot has done nothing except hold him up.",
+  "text": "The rest of you picked the right foot.",
   "voice": "bm_george",
   "speed": 1.15,
   "lang": "en-gb",
-  "sub": "Which is bold, because in sixteen years Leo's right foot has done nothing except hold him up.",
-  "asr": "Which is bold, because in 16 years Leo's right foot has done nothing except hold him up."
+  "sub": "The rest of you picked the right foot."
  },
  {
   "id": "l05",
-  "text": "The keeper buys it. He dives the wrong way.",
+  "text": "Zero goals in sixteen years.",
   "voice": "bm_george",
   "speed": 1.15,
   "lang": "en-gb",
-  "sub": "The keeper buys it. He dives the wrong way."
+  "sub": "0 goals in 16 years.",
+  "asr": "Zero goals in 16 years."
  },
  {
   "id": "l06",
-  "text": "Leo switches feet at the last step.",
+  "text": "Their keeper studied thirty-one left-footed goals.",
   "voice": "bm_george",
   "speed": 1.15,
   "lang": "en-gb",
-  "sub": "Leo switches feet at the last step."
+  "sub": "Their keeper studied 31 left-footed goals.",
+  "asr": "Their keeper studied 31 left-footed goals."
  },
  {
   "id": "l07",
-  "text": "Left foot. Bottom corner.",
+  "text": "He's ready for the left.",
   "voice": "bm_george",
   "speed": 1.15,
   "lang": "en-gb",
-  "sub": "Left foot. Bottom corner."
+  "sub": "He's ready for the left."
  },
  {
   "id": "l08",
+  "text": "Leo swings his right foot for the first time in sixteen years.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "sub": "Leo swings his right foot for the first time in 16 years.",
+  "asr": "Leo swings his right foot for the first time in 16 years."
+ },
+ {
+  "id": "l09",
+  "text": "He scuffs it.",
+  "voice": "bm_george",
+  "speed": 0.95,
+  "lang": "en-gb",
+  "sub": "He scuffs it."
+ },
+ {
+  "id": "l10",
+  "text": "The keeper dives left anyway.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "sub": "The keeper dives left anyway."
+ },
+ {
+  "id": "l11",
+  "text": "The ball rolls down the middle at about four miles an hour, and nobody in the stadium is breathing.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "sub": "The ball rolls down the middle at about 4 miles an hour, and nobody in the stadium is breathing.",
+  "asr": "The ball rolls down the middle at about 4 miles an hour, and nobody in the stadium is breathing."
+ },
+ {
+  "id": "l12",
+  "text": "It crosses the line.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "sub": "It crosses the line."
+ },
+ {
+  "id": "l13",
   "text": "Goal. Northgate one, Harbour City nil.",
   "voice": "bm_george",
   "speed": 1.15,
@@ -67,16 +110,23 @@
   "asr": "Goal. Northgate 1, Harbour City nil."
  },
  {
-  "id": "l09",
-  "text": "The champions' first loss all season, and it's to a team that had scored four goals since August, two of them by accident.",
+  "id": "l14",
+  "text": "The champions' first loss all season.",
   "voice": "bm_george",
   "speed": 1.15,
   "lang": "en-gb",
-  "sub": "The champions' first loss all season, and it's to a team that had scored four goals since August, two of them by accident.",
-  "asr": "The champions' first loss all season, and it's to a team that had scored 4 goals since August, two of them by accident."
+  "sub": "The champions' first loss all season."
  },
  {
-  "id": "l10",
+  "id": "l15",
+  "text": "To a foot that had never scored.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "sub": "To a foot that had never scored."
+ },
+ {
+  "id": "l16",
   "text": "Ninety-third minute. Kessler's furious.",
   "voice": "bm_george",
   "speed": 1.15,
@@ -85,7 +135,7 @@
   "asr": "93rd minute. Kessler's furious."
  },
  {
-  "id": "l11",
+  "id": "l17",
   "text": "He shoves Leo in the chest.",
   "voice": "bm_george",
   "speed": 1.15,
@@ -93,7 +143,7 @@
   "sub": "He shoves Leo in the chest."
  },
  {
-  "id": "l12",
+  "id": "l18",
   "text": "Right in front of the referee.",
   "voice": "bm_george",
   "speed": 1.15,
@@ -101,7 +151,7 @@
   "sub": "Right in front of the referee."
  },
  {
-  "id": "l13",
+  "id": "l19",
   "text": "If Leo goes down, Kessler's sent off.",
   "voice": "bm_george",
   "speed": 1.15,
@@ -109,7 +159,7 @@
   "sub": "If Leo goes down, Kessler's sent off."
  },
  {
-  "id": "l14",
+  "id": "l20",
   "text": "Stay on your feet, or go down?",
   "voice": "bm_george",
   "speed": 1.15,
@@ -117,7 +167,7 @@
   "sub": "Stay on your feet, or go down?"
  },
  {
-  "id": "l15",
+  "id": "l21",
   "text": "Most liked comment decides Leo's next move.",
   "voice": "bm_george",
   "speed": 1.15,

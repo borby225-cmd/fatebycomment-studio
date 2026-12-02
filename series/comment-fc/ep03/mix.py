@@ -11,7 +11,7 @@ ev = json.load(open(os.path.join(HERE, "events.json")))["ev"]
 DUR = tl["dur"]
 N = int(DUR * SR) + SR
 lines = {l["id"]: l for l in tl["lines"]}
-T = {k: lines[v]["t0"] for k, v in {"d1": "l03", "d3": "l05", "d4": "l06", "d5": "l08", "d6": "l09", "d7": "l10", "d8": "l13", "d9": "l14", "d10": "l15"}.items()}
+T = {k: lines[v]["t0"] for k, v in {"e1": "l04", "e2": "l06", "e3": "l08", "e5": "l10", "e6": "l11", "cross": "l12", "e7": "l13", "e9": "l16", "e10": "l19", "e11": "l20", "e12": "l21"}.items()}
 
 def hz(n):  # midi -> Hz
     return 440.0 * 2 ** ((n - 69) / 12)
@@ -76,26 +76,27 @@ def section(t0, t1, root, mode="major", lead=True, bass=True, drums=True, dens=1
         k += 1
 
 
-# cold open + run-up: tense pulse on one note, building
-t = 0.0
-while t < T["d3"] - 0.05:
-    add(music, pulse(hz(57), B / 2 * 0.8, 0.125, 0.06 + 0.04 * t / T["d3"]), t)
+# cold open: David's comment, a sad little descending figure; then the vote, brighter
+for i, n in enumerate([64, 62, 60, 57]):
+    add(music, pulse(hz(n), 0.35, 0.5, 0.07), 1.6 + i * 0.3)
+section(T["e1"], T["e3"], 60, drums=False, duty=0.25)
+# the right foot's first swing: tense single-note build
+t = T["e3"]
+while t < T["e6"] - 0.05:
+    add(music, pulse(hz(57), B / 2 * 0.8, 0.125, 0.06 + 0.05 * (t - T["e3"]) / (T["e6"] - T["e3"])), t)
     add(music, tri(hz(33), B / 2 * 0.9, 0.2), t)
     t += B / 2
-# the dive and the switch: double time
-section(T["d3"], T["d5"] - 0.05, 57, minor=True, fast=True)
+# the slow roll: music stops; only heartbeats (in the foley) until the ball crosses
 # GOAL: fanfare, then the motif in major, full band
 for i, n in enumerate([72, 76, 79, 84, 88]):
-    add(music, pulse(hz(n), 0.4 if i < 4 else 1.2, 0.25, 0.11), T["d5"] + i * 0.1)
-section(T["d5"] + 0.6, T["d7"], 64)
-# 93rd minute: minor, drums only on the off-beat
-section(T["d7"], T["d8"], 57, minor=True, duty=0.125)
-# freeze + choice: heartbeat carries it, bass pulse under the split screen
-t = T["d9"]
-while t < T["d10"] - 0.05:
+    add(music, pulse(hz(n), 0.4 if i < 4 else 1.2, 0.25, 0.11), T["e7"] + i * 0.1)
+section(T["e7"] + 0.6, T["e9"], 64)
+section(T["e9"], T["e10"], 57, minor=True, duty=0.125)
+t = T["e11"]
+while t < T["e12"] - 0.05:
     add(music, tri(hz(45), B * 0.45, 0.2), t)
     t += B
-t = T["d10"]
+t = T["e12"]
 loop = [57, 60, 64, 60, 62, 65, 69, 68]
 k = 0
 while t < DUR - 0.6:
@@ -209,9 +210,10 @@ for e in ev:
 # stadium bed: filtered noise, swells with the scene, quiet during the phone freeze
 bed = lowpass(rng.standard_normal(N).astype(np.float32), 700) * 0.18
 lvl = np.ones(N, np.float32)
-lvl[int(T["d5"] * SR):int(T["d6"] * SR)] = 1.6
-lvl[int(T["d8"] * SR):] = 0.15
-lvl[int(T["d10"] * SR):] = 0.4
+lvl[int(T["e6"] * SR):int(T["cross"] * SR)] = 0.05
+lvl[int(T["e7"] * SR):int((T["e7"] + 3) * SR)] = 1.6
+lvl[int(T["e10"] * SR):] = 0.15
+lvl[int(T["e12"] * SR):] = 0.4
 crowd += bed * lowpass(lvl, 2)
 fx += crowd * 0.5
 # ---------- voice ----------
