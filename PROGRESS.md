@@ -20,7 +20,7 @@ Comment FC episode 1 ("Money or minutes?") is published on YouTube and Instagram
 |---|---|---|---|---|
 | 1 | Money or minutes? | PUBLISHED 2026-11-30 (owner approved) | [hZaV6YdIjC8](https://www.youtube.com/watch?v=hZaV6YdIjC8) public | [DgXQwr2tvt1](https://www.instagram.com/reel/DgXQwr2tvt1/), media id `17884542828632193`, posted 11:09 UTC |
 | 2 | Left or right? | PUBLISHED 2026-12-01 (owner approved) | [j4ScgpWFZfY](https://www.youtube.com/watch?v=j4ScgpWFZfY) public | [Dgaa-RavPRi](https://www.instagram.com/reel/Dgaa-RavPRi/), media id `18137533519669001`, posted 16:35 UTC |
-| 3 | Stay up or go down? | RENDERED 2026-12-02, uploaded PRIVATE for owner review (not public) | [6QbiNncI8SM](https://www.youtube.com/watch?v=6QbiNncI8SM) private | drafted, not posted (caption below) |
+| 3 | Stay up or go down? | FIXED version rendered 2026-12-02 (renders/comment-fc-ep03.mp4, logic fixes + more animation) and sent to the owner; NOT re-uploaded (owner declined the upload call). YouTube still holds the OLD private version | [6QbiNncI8SM](https://www.youtube.com/watch?v=6QbiNncI8SM) private, outdated: replace or delete on approval | drafted, not posted (caption below) |
 
 Ep 1 vote result: **B MINUTES** (5 votes to 1, all Instagram). Winner "Minutes!!!" by @berintan_tudor_14, 14 likes. Full tally in STORY.md.
 
