@@ -20,7 +20,7 @@ Comment FC episode 1 ("Money or minutes?") is published on YouTube and Instagram
 |---|---|---|---|---|
 | 1 | Money or minutes? | PUBLISHED 2026-11-30 (owner approved) | [hZaV6YdIjC8](https://www.youtube.com/watch?v=hZaV6YdIjC8) public | [DgXQwr2tvt1](https://www.instagram.com/reel/DgXQwr2tvt1/), media id `17884542828632193`, posted 11:09 UTC |
 | 2 | Left or right? | PUBLISHED 2026-12-01 (owner approved) | [j4ScgpWFZfY](https://www.youtube.com/watch?v=j4ScgpWFZfY) public | [Dgaa-RavPRi](https://www.instagram.com/reel/Dgaa-RavPRi/), media id `18137533519669001`, posted 16:35 UTC |
-| 3 | Stay up or go down? (right-foot version) | REMADE 2026-12-02 for B RIGHT FOOT, uploaded PRIVATE for owner review | [ipcbrv0m7ug](https://www.youtube.com/watch?v=ipcbrv0m7ug) private. Old left-foot private upload [6QbiNncI8SM](https://www.youtube.com/watch?v=6QbiNncI8SM) is obsolete (delete on the owner's OK) | drafted, not posted |
+| 3 | Stay up or go down? (right-foot version) | APPROVED 2026-12-02. Instagram PUBLISHED; YouTube public + old-version delete pending the quota reset (task 08:20 UTC 2026-12-03) | [ipcbrv0m7ug](https://www.youtube.com/watch?v=ipcbrv0m7ug) still private until the reset; obsolete [6QbiNncI8SM](https://www.youtube.com/watch?v=6QbiNncI8SM) to be deleted | [Dgdwb-PqRQw](https://www.instagram.com/reel/Dgdwb-PqRQw/), media id `17959394034315287`, posted 2026-12-02 23:41 UTC, no explainer comments |
 
 Ep 1 vote result: **B MINUTES** (5 votes to 1, all Instagram). Winner "Minutes!!!" by @berintan_tudor_14, 14 likes. Full tally in STORY.md.
 
@@ -45,7 +45,8 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 ## Scheduled tasks
 - `trig_014iqitugpeJhqAxirtXb7Fv` (ep 1 vote count + ep 2 production) fired 2026-12-01 11:15 UTC and completed.
 - `trig_016i7Hp9MkfsjHs74UQoTXRR` (ep 2 vote count + ep 3 production) fired 2026-12-02 16:42 UTC and completed.
-- `trig_019c96SZzVjSVB4fxRKEV3Yd`, once at **2026-12-03 08:20 UTC**: retry the ep 2 YouTube vote count after the quota reset; tell the owner if it flips the result.
+- `trig_019c96SZzVjSVB4fxRKEV3Yd`, once at **2026-12-03 08:20 UTC**: YouTube catch-up after the quota reset: make ep 3 public, delete the old left-foot upload, record the ep 2 YouTube tally.
+- `trig_01TdvhW3PyF52RVAtZpNM8TZ`, once at **2026-12-03 23:47 UTC**: count the ep 3 vote (viewers' comments only), produce ep 4, upload PRIVATE, report.
 
 ## Done
 - 2026-11-30: repo set up (skills, bootstrap, voice profile from 3 reference reels); Composio connections; upload and delivery route verified end to end.
@@ -56,7 +57,8 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - 2026-12-02: ep 2 vote counted on Instagram (A LEFT FOOT, @davidbr0wn51); YouTube comments blocked by quota; ep 3 made for A, then remade for B RIGHT FOOT after the owner's ruling (hook 80.8, humanizer 75.9, 54 s, logic check passed), uploaded PRIVATE.
 
 ## Next
-1. Owner reviews the remade ep 3 (private link + file sent 2026-12-02).
+1. 2026-12-03 08:20 UTC: YouTube catch-up (ep 3 public, old version deleted).
+2. 2026-12-03 23:47 UTC: ep 3 vote count + ep 4 production.
 2. After the owner approves ep 3: publish routine (WORKFLOW.md section 4) and schedule its vote count.
 3. After ep 2 is out: compare ep 1's comment rate with the research benchmark (about 1 comment per 600-2,400 views).
 4. Grow the Instagram research sample to 6+ accounts (owner's Saved collection is the fastest source).

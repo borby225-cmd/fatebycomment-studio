@@ -30,7 +30,7 @@ One footballer's whole career, decided by the most-liked comment. Chosen 2026-11
 |---|---|---|---|
 | 1 | A = MONEY (Harbour City) / B = MINUTES (Northgate Rovers) | **B: MINUTES. Leo signs for Northgate Rovers** (£900 a week, debut Saturday vs Harbour City). Vote closed 2026-12-01 11:09 UTC. Tally: B 5 votes, A 1 (all on Instagram; YouTube had none) | "Minutes!!!" by @berintan_tudor_14 (Instagram, 14 likes) |
 | 2 | A = LEFT FOOT (the keeper knows) / B = RIGHT FOOT (0 goals ever) for Leo's first penalty | **B: RIGHT FOOT** (owner ruling 2026-12-02: likes on our "B = Right foot" comment, 3 on Instagram, beat the only real vote, 0 likes; the owner reports viewers on both platforms chose right foot) | the comment section (our B explainer, 3 likes on Instagram); runner-up credited in ep 3: @davidbr0wn51 (0 likes, "Sorry, David") |
-| 3 | A = STAY UP (win clean) / B = GO DOWN (Kessler sent off) after Kessler's shove in the 93rd minute | vote opens when ep 3 is published | |
+| 3 | A = STAY UP (win clean) / B = GO DOWN (Kessler sent off) after Kessler's shove in the 93rd minute | vote open until 2026-12-03 23:41 UTC (Instagram); viewers' comments only | |
 
 ## Episode 1: "Money or minutes?" (published 2026-11-30)
 Script: `series/comment-fc/ep01-script.md`. Hook: "Pick wrong and Leo's career is over." Two clubs call Leo on Monday morning; Mum asks what he actually wants; he says he'll check the comments. Ends on the menu: WHAT WILL LEO DO? A MONEY (HARBOUR CITY) / B MINUTES (NORTHGATE).
@@ -49,5 +49,5 @@ Script: `series/comment-fc/ep02-script.md`. Cold open credits "Minutes!!!" by @b
 - Our own explainers: "B = Right foot (0 goals ever)" 3 likes (counted as votes by the owner's ruling, so B wins); "A = Left foot (the keeper knows)" 0 likes. The 3 likes on the B explainer may be people voting by liking; flagged to the owner.
 - YouTube: NOT COUNTED. Composio's shared YouTube quota was exhausted (403 quotaExceeded) at count time; ep 1 had no YouTube votes.
 
-## Episode 3: "Stay up or go down?" (remade 2026-12-02 for the right foot)
+## Episode 3: "Stay up or go down?" (remade for the right foot; published 2026-12-02)
 Script: `series/comment-fc/ep03-script.md`. Cold open: @davidbr0wn51's comment, "best comment we got, zero likes. Sorry, David."; then the comment section's choice (right foot, 3 likes). Leo hits it with his right foot for the first time in his life, scuffs it, it rolls down the middle at four miles an hour past a keeper who dived for the left: goal, 1-0, the champions' first loss. 93rd minute: Kessler shoves Leo in front of the referee. Ends on the menu: A STAY UP (WIN CLEAN) / B GO DOWN (KESSLER OFF).
