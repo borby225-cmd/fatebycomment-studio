@@ -28,7 +28,7 @@ One footballer's whole career, decided by the most-liked comment. Chosen 2026-11
 | Ep | Choice offered | Result | Winning comment |
 |---|---|---|---|
 | 1 | A = MONEY (Harbour City) / B = MINUTES (Northgate Rovers) | **B: MINUTES. Leo signs for Northgate Rovers** (£900 a week, debut Saturday vs Harbour City). Vote closed 2026-12-01 11:09 UTC. Tally: B 5 votes, A 1 (all on Instagram; YouTube had none) | "Minutes!!!" by @berintan_tudor_14 (Instagram, 14 likes) |
-| 2 | A = LEFT FOOT (the keeper knows) / B = RIGHT FOOT (0 goals ever) for Leo's first penalty | vote open until 2026-12-02 16:35 UTC | |
+| 2 | A = LEFT FOOT (the keeper knows) / B = RIGHT FOOT (0 goals ever) for Leo's first penalty | **A: LEFT FOOT**, taken @davidbr0wn51's way: a right-footer's run-up, then the left foot (rule as written: the only real vote; see tally) | "Leo runs up to take it as if he's right footed but takes it, cheekily, with his standing left foot" by @davidbr0wn51 (Instagram, 0 likes) |
 
 ## Episode 1: "Money or minutes?" (published 2026-11-30)
 Script: `series/comment-fc/ep01-script.md`. Hook: "Pick wrong and Leo's career is over." Two clubs call Leo on Monday morning; Mum asks what he actually wants; he says he'll check the comments. Ends on the menu: WHAT WILL LEO DO? A MONEY (HARBOUR CITY) / B MINUTES (NORTHGATE).
@@ -40,3 +40,9 @@ Phone comments shown in ep 1 (fictional handles): @KEV_99 "MONEY!!", @NORTHGATE4
 
 ## Episode 2: "Left or right?" (published 2026-12-01)
 Script: `series/comment-fc/ep02-script.md`. Cold open credits "Minutes!!!" by @berintan_tudor_14 (IG, 14 likes) and stamps YOU CHOSE: MINUTES. Leo's Northgate debut is against Harbour City (unbeaten). 89th minute, 0-0, Leo has touched the ball twice; Kessler clips his ankle in the box: penalty. The keeper knows all 31 of Leo's goals were left-footed. Leo looks at the keeper, the crowd, then his phone. Ends on the menu: LEO SHOOTS WITH... A LEFT FOOT / B RIGHT FOOT.
+
+### Episode 2 vote, full tally (counted 2026-12-02 16:45 UTC)
+- Instagram votes: @davidbr0wn51 "Leo runs up to take it as if he's right footed but takes it, cheekily, with his standing left foot" = A (0 likes). Only vote.
+- Instagram non-votes: @berintan_tudor_14 "No way they featured me💀" (2 likes, reaction to the ep 2 credit).
+- Our own explainers (excluded by the rule): "B = Right foot (0 goals ever)" 3 likes; "A = Left foot (the keeper knows)" 0 likes. The 3 likes on the B explainer may be people voting by liking; flagged to the owner.
+- YouTube: NOT COUNTED. Composio's shared YouTube quota was exhausted (403 quotaExceeded) at count time; ep 1 had no YouTube votes.
