@@ -32,3 +32,9 @@ Newest at the bottom. Each entry: date, decision, who decided, why.
 - **Dane Kessler** introduced as Harbour City captain; all names fictional. Ours.
 - **Ep 2 uploaded PRIVATE, Instagram drafted only**, per the standing approval rule.
 - **Ep 2 approved and published** on YouTube and Instagram by the owner. Next vote count + ep 3 production scheduled the same way as ep 2 (the owner's standing request from 2026-11-30).
+
+## 2026-12-02
+- **Ep 2 result: A LEFT FOOT**, by the rule as written: the only real vote was @davidbr0wn51's (0 likes) on Instagram. Our "B = Right foot" explainer had 3 likes, but our own comments are excluded; flagged to the owner (should explainer likes count as votes from now on?). Ours, pending the owner.
+- **YouTube vote not counted for ep 2**: Composio's shared YouTube quota was exhausted (403) at count time; a recheck is scheduled after the reset. Uploads still worked.
+- **Ep 3 story: the penalty is scored @davidbr0wn51's way**, Northgate win 1-0, and the new choice is a moral one (stay up / go down after Kessler's shove). Ours: a dilemma should split the comments more than another money/club choice.
+- **Ep 3 hook statement-first** ("Their keeper studied 31 of Leo's goals. One of you beat him in one comment.", 73). Ours.
