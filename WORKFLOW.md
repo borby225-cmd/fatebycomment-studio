@@ -66,15 +66,15 @@ Run from `$LIB=~/lemo-opuscar`, project folder `P=series/comment-fc/epNN` (absol
    - YouTube: `YOUTUBE_UPDATE_VIDEO` `privacy_status: public`.
    - Instagram: `INSTAGRAM_POST_IG_USER_MEDIA` (ig_user_id, `media_type: REELS`, `share_to_feed: true`, caption, `video_file` with the s3key) then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` (`max_wait_seconds: 240`), then `INSTAGRAM_GET_IG_MEDIA` for the permalink.
    - Put the A/B key in the YouTube description and the Instagram caption (caption pattern: punchline, one-word beat, "most liked comment decides", 4-5 hashtags; no em dashes).
-   - Post explainer comments from our accounts: `YOUTUBE_POST_COMMENT` (videoId, channelId, text) and `INSTAGRAM_POST_IG_MEDIA_COMMENTS`: "A = ..." and "B = ...". Remind the owner to pin by hand (no API can pin).
+   - Do NOT post A/B explainer comments (owner, 2026-12-02): viewers vote in their own comments. The A/B key lives in the caption, description and end card.
 5. Record IDs, links and post time in `PROGRESS.md`, the post in `channel/log.md`, and the open vote in `STORY.md`.
 
 ## 5. Vote count (24 h after the Instagram post)
 - YouTube: `YOUTUBE_LIST_COMMENT_THREADS2` part=snippet, videoId, order=relevance, maxResults=100, textFormat=plainText, page with nextPageToken. Use `topLevelComment.snippet` textOriginal, likeCount, authorDisplayName. Exclude authorChannelId `UCnk1Mrm8yXU2XXWzD-VFU3A` (our own comments).
 - Instagram: `INSTAGRAM_GET_IG_MEDIA_COMMENTS` with fields `id,text,from,like_count,timestamp` (handle is `from.username`; the plain `username` field comes back empty). Page with `paging.cursors.after`. Exclude `fatebycomment`.
 - A vote = a comment that clearly picks one option (A/B, the option word, an obvious synonym). Ignore spam, abuse, bots.
-- **Our own A/B explainer comments count too (owner, 2026-12-02):** the likes on "A = ..." are votes for A, the likes on "B = ..." are votes for B. Read them on both platforms (they are excluded from the commenter list, not from the count).
-- **Decision = the single most-liked vote across both platforms, explainer comments included.** Exact tie or no votes: Mum decides (in-story, and the episode says so).
+- **No explainer comments from ep 3 on (owner, 2026-12-02).** For ep 1-2 (which have them), likes on our "A = ..."/"B = ..." comments count as votes for that option.
+- **Decision = the single most-liked vote across both platforms.** Exact tie or no votes: Mum decides (in-story, and the episode says so).
 - **Who gets the credit card:** the most-liked real (non-channel) comment that picked the winning option. If no real comment picked it (the win came from likes on our explainer), the cold open credits "the comment section": our explainer card with its like count, e.g. "B = RIGHT FOOT, 3 LIKES".
 - Record the full tally (per platform, per option), the winning comment, handle, likes and platform in `STORY.md`.
 
