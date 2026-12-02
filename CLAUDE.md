@@ -26,7 +26,8 @@ This file and the four below are the project's memory. A new session must be abl
 - The @whatifbagel reels listed in `channel/voice.md` are a **style reference only**. Never reuse their premises, scenarios, jokes, lines or captions.
 - Every content cycle starts with `/ig-viral` research (findings in `research/`).
 - Video plans come from the owner. Comment FC is the approved series; each new episode continues the story from the vote.
-- Put real effort into every episode (see the production standard in `WORKFLOW.md`).
+- Put real effort into every episode (see the production standard in `WORKFLOW.md`), and run the **logic check** (direction, orientation, scale, positions, continuity) before every delivery. Each episode should have more animation than the last.
+- Likes on our own A/B explainer comments count as votes (owner, 2026-12-02).
 - Push directly to `main` (owner's instruction, 2026-11-30).
 - Credit the top commenter at the start of each episode, redrawn in our pixel style (not a screenshot).
 - Pinning comments can't be automated; post explainer comments and put the A/B key in captions instead, and remind the owner to pin by hand.

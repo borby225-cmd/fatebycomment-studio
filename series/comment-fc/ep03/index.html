@@ -13,9 +13,9 @@ const img=sx.createImageData(W,H);
 const fb=new Uint8Array(W*H), fb2=new Uint8Array(W*H);
 // ENDESGA-32 (free palette) + index 32: Leo's gold boot, protected from every palette effect.
 const PAL=['be4a2f','d77643','ead4aa','e4a672','b86f50','733e39','3e2731','a22633','e43b44','f77622','feae34','fee761','63c74d','3e8948','265c42','193c3e','124e89','0099db','2ce8f5','ffffff','c0cbdc','8b9bb4','5a6988','3a4466','262b44','181425','ff0044','68386c','b55088','f6757a','e8b796','c28569','ffc23a'].map(h=>[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]);
-const GOLD=32,INK=25;
+const GOLD=32,INK=25;PAL.push([255,42,58]);const REDP=33;
 function nearest(r,g,b,limit){let bi=0,bd=1e9;for(let i=0;i<32;i++){if(limit&&!limit.includes(i))continue;const p=PAL[i];const d=(p[0]-r)**2*0.3+(p[1]-g)**2*0.59+(p[2]-b)**2*0.11;if(d<bd){bd=d;bi=i}}return bi}
-function makeLut(f){const l=new Uint8Array(33);for(let i=0;i<32;i++){const[r,g,b]=f(PAL[i]);l[i]=nearest(r,g,b)}l[GOLD]=GOLD;return l}
+function makeLut(f){const l=new Uint8Array(34);for(let i=0;i<32;i++){const[r,g,b]=f(PAL[i]);l[i]=nearest(r,g,b)}l[GOLD]=GOLD;l[REDP]=REDP;return l}
 const LUT={id:makeLut(p=>p),
  night:makeLut(([r,g,b])=>[r*0.42,g*0.5,b*0.85+18]),
  dawn:makeLut(([r,g,b])=>[r*0.75+20,g*0.65+8,b*0.7+10]),
@@ -71,6 +71,8 @@ const SIDE_L=[["...kbk.kbk..","..ksk...ksk.",".kwk.....kwk","knnk....kGGk","kkk.
 const side=f=>SIDE_U.concat(SIDE_L[((f%4)+4)%4]);
 const ARMBAND=["kkk","k1k","kkk"];
 const HEART=[".kk.kk.","k88k88k","k88888k",".k888k.","..k8k..","...k..."];
+function sprRotL(a,x,y,map,sc=1){for(let j=0;j<a.length;j++){const r=a[j];for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.')continue;const c=map[ch];if(c===undefined)continue;for(let u=0;u<sc;u++)for(let v=0;v<sc;v++)px(x+j*sc+u,y+(r.length-1-i)*sc+v,c)}}}
+function flashes(t,n=10){for(let i=0;i<n;i++){if(hash(i*13+Math.floor(t*10))<0.25)px(Math.round(hash(i*7)*W),72+Math.round(hash(i*11)*34),19)}}
 function sprRot(a,x,y,map,sc=1){const h=a.length;for(let j=0;j<h;j++){const r=a[j];for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.')continue;const c=map[ch];if(c===undefined)continue;for(let u=0;u<sc;u++)for(let v=0;v<sc;v++)px(x+(h-1-j)*sc+u,y+i*sc+v,c)}}}
 function shadow(x,y,w){for(let i=-w;i<=w;i++)px(x+i,y,i%2?13:14)}
 function ballAt(x,y,h){shadow(Math.round(x),Math.round(y)+2,3);spr(BALL,Math.round(x)-2,Math.round(y-h)-3,{k:INK,w:19,g:20})}
@@ -120,7 +122,7 @@ function d0(t){spotScene(t,150);creditCard(t);drawDialog(t)}
 function d1(t){ // the run-up: six steps, counted
  const k=t-T.d1,steps=Math.min(6,Math.floor(k/0.3)+1);const y=150-Math.round(Math.min(k,1.8)*6);
  sky();floodlights(t);stands(70,40,t,0.5,0,19);pitchStripes(110);goalFrame(20,96,140,64);keeper(62,104,t*2,2);
- const sway=(Math.floor(k/0.3)%2)?2:-2;spr(LEO_BACK,77+sway,y,KIT.nor,false,2);
+ flashes(t);const sway=(Math.floor(k/0.3)%2)?2:-2;spr(LEO_BACK,77+sway,y,KIT.nor,false,2);
  win(110,64,66,16,24);text('STEP '+steps+'/6',114,68,19);drawCard(t);drawDialog(t)}
 function d2(t){ if(t<T.d2b){ // side view: the curved right-footer approach
   const k=t-T.d2b+2.4;sky();floodlights(t);stands(70,40,t,0.5,k*10,19);pitchStripes(110);
@@ -135,22 +137,27 @@ function d2(t){ if(t<T.d2b){ // side view: the curved right-footer approach
 function d3(t){ // the keeper buys it: dives the wrong way
  const k=t-T.dive;sky();floodlights(t);stands(70,40,t,0.6,0,19);pitchStripes(110);goalFrame(10,80,160,90);
  if(k<0){keeper(56,96,t*3,3);if(Math.floor(t*6)%2)ctext('?',73,84,19,INK,2)}
- else{const dx=Math.round(Math.min(k,0.4)*-90);sprRot(LEO,40+dx,128,KIT.gk,3);for(let i=0;i<8;i++)px(90+dx+i*5,172-(i%3),20)}
+ else if(k<0.15){spr(LEO,56,102,KIT.gk,false,3)} // crouch: weight down before take-off
+ else{const p=clamp((k-0.15)/0.45,0,1),x=Math.round(60-p*52),y=Math.round(118-Math.sin(p*Math.PI)*22);sprRotL(LEO,x,y,KIT.gk,3);
+  if(p>=1){const d=k-0.6;for(let i=0;i<10;i++)px(x+20+i*6+Math.round(d*10),y+40-(i%3)-Math.round(d*8),20)}
+  else for(let i=0;i<4;i++)px(x+70+i*4,y+20+(i%2)*6,19)}
  drawCard(t);drawDialog(t)}
 function d4(t){ if(t<T.d4b){ // the switch: feet close-up, at 4x
   const k=t-T.d4;sky();pitchStripes(90);const sw=k>1.0;
   spr(sw?["..kkkk","kkGGGk","kGGGGk","kkkkkk"]:["..kkkk","kknnnk","knnnnk","kkkkkk"],56,110,{k:INK,G:GOLD,n:22},false,8);
   ctext(sw?'SWITCH!':'RIGHT...?',73,86,sw?11:20,INK,2);if(sw)for(let i=0;i<10;i++)px(40+i*10,104+(i%2)*3,11);
  } else { // left foot, bottom corner: the slow roll
-  const k=t-T.d4b;sky();floodlights(t);stands(70,40,t,0.7,0,19);pitchStripes(110);goalFrame(20,96,140,64);
-  sprRot(LEO,26,120,KIT.gk,2);const a=eo(seg(k,0,1.5));ballAt(90+a*58,176-a*22,0);spr(LEO_BACK,62,128,KIT.nor,false,2);
+  const k=t-T.d4b;sky();floodlights(t);stands(70,30,t,0.7,0,19);pitchStripes(100);goalFrame(24,80,132,56);
+  flashes(t,14);sprRotL(LEO,28,110,KIT.gk,2);const a=eo(seg(k,0,1.5));for(let j=3;j>0;j--){const b=eo(seg(k-j*0.05,0,1.5));if(b>0&&b<1)px(Math.round(84+b*62),Math.round(172-b*42)+1,19)}ballAt(84+a*62,172-a*42,0);spr(LEO_BACK,58,134,KIT.nor,false,2);
+  if(k>1.35&&k<2.3){const bulge=Math.round(Math.sin(clamp((k-1.35)/0.95,0,1)*Math.PI)*3);for(let y=112;y<134;y+=4)for(let x=134;x<152;x+=4)px(x+bulge,y+bulge,19)}
   win(8,64,80,16,24);text('BOTTOM CORNER',12,68,11)}
  drawCard(t);drawDialog(t)}
 function celebrate(x,y,t){spr(LEO,x,y,KIT.nor,false,2);const up=Math.floor(t*6)%2;
  for(let i=0;i<8;i++){rect(x-2-i,y+18-i*2-up,3,3,i===7?30:21);rect(x+24+i,y+18-i*2-up,3,3,i===7?30:21)}}
 function d5(t){ // GOAL
  const k=t-T.d5;sky();floodlights(t);stands(70,60,t,1,k*20,21);pitchStripes(130);
- celebrate(77,128,t);ctext('GOAL!',73,100,GOLD,INK,3);scoreBar2(t,k<0.5?'0-0':'1-0','90:00');if(k>=0.5&&k<0.9&&Math.floor(k*12)%2)rect(33,64,22,10,11);
+ celebrate(77,128,t);ctext('GOAL!',73,100,GOLD,INK,3);flashes(t,30);
+ for(let i=0;i<2;i++){const left=i===0,p=clamp((k-0.3-i*0.2)/1.2,0,1),x=Math.round(left?(-30+p*80):(190-p*84));spr(side(Math.floor(t*12)+i),x,130,KIT.norMate,!left,2);shadow(x+12,173,8)}scoreBar2(t,k<0.5?'0-0':'1-0','90:00');if(k>=0.5&&k<0.9&&Math.floor(k*12)%2)rect(33,64,22,10,11);
  for(let i=0;i<24;i++){const x=(hash(i*3)*W+k*30*(hash(i)>0.5?1:-1))%W,y=(hash(i*7)*60+k*90)%140+60;rect(Math.round(x),Math.round(y),2,1,[8,11,19,21][i%4])}
  drawCard(t);drawDialog(t)}
 function d6(t){ if(t<T.d6b){ // Harbour City slumped, UNBEATEN struck out
@@ -166,7 +173,7 @@ function d7(t){ // 93': Kessler, the shove, the referee
  const k=t-T.d7,ks=T.shove-T.d7;sky();floodlights(t);stands(70,40,t,0.6,0,19);pitchStripes(110);scoreBar2(t,'1-0','93:'+String(Math.floor(5+k*3)%60).padStart(2,'0'));
  const angry={...KIT.hcCap,s:29,S:8};
  if(k<ks){const kx=Math.round(150-Math.min(k,ks)*20);spr(LEO,40,126,KIT.nor,false,2);spr(LEO,kx,124,angry,false,2);if(Math.floor(t*6)%2)ctext('#!',kx+12,110,26,INK,1)}
- else{const d=k-ks,back=Math.round(Math.min(d,0.4)*40);spr(LEO,40-back,126,KIT.nor,false,2);spr(LEO,72,124,angry,false,2);if(d<0.5)ctext('SHOVE!',73,100,26,INK,2);
+ else{const d=k-ks,back=Math.round(Math.min(d,0.4)*40);spr(LEO,40-back,126,KIT.nor,false,2);spr(LEO,72,124,angry,false,2);if(d<0.3){for(const ay of[146,154]){rect(56-back,ay,18+back,4,INK);rect(57-back,ay+1,16+back,2,29)}}if(d<0.5)ctext('SHOVE!',73,100,26,INK,2);
   if(t>=T.ref){const rx=Math.round(176-eo(seg(t,T.ref,T.ref+0.5))*44);spr(LEO,rx,118,KIT.ref,false,2);if(Math.floor(t*4)%2)ctext('!',rx+12,104,11,INK,2)}}
  drawCard(t);drawDialog(t)}
 let curLut=LUT.id;
@@ -174,14 +181,15 @@ const REDCARD=["kkkkk","k888k","k888k","k888k","k888k","k888k","kkkkk"];
 function d8(t){ // freeze: everything grey, a red card hovers over Kessler
  sky();stands(70,40,t,0.1,0,19);pitchStripes(110);spr(LEO,30,128,KIT.nor,false,2);spr(LEO,72,124,{...KIT.hcCap,s:29,S:8},false,2);spr(LEO,128,118,KIT.ref,false,2);
  if(Math.floor(t*3)%2)ctext('?',43,112,19,INK,2);curLut=LUT.grey;
+ {const p=eo(seg(t,T.d8+0.2,T.d8+1.2)),cx0=Math.round(132-p*48),cy0=Math.round(150-p*56)+(p>=1?Math.floor(t*4)%2:0);rect(cx0+4,cy0+12,6,8,30);spr(REDCARD,cx0,cy0,{k:INK,'8':REDP},false,2);if(p>=1)ctext('RED?',cx0+5,cy0-12,REDP,INK,1)}
  drawCard(t);drawDialog(t)}
 function d9(t){ // split screen: stay up vs go down
  rect(0,0,W,H,25);rect(89,40,3,150,11);vgrad(0,40,89,150,[16,24,25]);vgrad(92,40,88,150,[7,24,25]);
  spr(LEO,30,104,KIT.nor,false,2);if(Math.floor(t*6)%2)for(let i=0;i<6;i++)px(26+i*8,98,11);
- sprRot(LEO,104,118,KIT.nor,2);spr(REDCARD,150,86,{k:INK,'8':26},false,2);
+ sprRotL(LEO,104,118,KIT.nor,2);spr(REDCARD,150,86,{k:INK,'8':26},false,2);
  ctext('STAY UP',44,64,11,INK,1);ctext('GO DOWN',134,64,26,INK,1);ctext('WIN CLEAN',44,160,11);ctext('KESSLER OFF',134,160,20);
  drawCard(t);drawDialog(t)}
-function d10(t){ sky();stands(70,30,t,0.4,0,19);pitchStripes(100);spr(LEO,120,124,KIT.nor,false,2);spr(LEO,150,122,{...KIT.hcCap,s:29,S:8},false,1);
+function d10(t){ sky();stands(70,30,t,0.4,0,19);pitchStripes(100);spr(LEO,120,124,KIT.nor,false,2);spr(LEO,148,124,{...KIT.hcCap,s:29,S:8},false,2);
  win(4,62,108,72,16);ctext('LEO...',58,68,11);rect(10,79,94,1,22);
  text('A STAY UP',22,86,19);text('WIN CLEAN',30,96,20);text('B GO DOWN',22,110,19);text('KESSLER OFF',30,120,20);
  const stop=t>at('l15').t0+0.8;const sel=stop?0.5:(Math.floor((t-T.d10)*1.6)%2);const y=Math.round(84+sel*24)+(stop?0:Math.floor(t*4)%2);spr(HAND,10,y,{k:INK,w:19});

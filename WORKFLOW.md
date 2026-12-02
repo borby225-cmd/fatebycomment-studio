@@ -48,7 +48,15 @@ Run from `$LIB=~/lemo-opuscar`, project folder `P=series/comment-fc/epNN` (absol
 5. Sound: `node core/render/events.mjs $P --size 1080x1920`, then `.venv/bin/python $P/mix.py` (original chiptune + foley + voice, music ~10 dB under voice, ducked).
 6. Frames: `node core/render/video.mjs $P --size 1080x1920 --fps 24 --workers 4 --out $P/out/video.mp4`.
 7. Master: `sh core/render/mux.sh $P/out/video.mp4 $P/mix.wav $P/comment-fc-epNN.mp4 24 0` (-14 LUFS, grain 0).
-8. Deliver in the folder: mp4, `poster.jpg`, `subtitles_en.srt` (`core/render/srt.py`), `TREATMENT.md`, `CREDITS`, one-command `build.sh`. Check the first frame is clean (it is the cover).
+8. **Logic check (owner, 2026-12-02), before delivery, on a contact sheet of every shot plus 0.3 s strips of every action:**
+   - **Direction and orientation:** a character diving or falling leads with the head in the direction of travel (dive left = head on the left, legs on the right; use `sprRotL` for leftward, `sprRot` for rightward). Facing direction matches movement. Screen direction stays consistent across cuts (who is on which side).
+   - **Left/right body logic:** Leo's gold boot is his LEFT foot: on the viewer's right in front view, the viewer's left in back view, the near foot in right-facing side view.
+   - **Scale:** characters in the same shot are drawn at the same scale unless the shot is deliberately a close-up or far away.
+   - **Space:** people are where they physically should be (a penalty taker stands in front of the goal, not inside it; the keeper on his line; the ball travels from the foot to where the script says).
+   - **Continuity:** score, clock, kits, injuries and props match the previous shot and the previous episode's canon.
+   - **Completeness:** everything the treatment promises (cards, props, effects) is actually drawn; protected colours stay coloured in grey/flood palettes.
+   - Write the result in the episode's `TREATMENT.md` ("Logic check") and fix every failure before delivery.
+9. Deliver in the folder: mp4, `poster.jpg`, `subtitles_en.srt` (`core/render/srt.py`), `TREATMENT.md`, `CREDITS`, one-command `build.sh`. Check the first frame is clean (it is the cover).
 
 ## 4. Delivery route (cloud machine to the platforms)
 1. Copy the final mp4 to `renders/`, commit, push to `main`. Get the blob SHA: `git ls-tree HEAD renders/<file>`.
@@ -65,7 +73,9 @@ Run from `$LIB=~/lemo-opuscar`, project folder `P=series/comment-fc/epNN` (absol
 - YouTube: `YOUTUBE_LIST_COMMENT_THREADS2` part=snippet, videoId, order=relevance, maxResults=100, textFormat=plainText, page with nextPageToken. Use `topLevelComment.snippet` textOriginal, likeCount, authorDisplayName. Exclude authorChannelId `UCnk1Mrm8yXU2XXWzD-VFU3A` (our own comments).
 - Instagram: `INSTAGRAM_GET_IG_MEDIA_COMMENTS` with fields `id,text,from,like_count,timestamp` (handle is `from.username`; the plain `username` field comes back empty). Page with `paging.cursors.after`. Exclude `fatebycomment`.
 - A vote = a comment that clearly picks one option (A/B, the option word, an obvious synonym). Ignore spam, abuse, bots.
-- **Decision = the single most-liked vote across both platforms.** Exact tie or no votes: Mum decides (in-story, and the episode says so).
+- **Our own A/B explainer comments count too (owner, 2026-12-02):** the likes on "A = ..." are votes for A, the likes on "B = ..." are votes for B. Read them on both platforms (they are excluded from the commenter list, not from the count).
+- **Decision = the single most-liked vote across both platforms, explainer comments included.** Exact tie or no votes: Mum decides (in-story, and the episode says so).
+- **Who gets the credit card:** the most-liked real (non-channel) comment that picked the winning option. If no real comment picked it (the win came from likes on our explainer), the cold open credits "the comment section": our explainer card with its like count, e.g. "B = RIGHT FOOT, 3 LIKES".
 - Record the full tally (per platform, per option), the winning comment, handle, likes and platform in `STORY.md`.
 
 ## 6. Scheduling

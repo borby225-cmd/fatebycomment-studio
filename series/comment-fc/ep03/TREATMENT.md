@@ -19,3 +19,16 @@ A sixteen-year-old fakes a right-footed run-up he has never used, scores the win
 - Kessler red-faced, the shove with Leo knocked back and a shake, the referee walking in.
 - Grey freeze with a red card hovering; split screen STAY UP / GO DOWN; menu end card.
 - Score: a tense single-note build, double time for the dive, a goal fanfare and full band, minor for the 93rd minute, heartbeat under the choice.
+
+## Logic check (2026-12-02, after owner feedback)
+| check | result |
+|---|---|
+| keeper dive direction | FIXED: head leads left, legs right; crouch, flight arc, landing with dust |
+| keeper position after the dive | lies at his left post, head left |
+| Leo's position for the shot | FIXED: at the spot in front of the goal (was drawn inside it) |
+| ball path | from Leo's left foot to the far bottom corner; trail + net bulge |
+| Leo's gold boot side | left foot in front, back and side views: correct |
+| scale | FIXED: teammates (goal) and Kessler (end card) at Leo's 2x |
+| Leo knocked back by the shove | moves left (away from Kessler); "go down" falls left: consistent |
+| red card in the grey freeze | FIXED: drawn and kept red (protected colour) |
+| score/clock continuity | 89:41 (ep 2) -> 90:00 goal, 0-0 -> 1-0 -> 93' |
