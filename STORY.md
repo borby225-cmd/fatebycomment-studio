@@ -11,7 +11,7 @@ One footballer's whole career, decided by the most-liked comment. Chosen 2026-11
 - **Northgate Rovers**: bottom of the league (20th, 2 points), small rainy ground with a "ROVERS" sign. Offer in ep 1: £900 a week and a debut on Saturday, against Harbour City.
 - Other league clubs on the table: Dalewick (17th, 14 pts), Port Ash (18th, 11), Kingsmoor (19th, 9).
 - Leo's school: 140 pupils; he scored 31 goals for it last season, all left-footed.
-- **Dane Kessler**: Harbour City captain (gold armband). Fouled Leo in the 89th minute of his debut.
+- **Dane Kessler**: Harbour City captain (gold armband). Fouled Leo in the 89th minute of his debut; shoved him in the 93rd and offered him Harbour City's doubled money (£80,000 a week) to stay quiet.
 - Harbour City's keeper (green kit) has studied all 31 of Leo's school goals.
 - **Leo's first professional goal** (ep 3): 90th-minute penalty vs Harbour City with his RIGHT foot, his first right-footed goal ever: scuffed, rolled down the middle at about four miles an hour while the keeper, who had dived for the left foot's corner, lay on the floor. Northgate 1-0 Harbour City: the champions' first loss of the season. Right foot record: 1 goal.
 - Northgate: 4 goals all season before ep 2 (5 after ep 3), two of them own goals by other teams (Dalewick in purple).
@@ -30,7 +30,7 @@ One footballer's whole career, decided by the most-liked comment. Chosen 2026-11
 |---|---|---|---|
 | 1 | A = MONEY (Harbour City) / B = MINUTES (Northgate Rovers) | **B: MINUTES. Leo signs for Northgate Rovers** (£900 a week, debut Saturday vs Harbour City). Vote closed 2026-12-01 11:09 UTC. Tally: B 5 votes, A 1 (all on Instagram; YouTube had none) | "Minutes!!!" by @berintan_tudor_14 (Instagram, 14 likes) |
 | 2 | A = LEFT FOOT (the keeper knows) / B = RIGHT FOOT (0 goals ever) for Leo's first penalty | **B: RIGHT FOOT** (owner ruling 2026-12-02: likes on our "B = Right foot" comment, 3 on Instagram, beat the only real vote, 0 likes; the owner reports viewers on both platforms chose right foot) | the comment section (our B explainer, 3 likes on Instagram); runner-up credited in ep 3: @davidbr0wn51 (0 likes, "Sorry, David") |
-| 3 | A = STAY UP (win clean) / B = GO DOWN (Kessler sent off) after Kessler's shove in the 93rd minute | vote open until 2026-12-03 23:41 UTC (Instagram); viewers' comments only | |
+| 3 | A = TELL THE REF (Kessler sent off; Harbour City's door shuts for good) / B = SAY NOTHING (Harbour City double their offer to £80,000 a week; Kessler stays on) | vote opens when the new cuts are published | |
 
 ## Episode 1: "Money or minutes?" (published 2026-11-30)
 Script: `series/comment-fc/ep01-script.md`. Hook: "Pick wrong and Leo's career is over." Two clubs call Leo on Monday morning; Mum asks what he actually wants; he says he'll check the comments. Ends on the menu: WHAT WILL LEO DO? A MONEY (HARBOUR CITY) / B MINUTES (NORTHGATE).
@@ -50,7 +50,7 @@ Script: `series/comment-fc/ep02-script.md`. Cold open credits "Minutes!!!" by @b
 - YouTube: NOT COUNTED. Composio's shared YouTube quota was exhausted (403 quotaExceeded) at count time; ep 1 had no YouTube votes.
 
 ## Episode 3: "Stay up or go down?" (remade for the right foot; published 2026-12-02)
-Script: `series/comment-fc/ep03-script.md`. Cold open: @davidbr0wn51's comment, "best comment we got, zero likes. Sorry, David."; then the comment section's choice (right foot, 3 likes). Leo hits it with his right foot for the first time in his life, scuffs it, it rolls down the middle at four miles an hour past a keeper who dived for the left: goal, 1-0, the champions' first loss. 93rd minute: Kessler shoves Leo in front of the referee. Ends on the menu: A STAY UP (WIN CLEAN) / B GO DOWN (KESSLER OFF).
+Script: `series/comment-fc/ep03-script.md`. Cold open: @davidbr0wn51's comment, "best comment we got, zero likes. Sorry, David."; then the comment section's choice (right foot, 3 likes). Leo hits it with his right foot for the first time in his life, scuffs it, it rolls down the middle at four miles an hour past a keeper who dived for the left: goal, 1-0, the champions' first loss. 93rd minute: Kessler shoves Leo in the chest; the referee didn't see it and asks Leo what happened; Kessler whispers that Harbour City will double their offer (£80,000 a week) if Leo says nothing. Ends on the menu: A TELL THE REF (KESSLER OFF) / B SAY NOTHING (£80K A WEEK).
 
 ### Episode 2 vote, YouTube (owner-reported 2026-12-03)
 - Our "B = RIGHT FOOT (0 goals ever)" comment: 4 likes. No viewer comments with a vote. YouTube also chose B.

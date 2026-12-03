@@ -11,7 +11,7 @@ ev = json.load(open(os.path.join(HERE, "events.json")))["ev"]
 DUR = tl["dur"]
 N = int(DUR * SR) + SR
 lines = {l["id"]: l for l in tl["lines"]}
-T = {k: lines[v]["t0"] for k, v in {"e1": "y01", "e2": "l06", "e3": "l08", "e5": "l10", "e6": "l11", "cross": "l12", "e7": "l13", "e9": "l16", "e10": "l19", "e11": "l20", "e12": "l21"}.items()}
+T = {k: lines[v]["t0"] for k, v in {"e1": "y01", "e2": "l06", "e3": "l08", "e5": "l10", "e6": "l11", "cross": "l12", "e7": "l13", "e9": "l16", "e10": "n18", "e11": "n20", "e12": "l21"}.items()}
 
 def hz(n):  # midi -> Hz
     return 440.0 * 2 ** ((n - 69) / 12)

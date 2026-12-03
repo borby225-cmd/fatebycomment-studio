@@ -143,28 +143,45 @@
   "sub": "He shoves Leo in the chest."
  },
  {
-  "id": "l18",
-  "text": "Right in front of the referee.",
   "voice": "bm_george",
   "speed": 1.15,
   "lang": "en-gb",
-  "sub": "Right in front of the referee."
+  "id": "n18",
+  "text": "The referee didn't see it.",
+  "sub": "The referee didn't see it."
  },
  {
-  "id": "l19",
-  "text": "If Leo goes down, Kessler's sent off.",
   "voice": "bm_george",
   "speed": 1.15,
   "lang": "en-gb",
-  "sub": "If Leo goes down, Kessler's sent off."
+  "id": "n19",
+  "text": "He asks Leo what happened.",
+  "sub": "He asks Leo what happened."
  },
  {
-  "id": "l20",
-  "text": "Stay on your feet, or go down?",
   "voice": "bm_george",
   "speed": 1.15,
   "lang": "en-gb",
-  "sub": "Stay on your feet, or go down?"
+  "id": "n20",
+  "text": "Kessler leans in. Say nothing, and Harbour City double their offer.",
+  "sub": "Kessler leans in. Say nothing, and Harbour City double their offer."
+ },
+ {
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "id": "n21",
+  "text": "Eighty thousand a week.",
+  "sub": "\u00a380,000 a week.",
+  "asr": "80,000 a week."
+ },
+ {
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "id": "n22",
+  "text": "Tell the ref, or take the money?",
+  "sub": "Tell the ref, or take the money?"
  },
  {
   "id": "l21",

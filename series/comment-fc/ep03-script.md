@@ -25,9 +25,11 @@ The champions' first loss all season.
 To a foot that had never scored.
 Ninety-third minute. Kessler's furious.
 He shoves Leo in the chest.
-Right in front of the referee.
-If Leo goes down, Kessler's sent off.
-Stay on your feet, or go down?
+The referee didn't see it.
+He asks Leo what happened.
+Kessler leans in. Say nothing, and Harbour City double their offer.
+£80,000 a week.
+Tell the ref, or take the money?
 Most liked comment decides Leo's next move.
 ```
 
@@ -41,7 +43,11 @@ Most liked comment decides Leo's next move.
 | goal | NOR 1-0 HC |
 | first loss | CHAMPIONS BEATEN |
 | shove | 93'. KESSLER SHOVES LEO |
-| choice | STAY UP OR GO DOWN? |
+| ref didn't see | REF DIDN'T SEE IT |
+| the offer | £80K TO STAY QUIET |
+| choice | TELL THE REF OR TAKE THE MONEY? |
 | last line | TOP COMMENT DECIDES |
 
-End card menu: A STAY UP (WIN CLEAN) / B GO DOWN (KESSLER OFF), COMMENT A OR B. No explainer comments.
+End card menu: A TELL THE REF (KESSLER OFF) / B SAY NOTHING (£80K A WEEK), COMMENT A OR B. No explainer comments.
+
+Ending changed 2026-12-03 (owner): "stay up / go down" was not a real dilemma (going down was simply justified). YouTube cut (`ep03-yt`) opens: "Never scored. 16 years. / You picked it anyway. / Leo's right foot." crediting our YouTube B comment (4 likes).

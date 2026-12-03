@@ -1,5 +1,5 @@
 {
- "dur": 49.53,
+ "dur": 54.73,
  "lines": [
   {
    "id": "y01",
@@ -92,27 +92,39 @@
    "text": "HE SHOVES LEO IN THE CHEST."
   },
   {
-   "id": "l18",
-   "t0": 37.754,
-   "t1": 39.774,
-   "text": "RIGHT IN FRONT OF THE REFEREE."
+   "id": "n18",
+   "t0": 38.054,
+   "t1": 39.711,
+   "text": "THE REFEREE DIDN'T SEE IT."
   },
   {
-   "id": "l19",
-   "t0": 39.924,
-   "t1": 42.35,
-   "text": "IF LEO GOES DOWN, KESSLER'S SENT OFF."
+   "id": "n19",
+   "t0": 39.861,
+   "t1": 41.679,
+   "text": "HE ASKS LEO WHAT HAPPENED."
   },
   {
-   "id": "l20",
-   "t0": 42.75,
-   "t1": 44.794,
-   "text": "STAY ON YOUR FEET, OR GO DOWN?"
+   "id": "n20",
+   "t0": 41.979,
+   "t1": 45.852,
+   "text": "KESSLER LEANS IN. SAY NOTHING, AND HARBOUR CITY DOUBLE THEIR OFFER."
+  },
+  {
+   "id": "n21",
+   "t0": 46.002,
+   "t1": 47.701,
+   "text": "\u00a380,000 A WEEK."
+  },
+  {
+   "id": "n22",
+   "t0": 48.101,
+   "t1": 49.995,
+   "text": "TELL THE REF, OR TAKE THE MONEY?"
   },
   {
    "id": "l21",
-   "t0": 45.144,
-   "t1": 47.933,
+   "t0": 50.345,
+   "t1": 53.134,
    "text": "MOST LIKED COMMENT DECIDES LEO'S NEXT MOVE."
   }
  ]
