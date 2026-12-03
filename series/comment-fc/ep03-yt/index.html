@@ -163,8 +163,24 @@ function e6(t){ // the slow roll down the middle; keeper on the floor at his lef
  win(104,64,64,16,24);text(t>=T.cross?'0 MPH':'4 MPH',110,68,t>=T.cross?20:11);
  if(t>=T.cross+0.6&&Math.floor(t*8)%2)ctext('IN!',90,90,GOLD,INK,2);
  drawCard(t);drawDialog(t)}
-function celebrate(x,y,t){spr(LEO,x,y,KIT.nor,false,2);const up=Math.floor(t*6)%2;
- for(let i=0;i<8;i++){rect(x-2-i,y+18-i*2-up,3,3,i===7?30:21);rect(x+24+i,y+18-i*2-up,3,3,i===7?30:21)}}
+
+// ---------- articulated arms (shoulder -> elbow -> hand), drawn over arm-less bodies ----------
+const SIDE_NOARM=SIDE_U.map((r,i)=>i===12||i===13?r.replace('s','r'):r);
+const sideNA=f=>SIDE_NOARM.concat(SIDE_L[((f%4)+4)%4]);
+const LEO_NOARM=LEO.map((r,i)=>i>=11&&i<=14?'..k'+r.slice(3,10)+'k..':r);
+function thick(x0,y0,x1,y1,c,th){const o=Math.floor(th/2);for(let a=-o;a<th-o;a++)for(let b=-o;b<th-o;b++)line(Math.round(x0)+a,Math.round(y0)+b,Math.round(x1)+a,Math.round(y1)+b,c)}
+function arm(sx,sy,a1,a2,L1,L2,sleeve,skin){const ex=sx+Math.cos(a1)*L1,ey=sy+Math.sin(a1)*L1,hx=ex+Math.cos(a2)*L2,hy=ey+Math.sin(a2)*L2;
+ thick(sx,sy,ex,ey,INK,6);thick(ex,ey,hx,hy,INK,5);thick(sx,sy,ex,ey,sleeve,4);thick(ex,ey,hx,hy,skin,3);
+ rect(Math.round(hx)-3,Math.round(hy)-3,7,7,INK);rect(Math.round(hx)-2,Math.round(hy)-2,5,5,skin);return[hx,hy]}
+function armTo(sx,sy,tx,ty,L1,L2,sleeve,skin,bendUp=1){ // two-bone IK: the hand lands exactly on the target when it is in reach
+ const dx=tx-sx,dy=ty-sy,d=Math.min(Math.hypot(dx,dy),L1+L2-0.01),base=Math.atan2(dy,dx);
+ const c1=clamp((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1),a1=base-bendUp*Math.acos(c1);
+ const ex=sx+Math.cos(a1)*L1,ey=sy+Math.sin(a1)*L1;return arm(sx,sy,a1,Math.atan2(ty-ey,tx-ex),L1,L2,sleeve,skin)}
+const lerp=(a,b,p)=>a+(b-a)*clamp(p,0,1);
+function star(x,y,r,c){for(let i=-r;i<=r;i++){px(x+i,y,c);px(x,y+i,c);if(Math.abs(i)<r/2){px(x+i,y+i,c);px(x+i,y-i,c)}}}
+function celebrate(x,y,t){const w=Math.sin(t*14)*0.35;
+ arm(x+5,y+23,-Math.PI/2-0.55+w,-Math.PI/2-0.75+w,10,10,21,30);arm(x+21,y+23,-Math.PI/2+0.55-w,-Math.PI/2+0.75-w,10,10,21,30);
+ spr(LEO_NOARM,x,y,KIT.nor,false,2)}
 function e7(t){ // GOAL
  const k=t-T.e7;sky();floodlights(t);stands(70,60,t,1,k*20,21);pitchStripes(130);
  celebrate(77,128,t);ctext('GOAL!',73,100,GOLD,INK,3);flashes(t,30);
@@ -181,19 +197,46 @@ function e8(t){ if(t<T.e8b){ // Harbour City beaten
   spr(["..kkkk","kknnnk","knnnnk","kkkkkk"],18,100,{k:INK,n:22},false,4);
   const up=t>T.e8b+0.8;text('AGE: 16 YEARS',50,102,19);text('GOALS: '+(up?'1':'0'),50,114,up?GOLD:26);if(up&&t<T.e8b+1.2)ctext('+1',120,112,GOLD,INK,1);text('SPEED: 4 MPH',50,126,19)}
  drawCard(t);drawDialog(t)}
-function e9(t){ // 93': Kessler, the shove (arms out), the referee
- const k=t-T.e9,ks=T.shove-T.e9;sky();floodlights(t);stands(70,40,t,0.6,0,19);pitchStripes(110);scoreBar2(t,'1-0','93:'+String(Math.floor(5+k*3)%60).padStart(2,'0'));
- const angry={...KIT.hcCap,s:29,S:8};
- if(k<ks){const kx=Math.round(150-Math.min(k,ks)*20);spr(LEO,40,126,KIT.nor,false,2);spr(LEO,kx,124,angry,false,2);if(Math.floor(t*6)%2)ctext('#!',kx+12,110,26,INK,1)}
- else{const d=k-ks,back=Math.round(Math.min(d,0.4)*40);spr(LEO,40-back,126,KIT.nor,false,2);spr(LEO,72,124,angry,false,2);if(d<0.3){for(const ay of[146,154]){rect(56-back,ay,18+back,4,INK);rect(57-back,ay+1,16+back,2,29)}}if(d<0.5)ctext('SHOVE!',73,100,26,INK,2);
-  if(t>=T.ref){const rx=Math.round(176-eo(seg(t,T.ref,T.ref+0.5))*44);spr(LEO,rx,118,KIT.ref,false,2);if(Math.floor(t*4)%2)ctext('!',rx+12,104,11,INK,2)}}
+function e9(t){ // 93': Kessler stomps in, winds up, both arms drive into Leo's chest; Leo is knocked back; the referee runs in
+ const k=t-T.e9,d=t-T.shove;sky();floodlights(t);stands(70,40,t,0.6+0.3*seg(d,0,0.2),0,19);pitchStripes(110);scoreBar2(t,'1-0','93:'+String(Math.floor(5+k*3)%60).padStart(2,'0'));
+ const angry={...KIT.hcCap,s:29,S:8},Y=124;
+ // Kessler (faces left): walk in, plant, wind up, thrust, follow through
+ let kx,kf,lean=0;const tIn=T.shove-0.55-T.e9;
+ if(k<tIn){kx=Math.round(150-eo(seg(k,0,tIn))*74);kf=Math.floor(k*9)}else{kx=76;kf=1}
+ if(d>=-0.55&&d<-0.12)lean=2; if(d>=-0.12)kx=76-Math.round(eo(seg(d,-0.12,0.1))*6);
+ // Leo (faces right): stands, then knocked back with a stumble
+ const back=Math.round(eo(seg(d,0,0.45))*22),lx=40-back,lf=d>0&&d<0.5?Math.floor(d*14):1,ly=126-(d>0&&d<0.45?Math.round(Math.abs(Math.sin(d*14))*2):0);
+ const lsx=lx+13,lsy=ly+20,ksx=kx+lean+11,ksy=Y+20,chestX=lx+19,chestY=ly+22;
+ // far arms first (behind the bodies), slightly darker
+ const kArm=(far)=>{const sl=far?20:19,sk=far?4:31,oy=far?-1:0;
+  if(k<tIn){const sw=Math.sin(k*9*Math.PI/2)*0.5*(far?-1:1);return arm(ksx,ksy+oy,Math.PI/2+sw,Math.PI/2+sw+0.15,11,11,sl,sk)}
+  if(d<-0.12){const p=seg(d,-0.55,-0.2);return arm(ksx,ksy+oy,lerp(Math.PI/2,0.45,p),lerp(Math.PI/2,Math.PI+0.25,p),11,11,sl,sk)}
+  if(d<0.35){if(d<0){const p=seg(d,-0.12,0);return arm(ksx,ksy+oy,lerp(0.45,Math.PI+0.05,p),lerp(Math.PI+0.25,Math.PI,p),11,11,sl,sk)}
+   return armTo(ksx,ksy+oy,chestX+(far?2:0),chestY+oy+(far?0:2),11,11,sl,sk,-1)}
+  const p=seg(d,0.35,0.8);return arm(ksx,ksy+oy,lerp(Math.PI+0.05,Math.PI/2+0.15,p),lerp(Math.PI,Math.PI/2,p),11,11,sl,sk)};
+ const lArm=(far)=>{const sl=far?22:21,sk=far?31:30,oy=far?-1:0;
+  if(d>0&&d<0.6){const f=Math.sin(d*25+(far?1.5:0))*0.4;return arm(lsx,lsy+oy,-Math.PI/2-0.6+f,-Math.PI/2-1.0+f,10,10,sl,sk)}
+  return arm(lsx,lsy+oy,Math.PI/2-0.1,Math.PI/2,10,10,sl,sk)};
+ kArm(true);lArm(true);
+ spr(sideNA(lf),lx,ly,KIT.nor,false,2);shadow(lx+12,ly+47,8);
+ spr(sideNA(kf),kx+lean,Y,angry,true,2);shadow(kx+12,Y+47,8);
+ const hand=kArm(false);lArm(false);
+ if(d>=0&&d<0.1){star(Math.round(hand[0]),Math.round(hand[1]),6,19)}
+ if(k<tIn&&Math.floor(t*6)%2)ctext('#!',kx+12,Y-14,26,INK,1);
+ if(d>=0&&d<0.6)ctext('SHOVE!',73,100,26,INK,2);
+ if(t>=T.ref){const p=seg(t,T.ref,T.ref+0.7),rx=Math.round(178-eo(p)*46),rf=p<1?Math.floor(t*10):1;
+  arm(rx+11,Y-5,Math.PI/2+Math.sin(t*10)*0.5*(p<1?1:0),Math.PI/2+0.2,10,10,1,30);spr(sideNA(rf),rx,Y-6,KIT.ref,true,2);arm(rx+11,Y-6+20,Math.PI/2-Math.sin(t*10)*0.5*(p<1?1:0),Math.PI/2+0.2,10,10,9,30);
+  if(p>=1&&Math.floor(t*4)%2)ctext('!',rx+12,Y-20,11,INK,2)}
  drawCard(t);drawDialog(t)}
 let curLut=LUT.id;
 const REDCARD=["kkkkk","k888k","k888k","k888k","k888k","k888k","kkkkk"];
 function e10(t){ // freeze: grey world, the red card (protected red) rises from the referee's pocket over Kessler
- sky();stands(70,40,t,0.1,0,19);pitchStripes(110);spr(LEO,30,128,KIT.nor,false,2);spr(LEO,72,124,{...KIT.hcCap,s:29,S:8},false,2);spr(LEO,128,118,KIT.ref,false,2);
+ sky();stands(70,40,t,0.1,0,19);pitchStripes(110);spr(LEO,30,128,KIT.nor,false,2);spr(LEO,72,124,{...KIT.hcCap,s:29,S:8},false,2);spr(LEO_NOARM,128,118,KIT.ref,false,2);arm(128+21,118+23,Math.PI/2-0.1,Math.PI/2,10,10,9,30);
  if(Math.floor(t*3)%2)ctext('?',43,112,19,INK,2);curLut=LUT.grey;
- {const p=eo(seg(t,T.e10+0.2,T.e10+1.2)),cx0=Math.round(132-p*48),cy0=Math.round(150-p*56)+(p>=1?Math.floor(t*4)%2:0);rect(cx0+4,cy0+12,6,8,30);spr(REDCARD,cx0,cy0,{k:INK,'8':REDP},false,2);if(p>=1)ctext('RED?',cx0+5,cy0-12,REDP,INK,1)}
+ {const p=eo(seg(t,T.e10+0.2,T.e10+1.1));const sx0=133,sy0=141; // the referee draws it from his pocket and holds it up above his head
+  const a1=lerp(Math.PI/2-0.2,-Math.PI/2-0.12,p),a2=lerp(Math.PI/2,-Math.PI/2-0.05,p);const hx=sx0+Math.cos(a1)*11+Math.cos(a2)*11,hy=sy0+Math.sin(a1)*11+Math.sin(a2)*11;
+  if(p>0.15)spr(REDCARD,Math.round(hx)-5,Math.round(hy)-13,{k:INK,'8':REDP},false,2);arm(sx0,sy0,a1,a2,11,11,9,30);
+  if(p>=1&&Math.floor(t*4)%2)ctext('RED?',Math.round(hx),Math.round(hy)-26,REDP,INK,1)}
  drawCard(t);drawDialog(t)}
 function e11(t){ // split screen: stay up vs go down (falls left, as he was shoved)
  rect(0,0,W,H,25);rect(89,40,3,150,11);vgrad(0,40,89,150,[16,24,25]);vgrad(92,40,88,150,[7,24,25]);

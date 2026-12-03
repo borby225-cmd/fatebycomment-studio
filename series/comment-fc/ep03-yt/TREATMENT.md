@@ -11,3 +11,12 @@ New opening lines: "Never scored. Sixteen years." / "You picked it anyway." / "L
 | no Instagram material | no David card, no IG tag, no "Sorry, David" in voice, subtitles, score or description |
 | cover frame | FIXED: the scene-cut dim no longer fires at 0 s |
 | everything else | as in ../ep03/TREATMENT.md (passed) |
+
+## Arms rebuilt (owner feedback, 2026-12-03)
+The shove used two flat rectangles. Replaced with articulated arms (shoulder, elbow, hand; two-bone IK so the hands land exactly on the target) drawn over arm-less body sprites, so no character has extra arms.
+| check | result |
+|---|---|
+| the shove | side view, facing each other: Kessler walks in (arms swinging), plants, leans back with elbows back, thrusts both arms; the hands land on Leo's chest (IK target), impact star; Leo knocked back 22 px with a stumble and flailing arms; Kessler's arms follow through and drop |
+| the referee | runs in from the right in side view with swinging arms |
+| the red card | the referee draws it from his pocket and holds it up above his own head; it is always in his hand (was floating over Kessler with the hand short of it) |
+| the celebration | Leo's arms raised and waving from the shoulders (were blocks over a body that still had its arms down) |
