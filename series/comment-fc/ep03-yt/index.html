@@ -1,0 +1,233 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Comment FC ep03</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="timeline.js"></script>
+<script>
+// Comment FC ep03: a 180x320 indexed framebuffer, scaled x6 to 1080x1920.
+const W=180,H=320,S=6;
+const cv=document.getElementById('c'),cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;
+const sm=document.createElement('canvas');sm.width=W;sm.height=H;const sx=sm.getContext('2d');
+const img=sx.createImageData(W,H);
+const fb=new Uint8Array(W*H), fb2=new Uint8Array(W*H);
+// ENDESGA-32 (free palette) + index 32: Leo's gold boot, protected from every palette effect.
+const PAL=['be4a2f','d77643','ead4aa','e4a672','b86f50','733e39','3e2731','a22633','e43b44','f77622','feae34','fee761','63c74d','3e8948','265c42','193c3e','124e89','0099db','2ce8f5','ffffff','c0cbdc','8b9bb4','5a6988','3a4466','262b44','181425','ff0044','68386c','b55088','f6757a','e8b796','c28569','ffc23a'].map(h=>[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]);
+const GOLD=32,INK=25;PAL.push([255,42,58]);const REDP=33;
+function nearest(r,g,b,limit){let bi=0,bd=1e9;for(let i=0;i<32;i++){if(limit&&!limit.includes(i))continue;const p=PAL[i];const d=(p[0]-r)**2*0.3+(p[1]-g)**2*0.59+(p[2]-b)**2*0.11;if(d<bd){bd=d;bi=i}}return bi}
+function makeLut(f){const l=new Uint8Array(34);for(let i=0;i<32;i++){const[r,g,b]=f(PAL[i]);l[i]=nearest(r,g,b)}l[GOLD]=GOLD;l[REDP]=REDP;return l}
+const LUT={id:makeLut(p=>p),
+ night:makeLut(([r,g,b])=>[r*0.42,g*0.5,b*0.85+18]),
+ dawn:makeLut(([r,g,b])=>[r*0.75+20,g*0.65+8,b*0.7+10]),
+ rain:makeLut(([r,g,b])=>{const y=(r*0.3+g*0.59+b*0.11);return[y*0.25+r*0.62,y*0.25+g*0.62,y*0.25+b*0.72]}),
+ d1:makeLut(([r,g,b])=>[r*0.7,g*0.7,b*0.72]),d2:makeLut(([r,g,b])=>[r*0.45,g*0.45,b*0.5]),d3:makeLut(([r,g,b])=>[r*0.2,g*0.2,b*0.25]),
+ w1:makeLut(([r,g,b])=>[r+(255-r)*0.4,g+(255-g)*0.4,b+(255-b)*0.4]),w2:makeLut(([r,g,b])=>[r+(255-r)*0.75,g+(255-g)*0.75,b+(255-b)*0.75])};
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+// ---------- helpers ----------
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>clamp((t-a)/(b-a),0,1), eo=t=>1-(1-t)**3;
+function hash(n){n=Math.imul(n^61^(n>>>16),9);n^=n>>>4;n=Math.imul(n,0x27d4eb2d);return((n^(n>>>15))>>>0)/4294967296}
+function px(x,y,c){x|=0;y|=0;if(x>=0&&y>=0&&x<W&&y<H)fb[y*W+x]=c}
+function rect(x,y,w,h,c){for(let j=0;j<h;j++)for(let i=0;i<w;i++)px(x+i,y+j,c)}
+function dith(x,y,w,h,c1,c2,lv){for(let j=0;j<h;j++)for(let i=0;i<w;i++){const X=x+i,Y=y+j;px(X,Y,BAYER[(Y&3)*4+(X&3)]<lv?c2:c1)}}
+function vgrad(x,y,w,h,cs){const n=cs.length-1;for(let j=0;j<h;j++){const f=j/(h-1)*n,k=Math.min(n-1,f|0),lv=Math.round((f-k)*16);for(let i=0;i<w;i++){const X=x+i,Y=y+j;px(X,Y,BAYER[(Y&3)*4+(X&3)]<lv?cs[k+1]:cs[k])}}}
+function line(x0,y0,x1,y1,c){x0|=0;y0|=0;x1|=0;y1|=0;let dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,e=dx+dy;for(;;){px(x0,y0,c);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}}}
+function spr(a,x,y,map,flip,sc=1){for(let j=0;j<a.length;j++){const r=a[j];for(let i=0;i<r.length;i++){const ch=r[flip?r.length-1-i:i];if(ch==='.')continue;const c=map[ch];if(c!==undefined)for(let u=0;u<sc;u++)for(let v=0;v<sc;v++)px(x+i*sc+u,y+j*sc+v,c)}}}
+const leo=(x,y,m=LMAP,a=LEO)=>spr(a,x,y,m,false,2);
+// ---------- original 5x7 pixel font ----------
+const G={A:".###.|#...#|#...#|#####|#...#|#...#|#...#",B:"####.|#...#|#...#|####.|#...#|#...#|####.",C:".###.|#...#|#....|#....|#....|#...#|.###.",D:"####.|#...#|#...#|#...#|#...#|#...#|####.",E:"#####|#....|#....|####.|#....|#....|#####",F:"#####|#....|#....|####.|#....|#....|#....",G:".###.|#...#|#....|#.###|#...#|#...#|.####",H:"#...#|#...#|#...#|#####|#...#|#...#|#...#",I:"###|.#.|.#.|.#.|.#.|.#.|###",J:"..###|...#.|...#.|...#.|#..#.|#..#.|.##..",K:"#...#|#..#.|#.#..|##...|#.#..|#..#.|#...#",L:"#....|#....|#....|#....|#....|#....|#####",M:"#...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#",N:"#...#|##..#|#.#.#|#..##|#...#|#...#|#...#",O:".###.|#...#|#...#|#...#|#...#|#...#|.###.",P:"####.|#...#|#...#|####.|#....|#....|#....",Q:".###.|#...#|#...#|#...#|#.#.#|#..#.|.##.#",R:"####.|#...#|#...#|####.|#.#..|#..#.|#...#",S:".####|#....|#....|.###.|....#|....#|####.",T:"#####|..#..|..#..|..#..|..#..|..#..|..#..",U:"#...#|#...#|#...#|#...#|#...#|#...#|.###.",V:"#...#|#...#|#...#|#...#|#...#|.#.#.|..#..",W:"#...#|#...#|#...#|#.#.#|#.#.#|#.#.#|.#.#.",X:"#...#|#...#|.#.#.|..#..|.#.#.|#...#|#...#",Y:"#...#|#...#|.#.#.|..#..|..#..|..#..|..#..",Z:"#####|....#|...#.|..#..|.#...|#....|#####",
+"0":".###.|#...#|#..##|#.#.#|##..#|#...#|.###.","1":".#.|##.|.#.|.#.|.#.|.#.|###","2":".###.|#...#|....#|...#.|..#..|.#...|#####","3":"####.|....#|....#|.###.|....#|....#|####.","4":"...#.|..##.|.#.#.|#..#.|#####|...#.|...#.","5":"#####|#....|####.|....#|....#|#...#|.###.","6":".###.|#....|#....|####.|#...#|#...#|.###.","7":"#####|....#|...#.|..#..|..#..|..#..|..#..","8":".###.|#...#|#...#|.###.|#...#|#...#|.###.","9":".###.|#...#|#...#|.####|....#|....#|.###.",
+".":".|.|.|.|.|.|#",",":"..|..|..|..|..|.#|#.","'":"#|#|.|.|.|.|.","!":"#|#|#|#|#|.|#","?":".###.|#...#|....#|...#.|..#..|.....|..#..","-":"...|...|...|###|...|...|...",":":".|#|.|.|.|#|.","+":".....|..#..|..#..|#####|..#..|..#..|.....","=":"....|....|####|....|####|....|....","£":"..##.|.#..#|.#...|####.|.#...|.#...|#####","/":"....#|...#.|...#.|..#..|.#...|.#...|#....","@":".###.|#...#|#.###|#.#.#|#.##.|#....|.###.","_":".....|.....|.....|.....|.....|.....|#####",">":"#...|##..|###.|####|###.|##..|#...","*":".....|..#..|#####|.###.|.#.#.|.....|.....","^":".....|..#..|##.##|.#.#.|.#.#.|.....|.....","(":".#|#.|#.|#.|#.|#.|.#",")":"#.|.#|.#|.#|.#|.#|#.","#":".#.#.|#####|.#.#.|.#.#.|#####|.#.#.|....."};
+const GL={};for(const k in G)GL[k]=G[k].split('|');
+function tw(s){let w=0;for(const ch of s){w+=ch===' '?3:(GL[ch]?GL[ch][0].length+1:4)}return Math.max(0,w-1)}
+function text(s,x,y,c,sh=INK,scale=1){let X=x;for(const ch of s){if(ch===' '){X+=3*scale;continue}const g=GL[ch];if(!g){X+=4*scale;continue}for(let j=0;j<7;j++)for(let i=0;i<g[j].length;i++)if(g[j][i]==='#'){for(let a=0;a<scale;a++)for(let b=0;b<scale;b++){if(sh>=0)px(X+i*scale+a+1,y+j*scale+b+1,sh);}}for(let j=0;j<7;j++)for(let i=0;i<g[j].length;i++)if(g[j][i]==='#')for(let a=0;a<scale;a++)for(let b=0;b<scale;b++)px(X+i*scale+a,y+j*scale+b,c);X+=(g[0].length+1)*scale}return X}
+function ctext(s,cxp,y,c,sh=INK,scale=1){text(s,Math.round(cxp-tw(s)*scale/2),y,c,sh,scale)}
+function wrap(s,maxw){const ws=s.split(' '),lines=[];let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(tw(t)>maxw&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
+// ---------- windows ----------
+function win(x,y,w,h,fill=16){rect(x+1,y,w-2,h,INK);rect(x,y+1,w,h-2,INK);rect(x+1,y+1,w-2,h-2,19);rect(x+2,y+2,w-4,h-4,20);dith(x+3,y+3,w-6,h-6,fill,24,6)}
+// ---------- sprites ----------
+const LEO=["...k..k..k...","..khk.khkkhk.","..khhkhhhhhk.",".khhhhhhhhhk.",".khhssssshhk.",".kssesssessk.",".ksssssssssk.","..kssSSSssk..","...kkssskk...","..krrrwrrrk..",".krrrrwrrrrk.","krsRrrwrrRrsk","krsRrrwrrRrsk","krsRrrrrrRrsk","kssRrrrrrRssk",".kkkbbbbbkkk.","...kbbbbbk...","...kbbkbbk...","...kssksSk...","...kwwkwwk...","...kwwkwwk...","..knnnkGGGk..","..kkkkkkkkk.."];
+const LEOSIT=LEO.slice(0,15).concat([".kkkbbbbbkkk.","..kbbbbbbbk..","..kssskSSsk..","..kwwwkwwwk..",".knnnnkGGGGk.",".kkkkkkkkkkk."]);
+const LMAP={k:INK,h:6,s:30,S:31,e:INK,r:8,R:7,w:19,b:23,n:24,G:GOLD};
+const MUM=["....kkkkk....","...kmmmmmk...","..kmmmmmmmk..",".kmmsssssmmk.",".kmseessesmk.",".kmssssssmmk.",".kmmsSSSsmmk.","..kmkssskmk..","..kccccccck..",".kcccdcdccck.","kscccdddccsk.","kscccccccccsk","kscccccccccsk",".kkcccccccckk","..kpppppppk..","..kpppppppk..","..kpppppppk..","...kssksSk...","...kssksSk...","..knnnknnnk..","..kkkkkkkkk.."];
+const MMAP={k:INK,m:5,s:30,S:31,e:INK,c:13,d:12,p:22,n:6};
+const PLEO=["....k...k...k.......","...khk.khk.khk......","..khhhkhhhkhhhk.....",".khhhhhhhhhhhhhk....",".khhhhhhhhhhhhhhk...","khhhssssssssshhhk...","khhsssssssssssshk...","khssskksssssskkssk..","khssskessssskesssk..",".kssssssssssssssk...",".kssssssSSsssssssk..",".kssssssssssssssk...","..ksssskkkkkssssk...","..kssssssssssssk....","...kkssssssssskk....",".....kkssssskk......","...kkrrkkkkkrrkk....","..krrrrrwwwrrrrrk...",".krrrrrrrwrrrrrrrk..",".krrrrrrrwrrrrrrrk.."];
+const PMUM=["....kkkkkkkkk.......","...kmmmmmmmmmk......","..kmmmmmmmmmmmk.....",".kmmmmmmmmmmmmmk....",".kmmmssssssssmmmk...","kmmmssssssssssmmk...","kmmsskksssskkssmmk..","kmmsskesssskessmmk..","kmmsssssssssssssmk..","kmmssssssSSsssssmk..",".kmsssssssssssssmk..",".kmmsssskkkkssssmk..",".kmmssssssssssssmmk.","..kmmkkssssssskkmk..","..kmm..kkssskk.kmk..","..kkkcccckkkcccckk..",".kcccccccdccccccck..","kccccccccdcccccccck.","kccccccccdcccccccck.","kccccccccdcccccccck."];
+const BALL=[".kk.","kwwk","kwgk",".kk."];
+const HAND=["..kk....",".kwwk...",".kwwkkk.","kkwwwwwk","kwwwwwwk","kwwwwwwk",".kwwwwk.","..kkkk.."];
+const COIN=[["..kkk..",".kGGGk.","kGGyGGk","kGyGGGk","kGGGGGk",".kGGGk.","..kkk.."],["...k...","..kGk..","..kGk..","..kyk..","..kGk..","..kGk..","...k..."]];
+const PHONE=["kkkkkk","k2222k","k2222k","k2222k","k2222k","kkkkkk","kk..kk"];
+// ---------- ep02 sprites ----------
+const KIT={ // shirt r, shade R, shorts b, socks w; G = boots (only Leo's left boot is the protected gold)
+ nor:{k:INK,h:6,s:30,S:31,e:INK,r:21,R:22,w:19,b:24,n:24,G:GOLD},
+ hc:{k:INK,h:5,s:3,S:4,e:INK,r:19,R:20,w:11,b:11,n:24,G:24},
+ hcCap:{k:INK,h:25,s:31,S:4,e:INK,r:19,R:20,w:11,b:11,n:24,G:24},
+ gk:{k:INK,h:6,s:30,S:31,e:INK,r:12,R:13,w:19,b:24,n:24,G:24},
+ dal:{k:INK,h:6,s:3,S:4,e:INK,r:28,R:27,w:19,b:27,n:24,G:24},
+ ref:{k:INK,h:25,s:30,S:31,e:INK,r:9,R:1,w:25,b:25,n:24,G:24},
+ norMate:{k:INK,h:5,s:3,S:4,e:INK,r:21,R:22,w:19,b:24,n:24,G:24}};
+const LEO_BACK=LEO.map((r,i)=>i===4||i===5?".khhhhhhhhhk.":i===6?".kshhhhhhhsk.":i===21?"..kGGGknnnk..":r);
+const SIDE_U=["...k.k.k....","..khkhkhk...","..khhhhhhk..",".khhhhhhhk..",".khhsssssk..",".khssssesk..","..kssssssk..","...kssSSk...","....kssk....","...krrrrk...","..krrrrrrk..","..krRrrrrk..","..krRsrrrk..","..krRsrrrk..","...kbbbbk...","...kbbbbk..."];
+const SIDE_L=[["...kbk.kbk..","..ksk...ksk.",".kwk.....kwk","knnk....kGGk","kkk......kkk"],["....kbbk....","....kssk....","....kwwk....","...kGGGk....","...kkkkk...."],["...kbk.kbk..","..ksk...ksk.",".kwk.....kwk","kGGk....knnk","kkk......kkk"],["....kbbk....","....kssk....","....kwwk....","...knnnk....","...kkkkk...."]];
+const side=f=>SIDE_U.concat(SIDE_L[((f%4)+4)%4]);
+const ARMBAND=["kkk","k1k","kkk"];
+const HEART=[".kk.kk.","k88k88k","k88888k",".k888k.","..k8k..","...k..."];
+function sprRotL(a,x,y,map,sc=1){for(let j=0;j<a.length;j++){const r=a[j];for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.')continue;const c=map[ch];if(c===undefined)continue;for(let u=0;u<sc;u++)for(let v=0;v<sc;v++)px(x+j*sc+u,y+(r.length-1-i)*sc+v,c)}}}
+function flashes(t,n=10){for(let i=0;i<n;i++){if(hash(i*13+Math.floor(t*10))<0.25)px(Math.round(hash(i*7)*W),72+Math.round(hash(i*11)*34),19)}}
+function sprRot(a,x,y,map,sc=1){const h=a.length;for(let j=0;j<h;j++){const r=a[j];for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.')continue;const c=map[ch];if(c===undefined)continue;for(let u=0;u<sc;u++)for(let v=0;v<sc;v++)px(x+(h-1-j)*sc+u,y+i*sc+v,c)}}}
+function shadow(x,y,w){for(let i=-w;i<=w;i++)px(x+i,y,i%2?13:14)}
+function ballAt(x,y,h){shadow(Math.round(x),Math.round(y)+2,3);spr(BALL,Math.round(x)-2,Math.round(y-h)-3,{k:INK,w:19,g:20})}
+// ---------- stadium ----------
+function stands(y0,h,t,ex,cam=0,home=21){ // crowd: heads bob with excitement, arms go up when ex > 0.6
+ rect(0,y0,W,h,24);for(let r=0;r*7<h-4;r++){for(let i=-1;i<W/6+2;i++){const X=Math.round(i*6-((cam*0.5+r*3)%6)),Y=y0+3+r*7;const id=i*31+r*7+Math.floor(cam*0.5/6);const hb=hash(id);const bob=Math.round(Math.sin(t*(6+hb*6)+hb*9)*ex*1.6);
+  const shirt=hb<0.55?home:(hb<0.8?19:11);rect(X,Y+3+bob,4,3,shirt);rect(X+1,Y+bob,2,3,hb<0.5?30:3);if(ex>0.6&&hash(id+5)<ex-0.3){px(X,Y-1+bob,30);px(X+3,Y-1+bob,30)}}}
+ rect(0,y0+h-2,W,2,INK)}
+function floodlights(t){for(const fx of[14,160]){rect(fx,22,3,60,22);rect(fx-6,18,15,6,20);rect(fx-5,19,13,4,11)}}
+function pitchStripes(y0,cam=0){for(let y=y0;y<H;y++){const k=Math.floor((y-y0+(0))/10)%2;rect(0,y,W,1,k?13:14)}}
+function scoreBar(t,clock){win(4,62,100,16,24);text('NOR',8,66,21);text('0-0',34,66,19);text('HC',56,66,11);text(clock,72,66,19,-1)}
+// ---------- ep03 (right-foot version): timeline ----------
+const L=TL.lines, DUR=TL.dur; window.DUR=DUR;
+const at=id=>L.find(l=>l.id===id);
+const wt=(id,i)=>at(id).words[Math.min(i,at(id).words.length-1)][0];
+const T={e1:0,you:at('y02').t0,e2:at('l06').t0,ready:at('l07').t0,e3:at('l08').t0,e3b:wt('l08',7),e4:at('l09').t0,e5:at('l10').t0,dive:wt('l10',2),e6:at('l11').t0,e6b:wt('l11',13),cross:at('l12').t0,e7:at('l13').t0,e8:at('l14').t0,e8b:at('l15').t0,e9:at('l16').t0,shove:wt('l17',1),ref:at('l18').t0,e10:at('l19').t0,e11:at('l20').t0,e12:at('l21').t0,zero:-10,sorry:-10};
+const BOXX=4,BOXW=138,BOXY=184,BOXH=50,TEXTW=BOXW-14;
+const PAGES=[];
+for(const l of L){const rows=wrap(l.text,TEXTW);const words=l.words;const pg=[];for(let r=0;r<rows.length;r+=3)pg.push(rows.slice(r,r+3));
+ let consumed=0;pg.forEach((p,k)=>{const nW=p.join(' ').split(' ').length;const t0=k===0?l.t0:(words[Math.min(consumed,words.length-1)]||[l.t0])[0];consumed+=nW;PAGES.push({id:l.id,rows:p,t0,chars:p.join(' ').length})});}
+for(let i=0;i<PAGES.length;i++){const nx=PAGES[i+1];PAGES[i].t1=nx?nx.t0:DUR}
+const CARDS=[[T.e3,T.e4,'RIGHT FOOT: FIRST USE',11],[T.e6,T.e7,'4 MPH',11],[T.e7,T.e8,'NOR 1-0 HC',19,7],[T.e8,T.e9,'CHAMPIONS BEATEN',11],[T.e9,T.e10,"93'. KESSLER SHOVES LEO",19],[T.e11,T.e12,'STAY UP OR GO DOWN?',11],[T.e12,DUR,'TOP COMMENT DECIDES',11]];
+function drawCard(t){for(const[a,b,s,c,f]of CARDS){if(t<a||t>=b)continue;const rows=wrap(s,124);const h=rows.length*10+8;const slide=Math.round((1-eo(seg(t,a,a+0.25)))*-40);win(BOXX,40+slide,BOXW,h,f||24);rows.forEach((r,i)=>ctext(r,BOXX+BOXW/2,44+slide+i*10,c));}}
+function drawDialog(t){const p=PAGES.find(p=>t>=p.t0&&t<p.t1);if(!p)return;win(BOXX,BOXY,BOXW,BOXH,16);const x0=BOXX+7;
+ const total=p.chars,el=t-p.t0,typed=Math.floor(Math.min(total,el*Math.max(40,total/Math.max(0.6,(p.t1-p.t0)*0.75))));let n=typed;
+ p.rows.forEach((r,i)=>{const s=r.slice(0,Math.max(0,n));n-=r.length+1;text(s,x0,BOXY+7+i*12,19)});
+ if(typed>=total&&Math.floor(t*4)%2===0)text('>',BOXX+BOXW-10,BOXY+BOXH-9,19,-1)}
+function scoreBar2(t,score,clock){win(4,62,100,16,24);text('NOR',8,66,21);text(score,34,66,19);text('HC',56,66,11);text(clock,72,66,19,-1)}
+function keeper(x,y,t,sc){const bob=Math.round(Math.abs(Math.sin(t*5))*2*sc/3);spr(LEO,x,y-bob,KIT.gk,false,sc)}
+function goalFrame(x0,y0,w,h){rect(x0,y0,w,3,19);rect(x0,y0,3,h,19);rect(x0+w-3,y0,3,h,19);for(let y=y0+4;y<y0+h;y+=4)for(let x=x0+4;x<x0+w-3;x+=4)px(x,y,20)}
+function stamp(label,cx0,y,t0,t,fill=7){if(t<t0)return;const big=t<t0+0.15;const sw=big?2:1;const w=tw(label)*sw+12;const x=Math.round(cx0-w/2)+(t<t0+0.3?(Math.floor(t*40)%2?1:-1):0);win(x,y,w,10*sw+8,fill);text(label,x+6,y+4,19,INK,sw)}
+// ---------- comment cards, redrawn in pixel style ----------
+function commentCard(t,c,y=42){const rows=wrap(c.text,104),h=26+rows.length*10+16;
+ win(4,y,138,h,24);for(let i=0;i<6;i++){rect(16+i,y+h+i,Math.max(1,9-i*2),1,i<5?19:INK)}
+ rect(10,y+6,16,16,INK);rect(11,y+7,14,14,c.av);ctext(c.letter,18,y+8,19,-1,1);rect(11,y+16,14,5,c.av2);
+ text(c.handle,30,y+7,11,-1);rows.forEach((r,i)=>text(r,30,y+20+i*10,19));
+ const hy=y+20+rows.length*10+2,pop=c.pop!==undefined&&t>c.pop&&t<c.pop+0.15;spr(HEART,30,hy,{k:INK,'8':26},false,pop?2:1);text(c.likes,pop?46:40,hy,19);win(116,hy-3,22,14,c.tag==='YT'?8:7);ctext(c.tag||'IG',127,hy,19,-1);return y+h}
+const DAVID={handle:'@DAVIDBR0WN51',text:"LEO RUNS UP TO TAKE IT AS IF HE'S RIGHT FOOTED BUT TAKES IT, CHEEKILY, WITH HIS STANDING LEFT FOOT",likes:'0',av:17,av2:16,letter:'D'};
+const OURS={handle:'@FATEBYCOMMENT-1',text:'B = RIGHT FOOT (0 GOALS EVER)',likes:'4',av:7,av2:8,letter:'F',tag:'YT'};
+// ---------- scenes ----------
+function sky(){vgrad(0,0,W,120,[25,24,23])}
+function spot(t,ex=0.4){sky();floodlights(t);stands(70,40,t,ex,0,19);pitchStripes(110);goalFrame(20,96,140,64);rect(0,160,W,1,19);keeper(62,104,t,2);spr(LEO_BACK,77,150,KIT.nor,false,2)}
+function e0(t){ // David's comment: the best idea, zero likes
+ spot(t);const yb=commentCard(t,DAVID);
+ if(t>=T.zero)stamp('0 LIKES',100,yb-22,T.zero,t,26);
+ if(t>=T.sorry)stamp('SORRY, DAVID',73,yb+8,T.sorry,t,24);
+ drawDialog(t)}
+function e1(t){ // the comment section's choice: our B comment, 3 likes
+ spot(t,0.6);const yb=commentCard(t,{...OURS,pop:0.6},48);
+ if(t>=T.you)stamp('YOU CHOSE: RIGHT FOOT',73,yb+10,T.you,t,7);
+ drawDialog(t)}
+function e2(t){ // the keeper's homework: 31 left-footed goals; he leans left
+ const k=t-T.e2;sky();stands(70,40,t,0.3,0,19);pitchStripes(110);goalFrame(30,82,120,70);
+ const lean=t>=T.ready?Math.round(-eo(seg(t,T.ready,T.ready+0.4))*10):0;keeper(58+lean,92,t,2);
+ if(t>=T.ready){ctext('<',38+lean,100,11,INK,2);ctext('READY: LEFT',73,64,11)}
+ win(6,128,130,52,16);text('SCOUTING FILE',12,132,11);
+ const n=Math.min(31,Math.floor(seg(k,0.2,T.ready-T.e2-0.1)*31));for(let i=0;i<31;i++){const X=12+(i%11)*11,Y=144+Math.floor(i/11)*10;if(i<n){rect(X,Y,9,8,GOLD);text('L',X+2,Y+1,INK,-1)}else rect(X,Y,9,8,23)}
+ drawCard(t);drawDialog(t)}
+function e3(t){ if(t<T.e3b){ // side view: the run-up, right foot leading the swing
+  const a=clamp((t-T.e3)/(T.e3b-T.e3),0,1);sky();floodlights(t);stands(70,40,t,0.5,a*40,19);pitchStripes(110);flashes(t);
+  const x=Math.round(14+a*96);spr(side(a<0.9?Math.floor(t*8):2),x,130,KIT.nor,false,2);shadow(x+12,173,8);ballAt(142,170,0);
+ } else { // close-up: the right boot, first use
+  rect(0,0,W,H,25);dith(0,0,W,H,25,24,2);const k=t-T.e3b;const shake=Math.floor(k*20)%2;
+  spr(["..kkkk","kknnnk","knnnnk","kkkkkk"],46+shake,96,{k:INK,n:22},true,10);
+  win(20,150,106,26,16);text('RIGHT FOOT',26,154,11);text('USES: 0  >  1',26,164,19)}
+ drawCard(t);drawDialog(t)}
+function e4(t){ // the scuff: toe clips the turf, dust, the ball barely moves
+ const k=t-T.e4;sky();pitchStripes(96);
+ spr(["..kkkk","kknnnk","knnnnk","kkkkkk"],40,118,{k:INK,n:22},true,8);
+ for(let i=0;i<14;i++){const d=k*30;px(Math.round(60+i*5+d*(i%3)),Math.round(150-(i%4)*3-d*0.4),i%2?5:4)}
+ ballAt(118+Math.round(Math.min(k,0.5)*8),154,Math.abs(Math.sin(k*20))*2);ctext('SCUFF',73,92,20,INK,2);
+ drawCard(t);drawDialog(t)}
+function e5(t){ // the keeper dives left anyway (head leads left, legs right), with take-off, arc and landing
+ const k=t-T.dive;sky();floodlights(t);stands(70,40,t,0.6,0,19);pitchStripes(110);goalFrame(10,80,160,90);
+ if(k<0){keeper(56,96,t*3,3)}
+ else if(k<0.15){spr(LEO,56,102,KIT.gk,false,3)}
+ else{const p=clamp((k-0.15)/0.45,0,1),x=Math.round(60-p*52),y=Math.round(118-Math.sin(p*Math.PI)*22);sprRotL(LEO,x,y,KIT.gk,3);
+  if(p>=1){const d=k-0.6;for(let i=0;i<10;i++)px(x+20+i*6+Math.round(d*10),y+40-(i%3)-Math.round(d*8),20)}else for(let i=0;i<4;i++)px(x+70+i*4,y+20+(i%2)*6,19)}
+ drawCard(t);drawDialog(t)}
+function e6(t){ // the slow roll down the middle; keeper on the floor at his left post; the stadium holds its breath
+ const k=t-T.e6;
+ if(t>=T.e6b&&t<T.cross){ // the crowd, frozen
+  stands(40,150,t,0.02,0,19);pitchStripes(190);curLut=LUT.d1;ctext('...',73,120,19,INK,2);drawCard(t);drawDialog(t);return}
+ sky();floodlights(t);stands(70,30,t,0.05,0,19);pitchStripes(100);goalFrame(24,80,132,56);
+ sprRotL(LEO,28,110,KIT.gk,2);spr(LEO_BACK,58,134,KIT.nor,false,2);
+ const total=T.cross+0.8-T.e6,a=clamp(k/total,0,1);const bx=Math.round(98-a*8),by=Math.round(172-a*42);
+ for(let j=1;j<=2;j++){const b=clamp((k-j*0.25)/total,0,1);if(b>0)px(Math.round(98-b*8),Math.round(172-b*42)+3,20)}ballAt(bx,by,0);
+ win(104,64,64,16,24);text(t>=T.cross?'0 MPH':'4 MPH',110,68,t>=T.cross?20:11);
+ if(t>=T.cross+0.6&&Math.floor(t*8)%2)ctext('IN!',90,90,GOLD,INK,2);
+ drawCard(t);drawDialog(t)}
+function celebrate(x,y,t){spr(LEO,x,y,KIT.nor,false,2);const up=Math.floor(t*6)%2;
+ for(let i=0;i<8;i++){rect(x-2-i,y+18-i*2-up,3,3,i===7?30:21);rect(x+24+i,y+18-i*2-up,3,3,i===7?30:21)}}
+function e7(t){ // GOAL
+ const k=t-T.e7;sky();floodlights(t);stands(70,60,t,1,k*20,21);pitchStripes(130);
+ celebrate(77,128,t);ctext('GOAL!',73,100,GOLD,INK,3);flashes(t,30);
+ for(let i=0;i<2;i++){const left=i===0,p=clamp((k-0.3-i*0.2)/1.2,0,1),x=Math.round(left?(-30+p*80):(190-p*84));spr(side(Math.floor(t*12)+i),x,130,KIT.norMate,!left,2);shadow(x+12,173,8)}
+ scoreBar2(t,k<0.5?'0-0':'1-0','90:00');if(k>=0.5&&k<0.9&&Math.floor(k*12)%2)rect(33,64,22,10,11);
+ for(let i=0;i<24;i++){const x=(hash(i*3)*W+k*30*(hash(i)>0.5?1:-1))%W,y=(hash(i*7)*60+k*90)%140+60;rect(Math.round(x),Math.round(y),2,1,[8,11,19,21][i%4])}
+ drawCard(t);drawDialog(t)}
+function e8(t){ if(t<T.e8b){ // Harbour City beaten
+  sky();floodlights(t);stands(70,40,t,0.2,0,19);pitchStripes(124);
+  for(let i=0;i<4;i++){spr(LEO,6+i*44,128+(i%2),i===1?KIT.hcCap:KIT.hc,false,2)}
+  win(20,84,120,24,24);ctext('UNBEATEN',80,92,19,INK,1);if(t>T.e8+0.5){rect(26,95,108,2,26)}if(t>T.e8+0.9)ctext('LOST: 1',80,112,26,INK,2);
+ } else { // the right foot's record updates
+  rect(0,0,W,H,25);dith(0,0,W,H,25,24,2);win(8,74,130,84,16);text('ITEM: RIGHT FOOT',14,80,11);rect(14,92,118,1,22);
+  spr(["..kkkk","kknnnk","knnnnk","kkkkkk"],18,100,{k:INK,n:22},false,4);
+  const up=t>T.e8b+0.8;text('AGE: 16 YEARS',50,102,19);text('GOALS: '+(up?'1':'0'),50,114,up?GOLD:26);if(up&&t<T.e8b+1.2)ctext('+1',120,112,GOLD,INK,1);text('SPEED: 4 MPH',50,126,19)}
+ drawCard(t);drawDialog(t)}
+function e9(t){ // 93': Kessler, the shove (arms out), the referee
+ const k=t-T.e9,ks=T.shove-T.e9;sky();floodlights(t);stands(70,40,t,0.6,0,19);pitchStripes(110);scoreBar2(t,'1-0','93:'+String(Math.floor(5+k*3)%60).padStart(2,'0'));
+ const angry={...KIT.hcCap,s:29,S:8};
+ if(k<ks){const kx=Math.round(150-Math.min(k,ks)*20);spr(LEO,40,126,KIT.nor,false,2);spr(LEO,kx,124,angry,false,2);if(Math.floor(t*6)%2)ctext('#!',kx+12,110,26,INK,1)}
+ else{const d=k-ks,back=Math.round(Math.min(d,0.4)*40);spr(LEO,40-back,126,KIT.nor,false,2);spr(LEO,72,124,angry,false,2);if(d<0.3){for(const ay of[146,154]){rect(56-back,ay,18+back,4,INK);rect(57-back,ay+1,16+back,2,29)}}if(d<0.5)ctext('SHOVE!',73,100,26,INK,2);
+  if(t>=T.ref){const rx=Math.round(176-eo(seg(t,T.ref,T.ref+0.5))*44);spr(LEO,rx,118,KIT.ref,false,2);if(Math.floor(t*4)%2)ctext('!',rx+12,104,11,INK,2)}}
+ drawCard(t);drawDialog(t)}
+let curLut=LUT.id;
+const REDCARD=["kkkkk","k888k","k888k","k888k","k888k","k888k","kkkkk"];
+function e10(t){ // freeze: grey world, the red card (protected red) rises from the referee's pocket over Kessler
+ sky();stands(70,40,t,0.1,0,19);pitchStripes(110);spr(LEO,30,128,KIT.nor,false,2);spr(LEO,72,124,{...KIT.hcCap,s:29,S:8},false,2);spr(LEO,128,118,KIT.ref,false,2);
+ if(Math.floor(t*3)%2)ctext('?',43,112,19,INK,2);curLut=LUT.grey;
+ {const p=eo(seg(t,T.e10+0.2,T.e10+1.2)),cx0=Math.round(132-p*48),cy0=Math.round(150-p*56)+(p>=1?Math.floor(t*4)%2:0);rect(cx0+4,cy0+12,6,8,30);spr(REDCARD,cx0,cy0,{k:INK,'8':REDP},false,2);if(p>=1)ctext('RED?',cx0+5,cy0-12,REDP,INK,1)}
+ drawCard(t);drawDialog(t)}
+function e11(t){ // split screen: stay up vs go down (falls left, as he was shoved)
+ rect(0,0,W,H,25);rect(89,40,3,150,11);vgrad(0,40,89,150,[16,24,25]);vgrad(92,40,88,150,[7,24,25]);
+ spr(LEO,30,104,KIT.nor,false,2);if(Math.floor(t*6)%2)for(let i=0;i<6;i++)px(26+i*8,98,11);
+ sprRotL(LEO,104,118,KIT.nor,2);spr(REDCARD,150,86,{k:INK,'8':REDP},false,2);
+ ctext('STAY UP',44,64,11,INK,1);ctext('GO DOWN',134,64,26,INK,1);ctext('WIN CLEAN',44,160,11);ctext('KESSLER OFF',134,160,20);
+ drawCard(t);drawDialog(t)}
+function e12(t){ sky();stands(70,30,t,0.4,0,19);pitchStripes(100);spr(LEO,120,124,KIT.nor,false,2);spr(LEO,148,124,{...KIT.hcCap,s:29,S:8},false,2);
+ win(4,62,108,72,16);ctext('LEO...',58,68,11);rect(10,79,94,1,22);
+ text('A STAY UP',22,86,19);text('WIN CLEAN',30,96,20);text('B GO DOWN',22,110,19);text('KESSLER OFF',30,120,20);
+ const stop=t>at('l21').t0+0.8;const sel=stop?0.5:(Math.floor((t-T.e12)*1.6)%2);const y=Math.round(84+sel*24)+(stop?0:Math.floor(t*4)%2);spr(HAND,10,y,{k:INK,w:19});
+ if(t>at('l21').t1+0.1&&Math.floor(t*3)%2===0){win(10,140,98,20,24);ctext('COMMENT A OR B',59,146,11)}
+ drawCard(t);drawDialog(t)}
+// ---------- render ----------
+LUT.grey=makeLut(([r,g,b])=>{const y=r*0.3+g*0.59+b*0.11;return[y,y,y*1.05]});
+LUT.gold=makeLut(([r,g,b])=>[r*0.7+80,g*0.65+60,b*0.3]);
+function render(t){curLut=LUT.id;fb.fill(INK);
+ if(t<T.e1)e0(t);else if(t<T.e2)e1(t);else if(t<T.e3)e2(t);else if(t<T.e4)e3(t);else if(t<T.e5)e4(t);else if(t<T.e6)e5(t);else if(t<T.e7)e6(t);else if(t<T.e8)e7(t);else if(t<T.e9)e8(t);else if(t<T.e10)e9(t);else if(t<T.e11)e10(t);else if(t<T.e12)e11(t);else e12(t);
+ let lut=curLut;
+ const cuts=[T.e1,T.e2,T.e3,T.e3b,T.e4,T.e5,T.e6,T.e6b,T.cross,T.e8,T.e8b,T.e9,T.e10,T.e11,T.e12];for(const c of cuts){if(c<0.5)continue;const d=t-c;if(d>=0&&d<0.1)lut=d<0.05?LUT.d2:LUT.d1}
+ {const d=t-T.e7;if(d>=0&&d<0.45)lut=d<0.12?LUT.w2:LUT.gold}
+ let ox=0,oy=0;const shk=(s,a=1)=>{const d=t-s;if(d>=0&&d<0.33){ox=Math.round(([3,-3,2,-2,1,-1,0,0][Math.floor(d*24)]||0)*a);oy=Math.round(([1,-1,1,0,-1,0,0,0][Math.floor(d*24)]||0)*a)}};shk(T.dive+0.6,1);shk(T.e7,1.5);shk(T.shove,1.5);shk(T.zero,0.7);
+ const d=img.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=clamp(x-ox,0,W-1),Y=clamp(y-oy,0,H-1);const c=PAL[lut[fb[Y*W+X]]];const o=(y*W+x)*4;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255}
+ sx.putImageData(img,0,0);cx.drawImage(sm,0,0,W*S,H*S)}
+window.render=render;
+const EV=[];PAGES.forEach(p=>{const rate=Math.max(40,p.chars/Math.max(0.6,(p.t1-p.t0)*0.75));EV.push({t:p.t0,type:'type',dur:+(p.chars/rate).toFixed(3)})});
+[T.e1,T.e2,T.e3,T.e3b,T.e4,T.e5,T.e6,T.e6b,T.cross,T.e8,T.e8b,T.e9,T.e10,T.e11,T.e12].forEach(t=>EV.push({t,type:'cut'}));
+EV.push({t:0.05,type:'window'},{t:T.zero,type:'stamp'},{t:T.sorry,type:'stamp'},{t:T.e1+0.4,type:'heart'},{t:T.you,type:'stamp'},{t:T.ready,type:'window'},{t:T.e4,type:'kick'},{t:T.dive+0.6,type:'slide'},{t:T.cross+0.6,type:'og'},{t:T.e7,type:'roar'},{t:T.e7,type:'goal'},{t:T.e8b+0.8,type:'heart'},{t:T.shove,type:'slide'},{t:T.ref,type:'whistle'},{t:T.e10,type:'freeze'});
+for(let i=0;i<31;i++)EV.push({t:+(T.e2+0.2+(T.ready-T.e2-0.3)*i/31).toFixed(3),type:'tick'});
+for(let t=T.e3;t<T.e3b;t+=0.3)EV.push({t:+t.toFixed(3),type:'step'});
+for(let t=T.e6;t<T.cross;t+=0.85)EV.push({t:+t.toFixed(3),type:'heartbeat'});
+for(let t=T.e10;t<T.e12;t+=0.85)EV.push({t:+t.toFixed(3),type:'heartbeat'});
+for(let k=0;;k++){const t=T.e12+k/1.6;if(t>at('l21').t0+0.8)break;EV.push({t:+t.toFixed(3),type:'cursor'})}
+EV.sort((a,b)=>a.t-b.t);window.EV=EV;
+window.TEXTS=t=>{const out=[];for(const[a,b,s]of CARDS)if(t>=a+0.25&&t<b)out.push({id:'card',text:s,x0:BOXX*S,y0:40*S,x1:(BOXX+BOXW)*S,y1:70*S});return out};
+window.READY=true;
+</script></body></html>

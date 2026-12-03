@@ -51,3 +51,7 @@ Script: `series/comment-fc/ep02-script.md`. Cold open credits "Minutes!!!" by @b
 
 ## Episode 3: "Stay up or go down?" (remade for the right foot; published 2026-12-02)
 Script: `series/comment-fc/ep03-script.md`. Cold open: @davidbr0wn51's comment, "best comment we got, zero likes. Sorry, David."; then the comment section's choice (right foot, 3 likes). Leo hits it with his right foot for the first time in his life, scuffs it, it rolls down the middle at four miles an hour past a keeper who dived for the left: goal, 1-0, the champions' first loss. 93rd minute: Kessler shoves Leo in front of the referee. Ends on the menu: A STAY UP (WIN CLEAN) / B GO DOWN (KESSLER OFF).
+
+### Episode 2 vote, YouTube (owner-reported 2026-12-03)
+- Our "B = RIGHT FOOT (0 goals ever)" comment: 4 likes. No viewer comments with a vote. YouTube also chose B.
+- Episode 3 therefore has two cold opens: Instagram (David's 0-like comment, then our IG comment, 3 likes) and YouTube (our YT comment, 4 likes, no David).

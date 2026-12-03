@@ -36,6 +36,7 @@ Style: lemo-opuscar **16-bit Pixel RPG**, adapted to 9:16. Engine: copy `series/
   - nothing static longer than ~2.5 s; a visual change on every beat;
   - palette carries mood (night/rain/dawn tables, a palette flood for the big moment);
   - more foley and a score that follows the beats.
+- **Per-platform credit (owner, 2026-12-03):** the YouTube upload credits YouTube comments (tag YT), the Instagram upload credits Instagram comments (tag IG). If the platforms' winning comments differ, render two cold opens (episode folder `epNN` for Instagram, `epNN-yt` for YouTube).
 - **Cold open, top-commenter credit (3-4 s):** the winning comment as a reply sticker redrawn in pixel style: window with speech-bubble tail, avatar block, `@handle`, the comment text typing, a pixel heart with the real like count, platform tag YT/IG; then a "YOU CHOSE: X" stamp. Exact words ("..." only to fit). Skip offensive winners.
 - **End card:** the A/B menu with a hesitating hand cursor and "COMMENT A OR B".
 
