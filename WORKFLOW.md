@@ -16,6 +16,7 @@ How every job in this project is done. Verified methods only; if one changes, up
 - Write a dated note in `research/`, the raw TSV, and run `python3 ~/.claude/skills/ig-viral/swipe.py <tsv> --out research/swipe-<date>.md`.
 
 ## 2. Script: `/ig-reel` then `/ig-human`
+- For the YouTube cut, also use the yt-* skills: `/yt-shorts` (Shorts framing), `/yt-package` (title + thumbnail pairing), `/yt-seo` (description and tags), `/yt-comment` (comment triage), `/yt-retention` (read the retention export), `/yt-viral` (YouTube research).
 - **From the owner's strategy reference (research/2026-12-03-strategy-reel.md):**
   - every episode asks its own question in the hook and pays it off inside the same video (the last vote's outcome), before posing the new choice;
   - check the three E's: entertainment, emotion, and an educational beat where it fits (a real football rule or fact);

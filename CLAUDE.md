@@ -38,5 +38,5 @@ This file and the four below are the project's memory. A new session must be abl
 - `research/`: `/ig-viral` research passes (YouTube and Instagram), raw captures and the swipe file.
 - `series/comment-fc/epNN/`: one folder per episode (script, treatment, engine `index.html`, voice, mix, build.sh, final mp4, CREDITS, subtitles). `series/comment-fc/epNN-script.md`: approved scripts.
 - `renders/`: final videos, pulled from GitHub by the uploader.
-- `.claude/skills/`: ig-* (MIT, Jakeschincariol/instagram-agent-skill), lemo-opuscar, agent-reach, skill-inspector.
+- `.claude/skills/`: ig-* (MIT, Jakeschincariol/instagram-agent-skill), yt-* (MIT, Jakeschincariol/youtube-agent-skill), lemo-opuscar, agent-reach, skill-inspector.
 - `scripts/bootstrap.sh`: one-command setup for a fresh session.
