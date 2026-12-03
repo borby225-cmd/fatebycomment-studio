@@ -30,7 +30,7 @@ One footballer's whole career, decided by the most-liked comment. Chosen 2026-11
 |---|---|---|---|
 | 1 | A = MONEY (Harbour City) / B = MINUTES (Northgate Rovers) | **B: MINUTES. Leo signs for Northgate Rovers** (£900 a week, debut Saturday vs Harbour City). Vote closed 2026-12-01 11:09 UTC. Tally: B 5 votes, A 1 (all on Instagram; YouTube had none) | "Minutes!!!" by @berintan_tudor_14 (Instagram, 14 likes) |
 | 2 | A = LEFT FOOT (the keeper knows) / B = RIGHT FOOT (0 goals ever) for Leo's first penalty | **B: RIGHT FOOT** (owner ruling 2026-12-02: likes on our "B = Right foot" comment, 3 on Instagram, beat the only real vote, 0 likes; the owner reports viewers on both platforms chose right foot) | the comment section (our B explainer, 3 likes on Instagram); runner-up credited in ep 3: @davidbr0wn51 (0 likes, "Sorry, David") |
-| 3 | A = TELL THE REF (Kessler sent off; Harbour City's door shuts for good) / B = SAY NOTHING (Harbour City double their offer to £80,000 a week; Kessler stays on) | vote opens when the new cuts are published | |
+| 3 | A = TELL THE REF (Kessler sent off; Harbour City's door shuts for good) / B = SAY NOTHING (Harbour City double their offer to £80,000 a week; Kessler stays on) | vote open: Instagram from 2026-12-03 07:28 UTC (new post); YouTube once its cut is public | |
 
 ## Episode 1: "Money or minutes?" (published 2026-11-30)
 Script: `series/comment-fc/ep01-script.md`. Hook: "Pick wrong and Leo's career is over." Two clubs call Leo on Monday morning; Mum asks what he actually wants; he says he'll check the comments. Ends on the menu: WHAT WILL LEO DO? A MONEY (HARBOUR CITY) / B MINUTES (NORTHGATE).
