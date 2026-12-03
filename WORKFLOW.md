@@ -30,6 +30,7 @@ Style: lemo-opuscar **16-bit Pixel RPG**, adapted to 9:16. Engine: copy `series/
 - **Safe zone** (Reels/Shorts UI): text only inside output y 230-1440 (framebuffer y 38-240) and away from the right 230 px (framebuffer x > 142). Dialog box = burned-in subtitles at framebuffer y 184-234; cards at y 40.
 - Leo and other characters drawn at 2x; portraits 20x20; original 5x7 pixel font (capitals).
 - **Required upgrades over ep 1:**
+  - **limbs are articulated, never rectangles (owner, 2026-12-03):** draw arms with `arm()` / `armTo()` (shoulder, elbow, hand; two-bone IK so hands land exactly on what they touch) over arm-less bodies (`sideNA()`, `LEO_NOARM`), so nobody has extra arms. Contact moments (a shove, a handshake, a held card) are checked frame by frame: the hand must actually touch the target. Engine: `series/comment-fc/ep03-yt/index.html`.
   - real animation, not held poses: Leo walk cycle (4+ frames), kick, celebrate, slump; new characters get sprites and portraits with 2+ expressions;
   - at least one proper match moment (players moving, ball physics, a reacting crowd, a score bar);
   - camera: side-scroll with parallax, integer-pixel pushes/tilts, screen shake on impacts;

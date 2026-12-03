@@ -48,3 +48,4 @@ Newest at the bottom. Each entry: date, decision, who decided, why.
 
 ## 2026-12-03
 - **Ep 3 gets a separate YouTube version.** Owner: the YouTube upload wrongly credited Instagram (IG tags, David, who never commented on YouTube); YouTube viewers voted by liking our B comment (4 likes). The YouTube version opens on that comment instead. From now on each platform's cut credits its own comments (if the winning comments differ per platform, each platform's version credits its own).
+- **Articulated arms everywhere** (owner: Kessler's arms were two rectangles). The shove, the celebration and the referee's red card were rebuilt with shoulder-elbow-hand arms and IK contact; the referee now holds the card above his own head instead of it floating. Rule added to the production standard; ep 4 starts from the ep03-yt engine.
