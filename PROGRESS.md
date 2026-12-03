@@ -20,7 +20,7 @@ Comment FC episode 1 ("Money or minutes?") is published on YouTube and Instagram
 |---|---|---|---|---|
 | 1 | Money or minutes? | PUBLISHED 2026-11-30 (owner approved) | [hZaV6YdIjC8](https://www.youtube.com/watch?v=hZaV6YdIjC8) public | [DgXQwr2tvt1](https://www.instagram.com/reel/DgXQwr2tvt1/), media id `17884542828632193`, posted 11:09 UTC |
 | 2 | Left or right? | PUBLISHED 2026-12-01 (owner approved) | [j4ScgpWFZfY](https://www.youtube.com/watch?v=j4ScgpWFZfY) public | [Dgaa-RavPRi](https://www.instagram.com/reel/Dgaa-RavPRi/), media id `18137533519669001`, posted 16:35 UTC |
-| 3 | Tell the ref or take the money? (right foot; ending changed 2026-12-03) | Both cuts REBUILT 2026-12-03 (original style, proportional rectangle arms, new ending): Instagram `renders/comment-fc-ep03.mp4` (59 s), YouTube `renders/comment-fc-ep03-yt.mp4` (55 s). Instagram cut approved and published; YouTube cut awaiting the quota reset, then owner approval | YouTube cut: private upload after the quota reset (08:20 UTC task). ipcbrv0m7ug = wrong Instagram-credited upload (private; owner approved deleting it at 08:20). 6QbiNncI8SM = old left-foot (to delete) | NEW cut PUBLISHED 2026-12-03 07:28 UTC: [Dgel88KBsU5](https://www.instagram.com/reel/Dgel88KBsU5/), media id `18112281017365123` (vote counts here). Old post [Dgdwb-PqRQw](https://www.instagram.com/reel/Dgdwb-PqRQw/) (old ending) still live: owner to delete by hand |
+| 3 | Tell the ref or take the money? (right foot; ending changed 2026-12-03) | Both cuts REBUILT 2026-12-03 (original style, proportional rectangle arms, new ending): Instagram `renders/comment-fc-ep03.mp4` (59 s), YouTube `renders/comment-fc-ep03-yt.mp4` (55 s). Instagram cut approved and published; YouTube cut uploaded PRIVATE (82JgDUwBgxc), awaiting owner approval | YouTube cut uploaded PRIVATE 2026-12-03 08:22 UTC: [82JgDUwBgxc](https://www.youtube.com/watch?v=82JgDUwBgxc), awaiting owner approval to publish. Old uploads 6QbiNncI8SM and ipcbrv0m7ug no longer exist (YouTube: not found; deleted by hand). | NEW cut PUBLISHED 2026-12-03 07:28 UTC: [Dgel88KBsU5](https://www.instagram.com/reel/Dgel88KBsU5/), media id `18112281017365123` (vote counts here). Old post [Dgdwb-PqRQw](https://www.instagram.com/reel/Dgdwb-PqRQw/) (old ending) still live: owner to delete by hand |
 
 Ep 1 vote result: **B MINUTES** (5 votes to 1, all Instagram). Winner "Minutes!!!" by @berintan_tudor_14, 14 likes. Full tally in STORY.md.
 
@@ -45,7 +45,7 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 ## Scheduled tasks
 - `trig_014iqitugpeJhqAxirtXb7Fv` (ep 1 vote count + ep 2 production) fired 2026-12-01 11:15 UTC and completed.
 - `trig_016i7Hp9MkfsjHs74UQoTXRR` (ep 2 vote count + ep 3 production) fired 2026-12-02 16:42 UTC and completed.
-- `trig_019c96SZzVjSVB4fxRKEV3Yd`, once at **2026-12-03 08:20 UTC**: upload the ep 3 YouTube version PRIVATE, delete the old left-foot upload, then point the ep 3 vote count at the new video ID.
+- `trig_019c96SZzVjSVB4fxRKEV3Yd` (YouTube catch-up) fired 2026-12-03 08:21 UTC and completed: ep 3 YouTube cut uploaded private (82JgDUwBgxc).
 - `trig_01TdvhW3PyF52RVAtZpNM8TZ`, once at **2026-12-03 23:47 UTC**: count the ep 3 vote (viewers' comments only), produce ep 4, upload PRIVATE, report.
 
 ## Done
@@ -57,7 +57,7 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - 2026-12-02: ep 2 vote counted on Instagram (A LEFT FOOT, @davidbr0wn51); YouTube comments blocked by quota; ep 3 made for A, then remade for B RIGHT FOOT after the owner's ruling (hook 80.8, humanizer 75.9, 54 s, logic check passed), uploaded PRIVATE.
 
 ## Next
-1. 2026-12-03 08:20 UTC: upload the ep 3 YouTube version (private), delete the old left-foot upload; owner approves before it goes public.
+1. Owner approves the ep 3 YouTube cut (82JgDUwBgxc, private) to go public.
 2. 2026-12-03 23:47 UTC: ep 3 vote count + ep 4 production.
 2. After the owner approves ep 3: publish routine (WORKFLOW.md section 4) and schedule its vote count.
 3. After ep 2 is out: compare ep 1's comment rate with the research benchmark (about 1 comment per 600-2,400 views).
