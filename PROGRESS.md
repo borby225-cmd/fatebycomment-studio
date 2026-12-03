@@ -57,7 +57,8 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - 2026-12-02: ep 2 vote counted on Instagram (A LEFT FOOT, @davidbr0wn51); YouTube comments blocked by quota; ep 3 made for A, then remade for B RIGHT FOOT after the owner's ruling (hook 80.8, humanizer 75.9, 54 s, logic check passed), uploaded PRIVATE.
 
 ## Next
-1. 2026-12-04 ~08:45 UTC: ep 3 vote count (both new posts) + ep 4 production (scheduled).
+1. 2026-12-04 08:10 UTC: retitle ep 3 on YouTube to "The comments made him shoot with his worst foot (Ep 3)" (owner approved; quota blocked it on 12-03).
+2. 2026-12-04 08:45 UTC: ep 3 vote count (both new posts) + ep 4 production, using the stranger-first opening rule (scheduled).
 2. 2026-12-03 23:47 UTC: ep 3 vote count + ep 4 production.
 2. After the owner approves ep 3: publish routine (WORKFLOW.md section 4) and schedule its vote count.
 3. After ep 2 is out: compare ep 1's comment rate with the research benchmark (about 1 comment per 600-2,400 views).
