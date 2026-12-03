@@ -16,6 +16,12 @@ How every job in this project is done. Verified methods only; if one changes, up
 - Write a dated note in `research/`, the raw TSV, and run `python3 ~/.claude/skills/ig-viral/swipe.py <tsv> --out research/swipe-<date>.md`.
 
 ## 2. Script: `/ig-reel` then `/ig-human`
+- **From the owner's strategy reference (research/2026-12-03-strategy-reel.md):**
+  - every episode asks its own question in the hook and pays it off inside the same video (the last vote's outcome), before posing the new choice;
+  - check the three E's: entertainment, emotion, and an educational beat where it fits (a real football rule or fact);
+  - watch time first: no dead air, the biggest visual payoff in the second half, the end card loops;
+  - write three hook/cold-open variants; at 200+ Instagram followers post them as trial reels and share the winner; until then, A/B them across the YouTube and Instagram cuts;
+  - re-cut and repost any episode that beats the channel median by 2x+ about a month later; never publish a weak episode to keep a schedule.
 - Read `channel/voice.md` and `STORY.md` first. Continue the canon; never undo a choice.
 - Three hooks, score with `python3 ~/.claude/skills/ig-reel/hookscore.py hooks.txt`; the winner must be **70+** (ep 1: 83).
 - Time with `beats.py script.txt --target <s>`: hook under 3 s, no beat over 4 s without a visual change, last line echoes a hook word (the loop).
