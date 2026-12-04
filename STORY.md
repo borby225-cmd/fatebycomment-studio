@@ -13,6 +13,8 @@ One footballer's whole career, decided by the most-liked comment. Chosen 2026-11
 - Leo's school: 140 pupils; he scored 31 goals for it last season, all left-footed.
 - **Dane Kessler**: Harbour City captain (gold armband). Fouled Leo in the 89th minute of his debut; shoved him in the 93rd and offered him Harbour City's doubled money (£80,000 a week) to stay quiet.
 - Harbour City's keeper (green kit) has studied all 31 of Leo's school goals.
+- **Leo's right ankle** (ep 4): sprained when Kessler's shove put him down; found at full time, confirmed by Monday's scan. Next match: Saturday vs Kingsmoor (19th).
+- **Kessler** (ep 4): sent off for violent conduct on the linesman's word (automatic 3-match ban). Harbour City's chairman walked out; Sunday statement: "We will never sign Leo Marsh."
 - **Leo's first professional goal** (ep 3): 90th-minute penalty vs Harbour City with his RIGHT foot, his first right-footed goal ever: scuffed, rolled down the middle at about four miles an hour while the keeper, who had dived for the left foot's corner, lay on the floor. Northgate 1-0 Harbour City: the champions' first loss of the season. Right foot record: 1 goal.
 - Northgate: 4 goals all season before ep 2 (5 after ep 3), two of them own goals by other teams (Dalewick in purple).
 
@@ -30,7 +32,8 @@ One footballer's whole career, decided by the most-liked comment. Chosen 2026-11
 |---|---|---|---|
 | 1 | A = MONEY (Harbour City) / B = MINUTES (Northgate Rovers) | **B: MINUTES. Leo signs for Northgate Rovers** (£900 a week, debut Saturday vs Harbour City). Vote closed 2026-12-01 11:09 UTC. Tally: B 5 votes, A 1 (all on Instagram; YouTube had none) | "Minutes!!!" by @berintan_tudor_14 (Instagram, 14 likes) |
 | 2 | A = LEFT FOOT (the keeper knows) / B = RIGHT FOOT (0 goals ever) for Leo's first penalty | **B: RIGHT FOOT** (owner ruling 2026-12-02: likes on our "B = Right foot" comment, 3 on Instagram, beat the only real vote, 0 likes; the owner reports viewers on both platforms chose right foot) | the comment section (our B explainer, 3 likes on Instagram); runner-up credited in ep 3: @davidbr0wn51 (0 likes, "Sorry, David") |
-| 3 | A = TELL THE REF (Kessler sent off; Harbour City's door shuts for good) / B = SAY NOTHING (Harbour City double their offer to £80,000 a week; Kessler stays on) | vote open: Instagram from 2026-12-03 07:28 UTC, YouTube from 2026-12-03 08:45 UTC; counted 2026-12-04 ~08:45 UTC | |
+| 3 | A = TELL THE REF (Kessler sent off; Harbour City's door shuts for good) / B = SAY NOTHING (Harbour City double their offer to £80,000 a week; Kessler stays on) | **A: TELL THE REF.** Counted 2026-12-04 08:08 UTC (owner started the run). Tally: A 1 vote (YouTube), B 0; Instagram (new post) no comments | "A" by @melvinduplessis2764 (YouTube, 3 likes) |
+| 4 | A = PLAY INJURED (painkilling injection; risk 3 months out) / B = SIT IT OUT (ankle heals; Northgate play Kingsmoor without their match-winner) | vote opens when published | |
 
 ## Episode 1: "Money or minutes?" (published 2026-11-30)
 Script: `series/comment-fc/ep01-script.md`. Hook: "Pick wrong and Leo's career is over." Two clubs call Leo on Monday morning; Mum asks what he actually wants; he says he'll check the comments. Ends on the menu: WHAT WILL LEO DO? A MONEY (HARBOUR CITY) / B MINUTES (NORTHGATE).
@@ -55,3 +58,11 @@ Script: `series/comment-fc/ep03-script.md`. Cold open: @davidbr0wn51's comment, 
 ### Episode 2 vote, YouTube (owner-reported 2026-12-03)
 - Our "B = RIGHT FOOT (0 goals ever)" comment: 4 likes. No viewer comments with a vote. YouTube also chose B.
 - Episode 3 therefore has two cold opens: Instagram (David's 0-like comment, then our IG comment, 3 likes) and YouTube (our YT comment, 4 likes, no David).
+
+## Episode 3 vote, full tally (counted 2026-12-04 08:08 UTC)
+- YouTube (82JgDUwBgxc): @melvinduplessis2764 "A" = A, 3 likes. Only comment.
+- Instagram (new post, media 18112281017365123): no comments.
+- Result: A TELL THE REF.
+
+## Episode 4: "Play injured, or sit it out?" (YouTube cut rendered 2026-12-04)
+Script: `series/comment-fc/ep04-script.md`. Opens (stranger-first) on THE TRUTH / COST HIM £80K A WEEK / WORTH IT?, with @melvinduplessis2764's "A" (3 likes, YT) as a sticker and YOU CHOSE: TELL THE REF. Leo points at Kessler; the referee didn't see it, the linesman did; red card for violent conduct (automatic 3-match ban); Kessler walks off and Harbour City's chairman walks out of the directors' box. Full time 1-0. Leo tries to stand: right ankle. Sunday: Harbour City's statement, "We will never sign Leo Marsh." Monday: sprained right ankle. Saturday: Kingsmoor (19th) vs Northgate (20th). The physio can inject it so he plays, but he could be out three months; or he sits out and Northgate play without their match-winner. Ends on the menu: A PLAY INJURED (RISK 3 MONTHS) / B SIT IT OUT (NO LEO ON SAT).

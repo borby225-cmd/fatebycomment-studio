@@ -71,7 +71,7 @@ Run from `$LIB=~/lemo-opuscar`, project folder `P=series/comment-fc/epNN` (absol
 ## 4. Delivery route (cloud machine to the platforms)
 1. Copy the final mp4 to `renders/`, commit, push to `main`. Get the blob SHA: `git ls-tree HEAD renders/<file>`.
 2. In the Composio workbench: `proxy_execute("GET", "/repos/borby225-cmd/fatebycomment-studio/git/blobs/<sha>", "github")`, base64-decode, check the md5 against `md5sum` locally, then `upload_local_file(path)` to get an `s3key` (works up to 100 MB).
-3. **Review upload:** `YOUTUBE_MULTIPART_UPLOAD_VIDEO` with `privacyStatus: private`, categoryId 17, the s3key. Send the owner the file (SendUserFile) and the private link.
+3. **Review upload:** `YOUTUBE_MULTIPART_UPLOAD_VIDEO` with `privacyStatus: private`, categoryId 17, `videoFile: {name, mimetype: "video/mp4", s3key}` (a bare s3key string is rejected). Send the owner the file (SendUserFile) and the private link.
 4. **Publish, only after explicit approval:**
    - YouTube: `YOUTUBE_UPDATE_VIDEO` `privacy_status: public`.
    - Instagram: `INSTAGRAM_POST_IG_USER_MEDIA` (ig_user_id, `media_type: REELS`, `share_to_feed: true`, caption, `video_file` with the s3key) then `INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH` (`max_wait_seconds: 240`), then `INSTAGRAM_GET_IG_MEDIA` for the permalink.

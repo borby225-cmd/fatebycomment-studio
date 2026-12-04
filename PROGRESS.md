@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-02.
+Last updated: 2026-12-04.
 
 ## Status in one paragraph
 Comment FC episode 1 ("Money or minutes?") is published on YouTube and Instagram. The audience vote closes 2026-12-01 11:09 UTC. A scheduled task fires at 11:15 UTC that day to count the vote, credit the top commenter, and produce episode 2 (uploaded PRIVATE for the owner's review). TikTok is not connected yet.
@@ -21,8 +21,11 @@ Comment FC episode 1 ("Money or minutes?") is published on YouTube and Instagram
 | 1 | Money or minutes? | PUBLISHED 2026-11-30 (owner approved) | [hZaV6YdIjC8](https://www.youtube.com/watch?v=hZaV6YdIjC8) public | [DgXQwr2tvt1](https://www.instagram.com/reel/DgXQwr2tvt1/), media id `17884542828632193`, posted 11:09 UTC |
 | 2 | Left or right? | PUBLISHED 2026-12-01 (owner approved) | [j4ScgpWFZfY](https://www.youtube.com/watch?v=j4ScgpWFZfY) public | [Dgaa-RavPRi](https://www.instagram.com/reel/Dgaa-RavPRi/), media id `18137533519669001`, posted 16:35 UTC |
 | 3 | Tell the ref or take the money? (right foot; ending changed 2026-12-03) | Both cuts REBUILT 2026-12-03 (original style, proportional rectangle arms, new ending): Instagram `renders/comment-fc-ep03.mp4` (59 s), YouTube `renders/comment-fc-ep03-yt.mp4` (55 s). Both cuts approved and PUBLISHED | YouTube cut PUBLIC since 2026-12-03 08:45 UTC (owner approved): [82JgDUwBgxc](https://www.youtube.com/watch?v=82JgDUwBgxc). Old uploads 6QbiNncI8SM and ipcbrv0m7ug no longer exist (YouTube: not found; deleted by hand). | NEW cut PUBLISHED 2026-12-03 07:28 UTC: [Dgel88KBsU5](https://www.instagram.com/reel/Dgel88KBsU5/), media id `18112281017365123` (vote counts here). Old post [Dgdwb-PqRQw](https://www.instagram.com/reel/Dgdwb-PqRQw/) (old ending) still live: owner to delete by hand |
+| 4 | Play injured, or sit it out? | YouTube cut RENDERED 2026-12-04 (`renders/comment-fc-ep04-yt.mp4`, 55.5 s), uploaded PRIVATE, awaiting owner approval. Instagram cut not made yet (Instagram had no ep 3 votes; the owner decides how it credits) | private: [fP-ZNd5eaEs](https://www.youtube.com/watch?v=fP-ZNd5eaEs), title "Telling the truth cost him £80K a week (Ep 4)" | not made |
 
 Ep 1 vote result: **B MINUTES** (5 votes to 1, all Instagram). Winner "Minutes!!!" by @berintan_tudor_14, 14 likes. Full tally in STORY.md.
+
+Ep 3 vote result: **A TELL THE REF** ("A" by @melvinduplessis2764, YouTube, 3 likes; Instagram had no comments). Ep 3 retitled on YouTube 2026-12-04 08:08 UTC: "The comments made him shoot with his worst foot (Ep 3)".
 
 Ep 2 vote result: **B RIGHT FOOT** (owner ruling: our B comment's 3 likes beat the only real vote, 0). Full tally in STORY.md. From ep 3: no explainer comments.
 
@@ -46,7 +49,7 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - `trig_014iqitugpeJhqAxirtXb7Fv` (ep 1 vote count + ep 2 production) fired 2026-12-01 11:15 UTC and completed.
 - `trig_016i7Hp9MkfsjHs74UQoTXRR` (ep 2 vote count + ep 3 production) fired 2026-12-02 16:42 UTC and completed.
 - `trig_019c96SZzVjSVB4fxRKEV3Yd` (YouTube catch-up) fired 2026-12-03 08:21 UTC and completed: ep 3 YouTube cut uploaded private (82JgDUwBgxc).
-- `trig_01TdvhW3PyF52RVAtZpNM8TZ`, once at **2026-12-03 23:47 UTC**: count the ep 3 vote (viewers' comments only), produce ep 4, upload PRIVATE, report.
+- `trig_017ku9CKKMX8LojVfdNwKUQ1` (ep 3 retitle) and `trig_01TdvhW3PyF52RVAtZpNM8TZ` (ep 3 vote + ep 4): DISABLED 2026-12-04 08:07 UTC; the owner started the run by hand and both jobs are done.
 
 ## Done
 - 2026-11-30: repo set up (skills, bootstrap, voice profile from 3 reference reels); Composio connections; upload and delivery route verified end to end.
@@ -57,12 +60,10 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - 2026-12-02: ep 2 vote counted on Instagram (A LEFT FOOT, @davidbr0wn51); YouTube comments blocked by quota; ep 3 made for A, then remade for B RIGHT FOOT after the owner's ruling (hook 80.8, humanizer 75.9, 54 s, logic check passed), uploaded PRIVATE.
 
 ## Next
-1. 2026-12-04 08:10 UTC: retitle ep 3 on YouTube to "The comments made him shoot with his worst foot (Ep 3)" (owner approved; quota blocked it on 12-03).
-2. 2026-12-04 08:45 UTC: ep 3 vote count (both new posts) + ep 4 production, using the stranger-first opening rule (scheduled).
-2. 2026-12-03 23:47 UTC: ep 3 vote count + ep 4 production.
-2. After the owner approves ep 3: publish routine (WORKFLOW.md section 4) and schedule its vote count.
-3. After ep 2 is out: compare ep 1's comment rate with the research benchmark (about 1 comment per 600-2,400 views).
-4. Grow the Instagram research sample to 6+ accounts (owner's Saved collection is the fastest source).
+1. Owner reviews ep 4 YouTube cut (private fP-ZNd5eaEs); on approval publish it and schedule the ep 4 vote count 24 h later.
+2. Ep 4 Instagram cut: the engine detects it from a first line id `i01`. Instagram had no ep 3 votes, so the owner chooses its opening (e.g. "No votes here. YouTube decided:" + the YT sticker). Can start any time (the Instagram vote closed 2026-12-04 07:28 UTC).
+3. Compare comment rates with the research benchmark (about 1 comment per 600-2,400 views).
+4. Grow the Instagram research sample to 6+ accounts.
 
 ## Open problems
 - **YouTube quota:** the Composio-managed YouTube app shares a daily quota. It blocked deleting the test video twice on 2026-11-30 (deleted on 2026-12-01); uploads could fail the same way on a busy day. Fix: the owner creates their own Google Cloud project (YouTube Data API v3 + OAuth client) and enters it as a custom auth config in Composio. Pending the owner.
