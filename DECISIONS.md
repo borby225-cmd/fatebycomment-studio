@@ -64,3 +64,5 @@ Newest at the bottom. Each entry: date, decision, who decided, why.
 - **Ep 4 YouTube cut approved and published** (owner, 2026-12-04 08:31 UTC).
 - **Ep 4 Instagram cut opens on "Nobody voted on Instagram. YouTube picked the truth for Leo."** with the YouTube sticker (YT tag). Owner approved: an exception to per-platform credit when a platform has no votes. Instagram still needs the owner's go-ahead to post.
 - **Ep 4 Instagram cut approved and published** (owner, 2026-12-04 08:36 UTC). Ep 4 vote count + ep 5 production scheduled for 2026-12-05 08:45 UTC.
+- **Episodes are 35 s or less, with the vote's payoff in the first 10 s** (owner approved the audit's one fix, 2026-12-04). Starts with ep 5.
+- **Every episode gets an "EP N  COMMENT FC" cover/thumbnail** (owner, 2026-12-04; owner removed a "START AT EP 1" line as implied). Made with `scripts/cover.py`; set as YouTube thumbnails on eps 1-4 (2026-12-04); Instagram covers of posted reels must be changed by hand in the app, future reels get `cover_url` at upload.

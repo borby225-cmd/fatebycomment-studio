@@ -66,6 +66,9 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 3. Compare comment rates with the research benchmark (about 1 comment per 600-2,400 views).
 4. Grow the Instagram research sample to 6+ accounts.
 
+## Covers
+`covers/epNN.jpg` (EP N band, `scripts/cover.py`). YouTube thumbnails set for eps 1-4 on 2026-12-04. Instagram: owner to change the covers of the 4 posted reels in the app (Edit > Edit cover > add from camera roll).
+
 ## Open problems
 - **YouTube quota:** the Composio-managed YouTube app shares a daily quota. It blocked deleting the test video twice on 2026-11-30 (deleted on 2026-12-01); uploads could fail the same way on a busy day. Fix: the owner creates their own Google Cloud project (YouTube Data API v3 + OAuth client) and enters it as a custom auth config in Composio. Pending the owner.
 - **TikTok:** Composio has no managed TikTok auth; the owner's own TikTok developer app lacks the scopes. Needs the Content Posting API product with Direct Post, scopes `video.upload`, `video.publish`, `user.info.basic`. Unaudited apps can only post privately. Until then, deliver a TikTok-ready file for manual upload.

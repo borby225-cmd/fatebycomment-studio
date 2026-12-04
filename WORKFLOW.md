@@ -25,6 +25,7 @@ How every job in this project is done. Verified methods only; if one changes, up
   - write three hook/cold-open variants; at 200+ Instagram followers post them as trial reels and share the winner; until then, A/B them across the YouTube and Instagram cuts;
   - re-cut and repost any episode that beats the channel median by 2x+ about a month later; never publish a weak episode to keep a schedule.
 - Read `channel/voice.md` and `STORY.md` first. Continue the canon; never undo a choice.
+- **35 seconds or less (owner, 2026-12-04, from research/2026-12-04-audit.md):** viewers watched ~11-15 s of every episode while episodes grew from 45 s to 59 s. The previous vote's payoff lands inside the first 10 s; one beat per scene; no recap beyond one line; the new choice still closes the episode. Check with `beats.py --target 33`; anything over 35 s is cut before production.
 - Three hooks, score with `python3 ~/.claude/skills/ig-reel/hookscore.py hooks.txt`; the winner must be **70+** (ep 1: 83).
 - Time with `beats.py script.txt --target <s>`: hook under 3 s, no beat over 4 s without a visual change, last line echoes a hook word (the loop).
 - `python3 ~/.claude/skills/ig-human/detect.py script.txt` must PASS (ep 1: 81.1). No em dashes.
@@ -71,6 +72,7 @@ Run from `$LIB=~/lemo-opuscar`, project folder `P=series/comment-fc/epNN` (absol
 ## 4. Delivery route (cloud machine to the platforms)
 1. Copy the final mp4 to `renders/`, commit, push to `main`. Get the blob SHA: `git ls-tree HEAD renders/<file>`.
 2. In the Composio workbench: `proxy_execute("GET", "/repos/borby225-cmd/fatebycomment-studio/git/blobs/<sha>", "github")`, base64-decode, check the md5 against `md5sum` locally, then `upload_local_file(path)` to get an `s3key` (works up to 100 MB).
+2b. **Cover / thumbnail (owner, 2026-12-04):** every episode gets a cover with an EP N band: `python3 scripts/cover.py <episode>/poster.jpg <N> covers/<episode>.jpg` (the first frame plus "EP N  COMMENT FC" in our pixel font, inside Instagram's grid crop). Commit it, stage it through the workbench like the video, then: YouTube `YOUTUBE_UPDATE_THUMBNAIL` (videoId, thumbnailUrl = the `s3_url` from `upload_local_file`) right after the upload; Instagram pass `cover_url` (same kind of URL) in `INSTAGRAM_POST_IG_USER_MEDIA`. The API cannot change a posted reel's cover; the owner does that in the app.
 3. **Review upload:** `YOUTUBE_MULTIPART_UPLOAD_VIDEO` with `privacyStatus: private`, categoryId 17, `videoFile: {name, mimetype: "video/mp4", s3key}` (a bare s3key string is rejected). Send the owner the file (SendUserFile) and the private link.
 4. **Publish, only after explicit approval:**
    - YouTube: `YOUTUBE_UPDATE_VIDEO` `privacy_status: public`.
