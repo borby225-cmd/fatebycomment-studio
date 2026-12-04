@@ -1,5 +1,6 @@
 """Episode cover: the episode's first frame plus an EP N band, drawn in the series' own pixel font.
-Usage: python3 scripts/cover.py <poster.jpg 1080x1920> <episode number> <out.jpg>
+Usage: python3 scripts/cover.py <final episode .mp4 or a frame .jpg> <episode number> <out.jpg>
+An .mp4 is read at its first frame, which is what both platforms show by default (an episode folder's poster.jpg is not always frame 0).
 The band sits at framebuffer y 242-278 (output 1452-1668): inside Instagram's 3:4 grid crop and the Shorts shelf."""
 import re, sys
 from PIL import Image, ImageDraw
@@ -36,6 +37,11 @@ def box(d, x, y, w, h):
     R = lambda a, b, c, e, f: d.rectangle([a * S, b * S, (a + c) * S - 1, (b + e) * S - 1], fill=f)
     R(x + 1, y, w - 2, h, PAL['ink']); R(x, y + 1, w, h - 2, PAL['ink']); R(x + 1, y + 1, w - 2, h - 2, PAL['edge']); R(x + 2, y + 2, w - 4, h - 4, PAL['edge2']); R(x + 3, y + 3, w - 6, h - 6, PAL['win'])
 def cover(poster, ep, out):
+    if poster.endswith('.mp4'):
+        import subprocess, tempfile, os
+        tmp = os.path.join(tempfile.mkdtemp(), 'f0.png')
+        subprocess.run(['ffmpeg', '-v', 'error', '-i', poster, '-frames:v', '1', '-y', tmp], check=True)
+        poster = tmp
     im = Image.open(poster).convert('RGB').resize((1080, 1920), Image.NEAREST)
     d = ImageDraw.Draw(im)
     box(d, 4, 242, 10 + tw('EP %d' % ep, 3) + 5 + tw('COMMENT FC') + 8, 36)
