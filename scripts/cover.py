@@ -38,12 +38,11 @@ def box(d, x, y, w, h):
 def cover(poster, ep, out):
     im = Image.open(poster).convert('RGB').resize((1080, 1920), Image.NEAREST)
     d = ImageDraw.Draw(im)
-    box(d, 4, 242, 148, 36)
+    box(d, 4, 242, 10 + tw('EP %d' % ep, 3) + 5 + tw('COMMENT FC') + 8, 36)
     label = 'EP %d' % ep
     text(d, label, 10, 249, PAL['gold'], 3)
     x2 = 10 + tw(label, 3) + 5
-    text(d, 'COMMENT FC', x2, 251, PAL['white'])
-    text(d, 'START AT EP 1' if ep > 1 else 'YOU DECIDE', x2, 263, PAL['yel'] if ep > 1 else PAL['dim'])
+    text(d, 'COMMENT FC', x2, 257, PAL['white'])
     im.save(out, quality=88)
 if __name__ == '__main__':
     cover(sys.argv[1], int(sys.argv[2]), sys.argv[3])
