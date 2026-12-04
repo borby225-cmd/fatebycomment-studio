@@ -21,7 +21,7 @@ Comment FC episode 1 ("Money or minutes?") is published on YouTube and Instagram
 | 1 | Money or minutes? | PUBLISHED 2026-11-30 (owner approved) | [hZaV6YdIjC8](https://www.youtube.com/watch?v=hZaV6YdIjC8) public | [DgXQwr2tvt1](https://www.instagram.com/reel/DgXQwr2tvt1/), media id `17884542828632193`, posted 11:09 UTC |
 | 2 | Left or right? | PUBLISHED 2026-12-01 (owner approved) | [j4ScgpWFZfY](https://www.youtube.com/watch?v=j4ScgpWFZfY) public | [Dgaa-RavPRi](https://www.instagram.com/reel/Dgaa-RavPRi/), media id `18137533519669001`, posted 16:35 UTC |
 | 3 | Tell the ref or take the money? (right foot; ending changed 2026-12-03) | Both cuts REBUILT 2026-12-03 (original style, proportional rectangle arms, new ending): Instagram `renders/comment-fc-ep03.mp4` (59 s), YouTube `renders/comment-fc-ep03-yt.mp4` (55 s). Both cuts approved and PUBLISHED | YouTube cut PUBLIC since 2026-12-03 08:45 UTC (owner approved): [82JgDUwBgxc](https://www.youtube.com/watch?v=82JgDUwBgxc). Old uploads 6QbiNncI8SM and ipcbrv0m7ug no longer exist (YouTube: not found; deleted by hand). | NEW cut PUBLISHED 2026-12-03 07:28 UTC: [Dgel88KBsU5](https://www.instagram.com/reel/Dgel88KBsU5/), media id `18112281017365123` (vote counts here). Old post [Dgdwb-PqRQw](https://www.instagram.com/reel/Dgdwb-PqRQw/) (old ending) still live: owner to delete by hand |
-| 4 | Play injured, or sit it out? | YouTube cut RENDERED 2026-12-04 (`renders/comment-fc-ep04-yt.mp4`, 55.5 s), uploaded PRIVATE, awaiting owner approval. Instagram cut not made yet (Instagram had no ep 3 votes; the owner decides how it credits) | private: [fP-ZNd5eaEs](https://www.youtube.com/watch?v=fP-ZNd5eaEs), title "Telling the truth cost him £80K a week (Ep 4)" | not made |
+| 4 | Play injured, or sit it out? | YouTube cut RENDERED 2026-12-04 (`renders/comment-fc-ep04-yt.mp4`, 55.5 s), owner approved. Instagram cut `renders/comment-fc-ep04.mp4` (58.5 s, opens "Nobody voted on Instagram. YouTube picked the truth for Leo.", owner approved the opening) | PUBLIC since 2026-12-04 08:31 UTC: [fP-ZNd5eaEs](https://www.youtube.com/watch?v=fP-ZNd5eaEs), "Telling the truth cost him £80K a week (Ep 4)" | cut made, awaiting the owner's approval to post (caption in `series/comment-fc/ep04/caption.txt`) |
 
 Ep 1 vote result: **B MINUTES** (5 votes to 1, all Instagram). Winner "Minutes!!!" by @berintan_tudor_14, 14 likes. Full tally in STORY.md.
 
@@ -60,8 +60,7 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - 2026-12-02: ep 2 vote counted on Instagram (A LEFT FOOT, @davidbr0wn51); YouTube comments blocked by quota; ep 3 made for A, then remade for B RIGHT FOOT after the owner's ruling (hook 80.8, humanizer 75.9, 54 s, logic check passed), uploaded PRIVATE.
 
 ## Next
-1. Owner reviews ep 4 YouTube cut (private fP-ZNd5eaEs); on approval publish it and schedule the ep 4 vote count 24 h later.
-2. Ep 4 Instagram cut: the engine detects it from a first line id `i01`. Instagram had no ep 3 votes, so the owner chooses its opening (e.g. "No votes here. YouTube decided:" + the YT sticker). Can start any time (the Instagram vote closed 2026-12-04 07:28 UTC).
+1. Owner approves posting the ep 4 Instagram cut; then post it and schedule the ep 4 vote count 24 h after the later post (YouTube went public 2026-12-04 08:31 UTC).
 3. Compare comment rates with the research benchmark (about 1 comment per 600-2,400 views).
 4. Grow the Instagram research sample to 6+ accounts.
 
