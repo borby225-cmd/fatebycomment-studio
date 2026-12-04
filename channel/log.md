@@ -2,3 +2,5 @@
 2026-12-01  Comment FC ep02  formula: Binary Cliffhanger (statement-first hook)  "First game: Harbour City. The club you said no to."  YT j4ScgpWFZfY  IG Dgaa-RavPRi
 2026-12-02  Comment FC ep03  formula: Binary Cliffhanger (statement-first, comment-callback hook)  "The best comment got 0 likes. You didn't read it."  YT ipcbrv0m7ug (public after quota reset)  IG Dgdwb-PqRQw
 2026-12-03  Comment FC ep03 (new ending)  YT 82JgDUwBgxc (cold open: YT comment, 4 likes)  IG Dgel88KBsU5 (cold open: David + IG comment)
+
+- 2026-12-04 08:31 UTC YouTube fP-ZNd5eaEs, 08:36 UTC Instagram DghSePVBr3T: Comment FC ep 4 "Telling the truth cost him £80K a week" (play injured / sit it out).

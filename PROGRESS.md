@@ -21,7 +21,7 @@ Comment FC episode 1 ("Money or minutes?") is published on YouTube and Instagram
 | 1 | Money or minutes? | PUBLISHED 2026-11-30 (owner approved) | [hZaV6YdIjC8](https://www.youtube.com/watch?v=hZaV6YdIjC8) public | [DgXQwr2tvt1](https://www.instagram.com/reel/DgXQwr2tvt1/), media id `17884542828632193`, posted 11:09 UTC |
 | 2 | Left or right? | PUBLISHED 2026-12-01 (owner approved) | [j4ScgpWFZfY](https://www.youtube.com/watch?v=j4ScgpWFZfY) public | [Dgaa-RavPRi](https://www.instagram.com/reel/Dgaa-RavPRi/), media id `18137533519669001`, posted 16:35 UTC |
 | 3 | Tell the ref or take the money? (right foot; ending changed 2026-12-03) | Both cuts REBUILT 2026-12-03 (original style, proportional rectangle arms, new ending): Instagram `renders/comment-fc-ep03.mp4` (59 s), YouTube `renders/comment-fc-ep03-yt.mp4` (55 s). Both cuts approved and PUBLISHED | YouTube cut PUBLIC since 2026-12-03 08:45 UTC (owner approved): [82JgDUwBgxc](https://www.youtube.com/watch?v=82JgDUwBgxc). Old uploads 6QbiNncI8SM and ipcbrv0m7ug no longer exist (YouTube: not found; deleted by hand). | NEW cut PUBLISHED 2026-12-03 07:28 UTC: [Dgel88KBsU5](https://www.instagram.com/reel/Dgel88KBsU5/), media id `18112281017365123` (vote counts here). Old post [Dgdwb-PqRQw](https://www.instagram.com/reel/Dgdwb-PqRQw/) (old ending) still live: owner to delete by hand |
-| 4 | Play injured, or sit it out? | YouTube cut RENDERED 2026-12-04 (`renders/comment-fc-ep04-yt.mp4`, 55.5 s), owner approved. Instagram cut `renders/comment-fc-ep04.mp4` (58.5 s, opens "Nobody voted on Instagram. YouTube picked the truth for Leo.", owner approved the opening) | PUBLIC since 2026-12-04 08:31 UTC: [fP-ZNd5eaEs](https://www.youtube.com/watch?v=fP-ZNd5eaEs), "Telling the truth cost him £80K a week (Ep 4)" | cut made, awaiting the owner's approval to post (caption in `series/comment-fc/ep04/caption.txt`) |
+| 4 | Play injured, or sit it out? | YouTube cut RENDERED 2026-12-04 (`renders/comment-fc-ep04-yt.mp4`, 55.5 s), owner approved. Instagram cut `renders/comment-fc-ep04.mp4` (58.5 s, opens "Nobody voted on Instagram. YouTube picked the truth for Leo.", owner approved the opening) | PUBLIC since 2026-12-04 08:31 UTC: [fP-ZNd5eaEs](https://www.youtube.com/watch?v=fP-ZNd5eaEs), "Telling the truth cost him £80K a week (Ep 4)" | PUBLISHED 2026-12-04 08:36 UTC (owner approved): [DghSePVBr3T](https://www.instagram.com/reel/DghSePVBr3T/), media id `18224805286345485` |
 
 Ep 1 vote result: **B MINUTES** (5 votes to 1, all Instagram). Winner "Minutes!!!" by @berintan_tudor_14, 14 likes. Full tally in STORY.md.
 
@@ -51,6 +51,8 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - `trig_019c96SZzVjSVB4fxRKEV3Yd` (YouTube catch-up) fired 2026-12-03 08:21 UTC and completed: ep 3 YouTube cut uploaded private (82JgDUwBgxc).
 - `trig_017ku9CKKMX8LojVfdNwKUQ1` (ep 3 retitle) and `trig_01TdvhW3PyF52RVAtZpNM8TZ` (ep 3 vote + ep 4): DISABLED 2026-12-04 08:07 UTC; the owner started the run by hand and both jobs are done.
 
+- `trig_012eXJC6ve12fcVaB2PvrQ7H`, once at **2026-12-05 08:45 UTC**: count the ep 4 vote (YouTube fP-ZNd5eaEs, Instagram 18224805286345485), produce ep 5, YouTube PRIVATE, Instagram cut not posted, report.
+
 ## Done
 - 2026-11-30: repo set up (skills, bootstrap, voice profile from 3 reference reels); Composio connections; upload and delivery route verified end to end.
 - 2026-11-30: niche research on YouTube (354 Shorts, 14 channels) and Instagram (43 reels, 4 accounts, done from a session on Fuji). See `research/`.
@@ -60,7 +62,7 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - 2026-12-02: ep 2 vote counted on Instagram (A LEFT FOOT, @davidbr0wn51); YouTube comments blocked by quota; ep 3 made for A, then remade for B RIGHT FOOT after the owner's ruling (hook 80.8, humanizer 75.9, 54 s, logic check passed), uploaded PRIVATE.
 
 ## Next
-1. Owner approves posting the ep 4 Instagram cut; then post it and schedule the ep 4 vote count 24 h after the later post (YouTube went public 2026-12-04 08:31 UTC).
+1. 2026-12-05 08:45 UTC: ep 4 vote count + ep 5 production (scheduled, `trig_012eXJC6ve12fcVaB2PvrQ7H`).
 3. Compare comment rates with the research benchmark (about 1 comment per 600-2,400 views).
 4. Grow the Instagram research sample to 6+ accounts.
 

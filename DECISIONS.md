@@ -63,3 +63,4 @@ Newest at the bottom. Each entry: date, decision, who decided, why.
 - **Ep 4 YouTube cut uploaded PRIVATE** (fP-ZNd5eaEs). The Instagram cut waits for the owner (no Instagram votes to credit).
 - **Ep 4 YouTube cut approved and published** (owner, 2026-12-04 08:31 UTC).
 - **Ep 4 Instagram cut opens on "Nobody voted on Instagram. YouTube picked the truth for Leo."** with the YouTube sticker (YT tag). Owner approved: an exception to per-platform credit when a platform has no votes. Instagram still needs the owner's go-ahead to post.
+- **Ep 4 Instagram cut approved and published** (owner, 2026-12-04 08:36 UTC). Ep 4 vote count + ep 5 production scheduled for 2026-12-05 08:45 UTC.
