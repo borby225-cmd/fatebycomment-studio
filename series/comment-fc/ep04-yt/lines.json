@@ -1,0 +1,145 @@
+[
+ {
+  "id": "y01",
+  "text": "You picked the truth for Leo.",
+  "sub": "You picked the truth for Leo.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "y02",
+  "text": "It cost him eighty thousand a week.",
+  "sub": "It cost him £80,000 a week.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "It cost him 80,000 a week."
+ },
+ {
+  "id": "n03",
+  "text": "Leo points straight at Kessler.",
+  "sub": "Leo points straight at Kessler.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n04",
+  "text": "The referee didn't see the shove. His linesman did.",
+  "sub": "The referee didn't see the shove. His linesman did.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n05",
+  "text": "Red card.",
+  "sub": "Red card.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n06",
+  "text": "Violent conduct. That's an automatic three-match ban.",
+  "sub": "Violent conduct. That's an automatic 3-match ban.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "Violent conduct. That's an automatic 3-match ban."
+ },
+ {
+  "id": "n07",
+  "text": "Kessler walks off past Leo, and up in the stands, Harbour City's chairman walks out too.",
+  "sub": "Kessler walks off past Leo, and up in the stands, Harbour City's chairman walks out too.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n08",
+  "text": "Full time. Northgate one, Harbour City nil.",
+  "sub": "Full time. Northgate 1, Harbour City 0.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "Full time. Northgate 1, Harbour City nil."
+ },
+ {
+  "id": "n09",
+  "text": "Leo tries to stand. His right ankle says no.",
+  "sub": "Leo tries to stand. His right ankle says no.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n10",
+  "text": "Sunday. Harbour City's statement: they will never sign Leo Marsh.",
+  "sub": "Sunday. Harbour City's statement: they will never sign Leo Marsh.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "Sunday. Harbor City's statement: they will never sign Leo Marsh."
+ },
+ {
+  "id": "n11",
+  "text": "Monday. The scan: a sprained right ankle.",
+  "sub": "Monday. The scan: a sprained right ankle.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n12",
+  "text": "Saturday, Northgate play Kingsmoor. Bottom against nineteenth.",
+  "sub": "Saturday, Northgate play Kingsmoor. Bottom against 19th.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "Saturday, Northgate play Kingsmore. Bottom against 19th."
+ },
+ {
+  "id": "n13",
+  "text": "The physio has an injection. Leo can play.",
+  "sub": "The physio has an injection. Leo can play.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n14",
+  "text": "Play on it, and he could be out for three months.",
+  "sub": "Play on it, and he could be out for 3 months.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "Play on it, and he could be out for 3 months."
+ },
+ {
+  "id": "n15",
+  "text": "Sit it out, and Northgate face Kingsmoor without their match-winner.",
+  "sub": "Sit it out, and Northgate face Kingsmoor without their match-winner.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "Sit it out, and Northgate face Kingsmore without their match winner."
+ },
+ {
+  "id": "n16",
+  "text": "Play injured, or sit it out?",
+  "sub": "Play injured, or sit it out?",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n17",
+  "text": "The most liked comment decides. Leo pays for it either way.",
+  "sub": "The most liked comment decides. Leo pays for it either way.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ }
+]

@@ -1,0 +1,305 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Comment FC ep04</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="timeline.js"></script>
+<script>
+// Comment FC ep04: a 180x320 indexed framebuffer, scaled x6 to 1080x1920.
+const W=180,H=320,S=6;
+const cv=document.getElementById('c'),cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;
+const sm=document.createElement('canvas');sm.width=W;sm.height=H;const sx=sm.getContext('2d');
+const img=sx.createImageData(W,H);
+const fb=new Uint8Array(W*H), fb2=new Uint8Array(W*H);
+// ENDESGA-32 (free palette) + index 32: Leo's gold boot, protected from every palette effect.
+const PAL=['be4a2f','d77643','ead4aa','e4a672','b86f50','733e39','3e2731','a22633','e43b44','f77622','feae34','fee761','63c74d','3e8948','265c42','193c3e','124e89','0099db','2ce8f5','ffffff','c0cbdc','8b9bb4','5a6988','3a4466','262b44','181425','ff0044','68386c','b55088','f6757a','e8b796','c28569','ffc23a'].map(h=>[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]);
+const GOLD=32,INK=25;PAL.push([255,42,58]);const REDP=33;
+function nearest(r,g,b,limit){let bi=0,bd=1e9;for(let i=0;i<32;i++){if(limit&&!limit.includes(i))continue;const p=PAL[i];const d=(p[0]-r)**2*0.3+(p[1]-g)**2*0.59+(p[2]-b)**2*0.11;if(d<bd){bd=d;bi=i}}return bi}
+function makeLut(f){const l=new Uint8Array(34);for(let i=0;i<32;i++){const[r,g,b]=f(PAL[i]);l[i]=nearest(r,g,b)}l[GOLD]=GOLD;l[REDP]=REDP;return l}
+const LUT={id:makeLut(p=>p),
+ night:makeLut(([r,g,b])=>[r*0.42,g*0.5,b*0.85+18]),
+ dawn:makeLut(([r,g,b])=>[r*0.75+20,g*0.65+8,b*0.7+10]),
+ rain:makeLut(([r,g,b])=>{const y=(r*0.3+g*0.59+b*0.11);return[y*0.25+r*0.62,y*0.25+g*0.62,y*0.25+b*0.72]}),
+ d1:makeLut(([r,g,b])=>[r*0.7,g*0.7,b*0.72]),d2:makeLut(([r,g,b])=>[r*0.45,g*0.45,b*0.5]),d3:makeLut(([r,g,b])=>[r*0.2,g*0.2,b*0.25]),
+ w1:makeLut(([r,g,b])=>[r+(255-r)*0.4,g+(255-g)*0.4,b+(255-b)*0.4]),w2:makeLut(([r,g,b])=>[r+(255-r)*0.75,g+(255-g)*0.75,b+(255-b)*0.75])};
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+// ---------- helpers ----------
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>clamp((t-a)/(b-a),0,1), eo=t=>1-(1-t)**3;
+function hash(n){n=Math.imul(n^61^(n>>>16),9);n^=n>>>4;n=Math.imul(n,0x27d4eb2d);return((n^(n>>>15))>>>0)/4294967296}
+function px(x,y,c){x|=0;y|=0;if(x>=0&&y>=0&&x<W&&y<H)fb[y*W+x]=c}
+function rect(x,y,w,h,c){for(let j=0;j<h;j++)for(let i=0;i<w;i++)px(x+i,y+j,c)}
+function dith(x,y,w,h,c1,c2,lv){for(let j=0;j<h;j++)for(let i=0;i<w;i++){const X=x+i,Y=y+j;px(X,Y,BAYER[(Y&3)*4+(X&3)]<lv?c2:c1)}}
+function vgrad(x,y,w,h,cs){const n=cs.length-1;for(let j=0;j<h;j++){const f=j/(h-1)*n,k=Math.min(n-1,f|0),lv=Math.round((f-k)*16);for(let i=0;i<w;i++){const X=x+i,Y=y+j;px(X,Y,BAYER[(Y&3)*4+(X&3)]<lv?cs[k+1]:cs[k])}}}
+function line(x0,y0,x1,y1,c){x0|=0;y0|=0;x1|=0;y1|=0;let dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,e=dx+dy;for(;;){px(x0,y0,c);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}}}
+function spr(a,x,y,map,flip,sc=1){for(let j=0;j<a.length;j++){const r=a[j];for(let i=0;i<r.length;i++){const ch=r[flip?r.length-1-i:i];if(ch==='.')continue;const c=map[ch];if(c!==undefined)for(let u=0;u<sc;u++)for(let v=0;v<sc;v++)px(x+i*sc+u,y+j*sc+v,c)}}}
+const leo=(x,y,m=LMAP,a=LEO)=>spr(a,x,y,m,false,2);
+// ---------- original 5x7 pixel font ----------
+const G={A:".###.|#...#|#...#|#####|#...#|#...#|#...#",B:"####.|#...#|#...#|####.|#...#|#...#|####.",C:".###.|#...#|#....|#....|#....|#...#|.###.",D:"####.|#...#|#...#|#...#|#...#|#...#|####.",E:"#####|#....|#....|####.|#....|#....|#####",F:"#####|#....|#....|####.|#....|#....|#....",G:".###.|#...#|#....|#.###|#...#|#...#|.####",H:"#...#|#...#|#...#|#####|#...#|#...#|#...#",I:"###|.#.|.#.|.#.|.#.|.#.|###",J:"..###|...#.|...#.|...#.|#..#.|#..#.|.##..",K:"#...#|#..#.|#.#..|##...|#.#..|#..#.|#...#",L:"#....|#....|#....|#....|#....|#....|#####",M:"#...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#",N:"#...#|##..#|#.#.#|#..##|#...#|#...#|#...#",O:".###.|#...#|#...#|#...#|#...#|#...#|.###.",P:"####.|#...#|#...#|####.|#....|#....|#....",Q:".###.|#...#|#...#|#...#|#.#.#|#..#.|.##.#",R:"####.|#...#|#...#|####.|#.#..|#..#.|#...#",S:".####|#....|#....|.###.|....#|....#|####.",T:"#####|..#..|..#..|..#..|..#..|..#..|..#..",U:"#...#|#...#|#...#|#...#|#...#|#...#|.###.",V:"#...#|#...#|#...#|#...#|#...#|.#.#.|..#..",W:"#...#|#...#|#...#|#.#.#|#.#.#|#.#.#|.#.#.",X:"#...#|#...#|.#.#.|..#..|.#.#.|#...#|#...#",Y:"#...#|#...#|.#.#.|..#..|..#..|..#..|..#..",Z:"#####|....#|...#.|..#..|.#...|#....|#####",
+"0":".###.|#...#|#..##|#.#.#|##..#|#...#|.###.","1":".#.|##.|.#.|.#.|.#.|.#.|###","2":".###.|#...#|....#|...#.|..#..|.#...|#####","3":"####.|....#|....#|.###.|....#|....#|####.","4":"...#.|..##.|.#.#.|#..#.|#####|...#.|...#.","5":"#####|#....|####.|....#|....#|#...#|.###.","6":".###.|#....|#....|####.|#...#|#...#|.###.","7":"#####|....#|...#.|..#..|..#..|..#..|..#..","8":".###.|#...#|#...#|.###.|#...#|#...#|.###.","9":".###.|#...#|#...#|.####|....#|....#|.###.",
+".":".|.|.|.|.|.|#",",":"..|..|..|..|..|.#|#.","'":"#|#|.|.|.|.|.","!":"#|#|#|#|#|.|#","?":".###.|#...#|....#|...#.|..#..|.....|..#..","-":"...|...|...|###|...|...|...",":":".|#|.|.|.|#|.","+":".....|..#..|..#..|#####|..#..|..#..|.....","=":"....|....|####|....|####|....|....","£":"..##.|.#..#|.#...|####.|.#...|.#...|#####","/":"....#|...#.|...#.|..#..|.#...|.#...|#....","@":".###.|#...#|#.###|#.#.#|#.##.|#....|.###.","_":".....|.....|.....|.....|.....|.....|#####",">":"#...|##..|###.|####|###.|##..|#...","*":".....|..#..|#####|.###.|.#.#.|.....|.....","^":".....|..#..|##.##|.#.#.|.#.#.|.....|.....","(":".#|#.|#.|#.|#.|#.|.#",")":"#.|.#|.#|.#|.#|.#|#.","#":".#.#.|#####|.#.#.|.#.#.|#####|.#.#.|....."};
+const GL={};for(const k in G)GL[k]=G[k].split('|');
+function tw(s){let w=0;for(const ch of s){w+=ch===' '?3:(GL[ch]?GL[ch][0].length+1:4)}return Math.max(0,w-1)}
+function text(s,x,y,c,sh=INK,scale=1){let X=x;for(const ch of s){if(ch===' '){X+=3*scale;continue}const g=GL[ch];if(!g){X+=4*scale;continue}for(let j=0;j<7;j++)for(let i=0;i<g[j].length;i++)if(g[j][i]==='#'){for(let a=0;a<scale;a++)for(let b=0;b<scale;b++){if(sh>=0)px(X+i*scale+a+1,y+j*scale+b+1,sh);}}for(let j=0;j<7;j++)for(let i=0;i<g[j].length;i++)if(g[j][i]==='#')for(let a=0;a<scale;a++)for(let b=0;b<scale;b++)px(X+i*scale+a,y+j*scale+b,c);X+=(g[0].length+1)*scale}return X}
+function ctext(s,cxp,y,c,sh=INK,scale=1){text(s,Math.round(cxp-tw(s)*scale/2),y,c,sh,scale)}
+function wrap(s,maxw){const ws=s.split(' '),lines=[];let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(tw(t)>maxw&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
+// ---------- windows ----------
+function win(x,y,w,h,fill=16){rect(x+1,y,w-2,h,INK);rect(x,y+1,w,h-2,INK);rect(x+1,y+1,w-2,h-2,19);rect(x+2,y+2,w-4,h-4,20);dith(x+3,y+3,w-6,h-6,fill,24,6)}
+// ---------- sprites ----------
+const LEO=["...k..k..k...","..khk.khkkhk.","..khhkhhhhhk.",".khhhhhhhhhk.",".khhssssshhk.",".kssesssessk.",".ksssssssssk.","..kssSSSssk..","...kkssskk...","..krrrwrrrk..",".krrrrwrrrrk.","krsRrrwrrRrsk","krsRrrwrrRrsk","krsRrrrrrRrsk","kssRrrrrrRssk",".kkkbbbbbkkk.","...kbbbbbk...","...kbbkbbk...","...kssksSk...","...kwwkwwk...","...kwwkwwk...","..knnnkGGGk..","..kkkkkkkkk.."];
+const LEOSIT=LEO.slice(0,15).concat([".kkkbbbbbkkk.","..kbbbbbbbk..","..kssskSSsk..","..kwwwkwwwk..",".knnnnkGGGGk.",".kkkkkkkkkkk."]);
+const LMAP={k:INK,h:6,s:30,S:31,e:INK,r:8,R:7,w:19,b:23,n:24,G:GOLD};
+const MUM=["....kkkkk....","...kmmmmmk...","..kmmmmmmmk..",".kmmsssssmmk.",".kmseessesmk.",".kmssssssmmk.",".kmmsSSSsmmk.","..kmkssskmk..","..kccccccck..",".kcccdcdccck.","kscccdddccsk.","kscccccccccsk","kscccccccccsk",".kkcccccccckk","..kpppppppk..","..kpppppppk..","..kpppppppk..","...kssksSk...","...kssksSk...","..knnnknnnk..","..kkkkkkkkk.."];
+const MMAP={k:INK,m:5,s:30,S:31,e:INK,c:13,d:12,p:22,n:6};
+const PLEO=["....k...k...k.......","...khk.khk.khk......","..khhhkhhhkhhhk.....",".khhhhhhhhhhhhhk....",".khhhhhhhhhhhhhhk...","khhhssssssssshhhk...","khhsssssssssssshk...","khssskksssssskkssk..","khssskessssskesssk..",".kssssssssssssssk...",".kssssssSSsssssssk..",".kssssssssssssssk...","..ksssskkkkkssssk...","..kssssssssssssk....","...kkssssssssskk....",".....kkssssskk......","...kkrrkkkkkrrkk....","..krrrrrwwwrrrrrk...",".krrrrrrrwrrrrrrrk..",".krrrrrrrwrrrrrrrk.."];
+const PMUM=["....kkkkkkkkk.......","...kmmmmmmmmmk......","..kmmmmmmmmmmmk.....",".kmmmmmmmmmmmmmk....",".kmmmssssssssmmmk...","kmmmssssssssssmmk...","kmmsskksssskkssmmk..","kmmsskesssskessmmk..","kmmsssssssssssssmk..","kmmssssssSSsssssmk..",".kmsssssssssssssmk..",".kmmsssskkkkssssmk..",".kmmssssssssssssmmk.","..kmmkkssssssskkmk..","..kmm..kkssskk.kmk..","..kkkcccckkkcccckk..",".kcccccccdccccccck..","kccccccccdcccccccck.","kccccccccdcccccccck.","kccccccccdcccccccck."];
+const BALL=[".kk.","kwwk","kwgk",".kk."];
+const HAND=["..kk....",".kwwk...",".kwwkkk.","kkwwwwwk","kwwwwwwk","kwwwwwwk",".kwwwwk.","..kkkk.."];
+const COIN=[["..kkk..",".kGGGk.","kGGyGGk","kGyGGGk","kGGGGGk",".kGGGk.","..kkk.."],["...k...","..kGk..","..kGk..","..kyk..","..kGk..","..kGk..","...k..."]];
+const PHONE=["kkkkkk","k2222k","k2222k","k2222k","k2222k","kkkkkk","kk..kk"];
+// ---------- ep02 sprites ----------
+const KIT={ // shirt r, shade R, shorts b, socks w; G = boots (only Leo's left boot is the protected gold)
+ nor:{k:INK,h:6,s:30,S:31,e:INK,r:21,R:22,w:19,b:24,n:24,G:GOLD},
+ hc:{k:INK,h:5,s:3,S:4,e:INK,r:19,R:20,w:11,b:11,n:24,G:24},
+ hcCap:{k:INK,h:25,s:31,S:4,e:INK,r:19,R:20,w:11,b:11,n:24,G:24},
+ gk:{k:INK,h:6,s:30,S:31,e:INK,r:12,R:13,w:19,b:24,n:24,G:24},
+ dal:{k:INK,h:6,s:3,S:4,e:INK,r:28,R:27,w:19,b:27,n:24,G:24},
+ ref:{k:INK,h:25,s:30,S:31,e:INK,r:9,R:1,w:25,b:25,n:24,G:24},
+ norMate:{k:INK,h:5,s:3,S:4,e:INK,r:21,R:22,w:19,b:24,n:24,G:24}};
+const LEO_BACK=LEO.map((r,i)=>i===4||i===5?".khhhhhhhhhk.":i===6?".kshhhhhhhsk.":i===21?"..kGGGknnnk..":r);
+const SIDE_U=["...k.k.k....","..khkhkhk...","..khhhhhhk..",".khhhhhhhk..",".khhsssssk..",".khssssesk..","..kssssssk..","...kssSSk...","....kssk....","...krrrrk...","..krrrrrrk..","..krRrrrrk..","..krRsrrrk..","..krRsrrrk..","...kbbbbk...","...kbbbbk..."];
+const SIDE_L=[["...kbk.kbk..","..ksk...ksk.",".kwk.....kwk","knnk....kGGk","kkk......kkk"],["....kbbk....","....kssk....","....kwwk....","...kGGGk....","...kkkkk...."],["...kbk.kbk..","..ksk...ksk.",".kwk.....kwk","kGGk....knnk","kkk......kkk"],["....kbbk....","....kssk....","....kwwk....","...knnnk....","...kkkkk...."]];
+const side=f=>SIDE_U.concat(SIDE_L[((f%4)+4)%4]);
+const ARMBAND=["kkk","k1k","kkk"];
+const HEART=[".kk.kk.","k88k88k","k88888k",".k888k.","..k8k..","...k..."];
+function sprRotL(a,x,y,map,sc=1){for(let j=0;j<a.length;j++){const r=a[j];for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.')continue;const c=map[ch];if(c===undefined)continue;for(let u=0;u<sc;u++)for(let v=0;v<sc;v++)px(x+j*sc+u,y+(r.length-1-i)*sc+v,c)}}}
+function flashes(t,n=10){for(let i=0;i<n;i++){if(hash(i*13+Math.floor(t*10))<0.25)px(Math.round(hash(i*7)*W),72+Math.round(hash(i*11)*34),19)}}
+function sprRot(a,x,y,map,sc=1){const h=a.length;for(let j=0;j<h;j++){const r=a[j];for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.')continue;const c=map[ch];if(c===undefined)continue;for(let u=0;u<sc;u++)for(let v=0;v<sc;v++)px(x+(h-1-j)*sc+u,y+i*sc+v,c)}}}
+function shadow(x,y,w){for(let i=-w;i<=w;i++)px(x+i,y,i%2?13:14)}
+function ballAt(x,y,h){shadow(Math.round(x),Math.round(y)+2,3);spr(BALL,Math.round(x)-2,Math.round(y-h)-3,{k:INK,w:19,g:20})}
+// ---------- stadium ----------
+function stands(y0,h,t,ex,cam=0,home=21){ // crowd: heads bob with excitement, arms go up when ex > 0.6
+ rect(0,y0,W,h,24);for(let r=0;r*7<h-4;r++){for(let i=-1;i<W/6+2;i++){const X=Math.round(i*6-((cam*0.5+r*3)%6)),Y=y0+3+r*7;const id=i*31+r*7+Math.floor(cam*0.5/6);const hb=hash(id);const bob=Math.round(Math.sin(t*(6+hb*6)+hb*9)*ex*1.6);
+  const shirt=hb<0.55?home:(hb<0.8?19:11);rect(X,Y+3+bob,4,3,shirt);rect(X+1,Y+bob,2,3,hb<0.5?30:3);if(ex>0.6&&hash(id+5)<ex-0.3){px(X,Y-1+bob,30);px(X+3,Y-1+bob,30)}}}
+ rect(0,y0+h-2,W,2,INK)}
+function floodlights(t){for(const fx of[14,160]){rect(fx,22,3,60,22);rect(fx-6,18,15,6,20);rect(fx-5,19,13,4,11)}}
+function pitchStripes(y0,cam=0){for(let y=y0;y<H;y++){const k=Math.floor((y-y0+(0))/10)%2;rect(0,y,W,1,k?13:14)}}
+function scoreBar(t,clock){win(4,62,100,16,24);text('NOR',8,66,21);text('0-0',34,66,19);text('HC',56,66,11);text(clock,72,66,19,-1)}
+// ---------- ep03 (right-foot version): timeline ----------// ---------- ep04: timeline ----------
+const L=TL.lines, DUR=TL.dur; window.DUR=DUR;
+const at=id=>L.find(l=>l.id===id);
+const wt=(id,i)=>at(id).words[Math.min(i,at(id).words.length-1)][0];
+const IG=L[0].id==='i01';
+KIT.kgm={k:INK,h:5,s:3,S:4,e:INK,r:9,R:1,w:19,b:25,n:24,G:24};
+KIT.physio={k:INK,h:6,s:30,S:31,e:INK,r:19,R:20,w:22,b:22,n:24,G:24};
+KIT.suit={k:INK,h:20,s:30,S:31,e:INK,r:23,R:24,w:24,b:23,n:24,G:24};
+const ANGRY={...KIT.hcCap,s:29,S:8};
+const T={s0:0,sticker:IG?0.6:1.5,you:at(IG?'i03':'y02').t0+0.3,s1:at('n03').t0,s2:at('n04').t0,s2b:wt('n04',6),s3:at('n05').t0,s4:at('n06').t0,ban:wt('n06',4),
+ s5:at('n07').t0,s5b:wt('n07',6),s6:at('n08').t0,s7:at('n09').t0,s7b:wt('n09',4),s8:at('n10').t0,s9:at('n11').t0,s10:at('n12').t0,s11:at('n13').t0,s12:at('n14').t0,s13:at('n15').t0,s14:at('n16').t0,s15:at('n17').t0};
+T.stickerOff=T.s1-0.45;T.chair=wt('n07',12)-0.3;
+const BOXX=4,BOXW=138,BOXY=184,BOXH=50,TEXTW=BOXW-14;
+const PAGES=[];
+for(const l of L){const rows=wrap(l.text,TEXTW);const words=l.words;const pg=[];for(let r=0;r<rows.length;r+=3)pg.push(rows.slice(r,r+3));
+ let consumed=0;pg.forEach((p,k)=>{const nW=p.join(' ').split(' ').length;const t0=k===0?l.t0:(words[Math.min(consumed,words.length-1)]||[l.t0])[0];consumed+=nW;PAGES.push({id:l.id,rows:p,t0,chars:p.join(' ').length})});}
+for(let i=0;i<PAGES.length;i++){const nx=PAGES[i+1];PAGES[i].t1=nx?nx.t0:DUR}
+function drawCard(t){for(const[a,b,s,c,f]of CARDS){if(t<a||t>=b)continue;const rows=wrap(s,124);const h=rows.length*10+8;const slide=Math.round((1-eo(seg(t,a,a+0.25)))*-40);win(BOXX,40+slide,BOXW,h,f||24);rows.forEach((r,i)=>ctext(r,BOXX+BOXW/2,44+slide+i*10,c));}}
+function drawDialog(t){const p=PAGES.find(p=>t>=p.t0&&t<p.t1);if(!p)return;win(BOXX,BOXY,BOXW,BOXH,16);const x0=BOXX+7;
+ const total=p.chars,el=t-p.t0,typed=Math.floor(Math.min(total,el*Math.max(40,total/Math.max(0.6,(p.t1-p.t0)*0.75))));let n=typed;
+ p.rows.forEach((r,i)=>{const s=r.slice(0,Math.max(0,n));n-=r.length+1;text(s,x0,BOXY+7+i*12,19)});
+ if(typed>=total&&Math.floor(t*4)%2===0)text('>',BOXX+BOXW-10,BOXY+BOXH-9,19,-1)}
+function scoreBar2(t,score,clock){win(4,62,100,16,24);text('NOR',8,66,21);text(score,34,66,19);text('HC',56,66,11);text(clock,72,66,19,-1)}
+function keeper(x,y,t,sc){const bob=Math.round(Math.abs(Math.sin(t*5))*2*sc/3);spr(LEO,x,y-bob,KIT.gk,false,sc)}
+function goalFrame(x0,y0,w,h){rect(x0,y0,w,3,19);rect(x0,y0,3,h,19);rect(x0+w-3,y0,3,h,19);for(let y=y0+4;y<y0+h;y+=4)for(let x=x0+4;x<x0+w-3;x+=4)px(x,y,20)}
+function stamp(label,cx0,y,t0,t,fill=7){if(t<t0)return;const big=t<t0+0.15;const sw=big?2:1;const w=tw(label)*sw+12;const x=Math.round(cx0-w/2)+(t<t0+0.3?(Math.floor(t*40)%2?1:-1):0);win(x,y,w,10*sw+8,fill);text(label,x+6,y+4,19,INK,sw)}
+// ---------- comment cards, redrawn in pixel style ----------
+function commentCard(t,c,y=42){const rows=wrap(c.text,104),h=26+rows.length*10+16;
+ win(4,y,138,h,24);for(let i=0;i<6;i++){rect(16+i,y+h+i,Math.max(1,9-i*2),1,i<5?19:INK)}
+ rect(10,y+6,16,16,INK);rect(11,y+7,14,14,c.av);ctext(c.letter,18,y+8,19,-1,1);rect(11,y+16,14,5,c.av2);
+ text(c.handle,30,y+7,11,-1);rows.forEach((r,i)=>text(r,30,y+20+i*10,19));
+ const hy=y+20+rows.length*10+2,pop=c.pop!==undefined&&t>c.pop&&t<c.pop+0.15;spr(HEART,30,hy,{k:INK,'8':26},false,pop?2:1);text(c.likes,pop?46:40,hy,19);win(116,hy-3,22,14,c.tag==='YT'?8:7);ctext(c.tag||'IG',127,hy,19,-1);return y+h}
+const LEO_NOARM=LEO.map((r,i)=>i>=11&&i<=14?'..k'+r.slice(3,10)+'k..':r);
+const ARM_L=8,ARM_W=4; // at 2x
+function rArm(sx,sy,ang,sleeve,skin){const ux=Math.cos(ang),uy=Math.sin(ang),vx=-uy,vy=ux;
+ for(let t=-1;t<=ARM_L;t+=0.5)for(let w=-1;w<=ARM_W;w+=0.5)px(Math.round(sx+ux*t+vx*(w-ARM_W/2)),Math.round(sy+uy*t+vy*(w-ARM_W/2)),INK);
+ for(let t=0;t<ARM_L;t+=0.5)for(let w=0;w<ARM_W;w+=0.5)px(Math.round(sx+ux*t+vx*(w-ARM_W/2+0.25)),Math.round(sy+uy*t+vy*(w-ARM_W/2+0.25)),t<ARM_L-2?sleeve:skin);
+ return[sx+ux*(ARM_L+1),sy+uy*(ARM_L+1)]}
+const lerp=(a,b,p)=>a+(b-a)*clamp(p,0,1),DOWN=Math.PI/2,LEFT=Math.PI,UP=-Math.PI/2;
+// a front-view character at 2x with rectangle arms: aL/aR are the angles of the viewer-left and viewer-right arms
+function person(x,y,map,aL=DOWN,aR=DOWN){const sl=map.r,sk=map.s;rArm(x+4,y+23,aR===null?DOWN:aR,map.R,sk);spr(LEO_NOARM,x,y,map,false,2);const h=rArm(x+4,y+23,aL,sl,sk);rArm(x+22,y+23,aR,sl,sk);return h}
+function star(x,y,r,c){for(let i=-r;i<=r;i++){px(x+i,y,c);px(x,y+i,c);if(Math.abs(i)<r/2){px(x+i,y+i,c);px(x+i,y-i,c)}}}
+function celebrate(x,y,t){const w=Math.sin(t*14)*0.3;person(x,y,KIT.nor,UP-0.45+w,UP+0.45-w)}
+function bubble(x,y,w,txt,c=INK,tail=10){rect(x+1,y,w-2,16,INK);rect(x,y+1,w,14,INK);rect(x+1,y+1,w-2,14,19);for(let i=0;i<4;i++){rect(x+tail+i,y+15+i,Math.max(1,7-i*2),1,INK);rect(x+tail+i+1,y+15+i,Math.max(0,5-i*2),1,19)}text(txt,x+5,y+4,c,-1)}
+const REDCARD=["kkkkk","k888k","k888k","k888k","k888k","k888k","kkkkk"];function sky(){vgrad(0,0,W,120,[25,24,23])}
+const CARDS=[[T.s1,T.s2,'A: TELL THE REF',11],[T.s2,T.s2b,"REF: DIDN'T SEE IT",19],[T.s2b,T.s3,'LINESMAN: SAW IT ALL',11],[T.s4,T.s5,'REAL RULE: LAW 12',11],
+ [T.s5,T.s5b,'KESSLER: OFF',19],[T.s5b,T.s6,'HC CHAIRMAN: GONE',19],[T.s6,T.s7,'FULL TIME: NOR 1-0 HC',11],[T.s7b,T.s8,'RIGHT ANKLE: HURT',19,7],[T.s8,T.s9,'SUNDAY',19],
+ [T.s9,T.s10,'MONDAY: SCAN',19],[T.s10,T.s11,'SATURDAY: KINGSMOOR',11],[T.s11,T.s12,'PAINKILLING INJECTION',11],[T.s12,T.s13,'RISK: OUT FOR 3 MONTHS',11],
+ [T.s13,T.s14,'NORTHGATE WITHOUT LEO',11],[T.s14,T.s15,'PLAY INJURED OR SIT IT OUT?',11],[T.s15,DUR,'TOP COMMENT DECIDES',11]];
+function drawCard(t){for(const[a,b,s,c,f]of CARDS){if(t<a||t>=b)continue;const rows=wrap(s,124);const h=rows.length*10+8;const slide=Math.round((1-eo(seg(t,a,a+0.25)))*-40);win(BOXX,40+slide,BOXW,h,f||24);rows.forEach((r,i)=>ctext(r,BOXX+BOXW/2,44+slide+i*10,c));}}
+// ---------- props ----------
+const BOOT=["..kkkk","kknnnk","knnnnk","kkkkkk"];
+const SYR=["..k..","..k..",".kkk.",".kwk.",".kbk.",".kbk.",".kbk.",".kwk.","kkkkk","..k..","..k.."];
+const CREST=["kk.k.kk","kGkGkGk","kGGGGGk","kGwGwGk","kGwwwGk","kGwGwGk",".kGGGk.","..kGk..","...k..."];
+const MEL={handle:'@MELVINDUPLESSIS2764',text:'A',likes:'3',av:12,av2:13,letter:'M',tag:'YT'};
+const MELIG=MEL;
+function kess(x,y,aL=DOWN,aR=DOWN){rArm(x+4,y+23,aR,ANGRY.R,31);spr(LEO_NOARM,x,y,ANGRY,false,2);const h=rArm(x+4,y+23,aL,ANGRY.r,31);rArm(x+22,y+23,aR,ANGRY.r,31);return h}
+function pitch(t,ex=0.4){sky();floodlights(t);stands(70,40,t,ex,0,19);pitchStripes(110)}
+function ring(cx0,cy0,r,c){for(let a=0;a<64;a++){const q=a/64*Math.PI*2;px(Math.round(cx0+Math.cos(q)*r),Math.round(cy0+Math.sin(q)*r),c)}}
+// the winning comment as a sticker (long handle on its own row)
+function sticker(t,c,y){const k=t-T.sticker;if(k<0||t>=T.stickerOff)return;const dy=Math.round((1-eo(seg(k,0,0.25)))*24);y+=dy;
+ win(4,y,138,40,24);for(let i=0;i<5;i++)rect(16+i,y+40+i,Math.max(1,9-i*2),1,i<4?19:INK);
+ rect(10,y+6,16,16,INK);rect(11,y+7,14,14,c.av);ctext(c.letter,18,y+8,19,-1,1);rect(11,y+16,14,5,c.av2);
+ text(c.text,32,y+5,19,INK,2);const pop=k>0.4&&k<0.55;spr(HEART,52,y+9,{k:INK,'8':26},false,pop?2:1);text(c.likes,pop?68:62,y+9,19);
+ rect(116,y+5,22,14,INK);rect(117,y+6,20,12,c.tag==='YT'?8:28);ctext(c.tag,127,y+9,19,-1);text(c.handle,10,y+27,11,-1);return y+46}
+// ---------- scenes ----------
+function s0(t){ // cover: the situation, the premise and the question; then the commenter's sticker
+ pitch(t,0.5);person(24,126,KIT.nor);kess(70,124);spr(LEO_BACK,128,118,KIT.ref,false,2);
+ win(4,40,138,46,24);ctext('THE TRUTH',73,44,GOLD,INK,2);ctext('COST HIM £80K A WEEK',73,62,19);ctext('WORTH IT?',73,73,11);
+ const yb=sticker(t,IG?MELIG:MEL,92);if(yb&&t>=T.you)stamp('YOU CHOSE: TELL THE REF',73,yb,T.you,t,7);
+ drawDialog(t)}
+function s1(t){ // Leo points at Kessler; the referee turns round
+ const k=t-T.s1;pitch(t,0.5+0.3*seg(k,0.2,0.6));scoreBar2(t,'1-0','93:30');
+ person(24,126,KIT.nor,DOWN,lerp(DOWN,0,eo(seg(k,0.15,0.45))));
+ const w=Math.sin(t*16)*0.25;if(k<0.5)kess(70,124);else kess(70,124,UP-0.6+w,UP+0.6-w);
+ if(k>0.3&&Math.floor(t*6)%2)ctext('!',83,108,26,INK,2);
+ if(k<0.5)spr(LEO_BACK,128,118,KIT.ref,false,2);else{const p=eo(seg(k,0.5,1.1));person(Math.round(lerp(128,112,p)),118-(p<1?Math.floor(t*8)%2:0),KIT.ref)}
+ drawCard(t);drawDialog(t)}
+function s2(t){ if(t<T.s2b){ // the referee shrugs: he didn't see it
+  pitch(t,0.6);scoreBar2(t,'1-0','93:41');person(24,126,KIT.nor);const s=Math.sin(t*6)*0.1;kess(70,124,Math.PI-0.5+s,0.5-s);
+  person(112,118-(Math.floor(t*4)%2),KIT.ref,Math.PI-0.55,0.55);bubble(108,92,22,'?',INK,6);
+ } else { // the touchline: the linesman's flag is up and waving
+  const k=t-T.s2b;sky();floodlights(t);stands(60,50,t,0.75,k*30,19);pitchStripes(110);rect(0,150,W,1,19);
+  const x=76+Math.round((1-eo(seg(k,0,0.4)))*70),y=104;const ang=UP+0.35+Math.sin(t*12)*0.25;
+  rArm(x+4,y+23,DOWN,KIT.ref.R,30);spr(LEO_NOARM,x,y,KIT.ref,false,2);rArm(x+4,y+23,DOWN,KIT.ref.r,30);const tip=rArm(x+22,y+23,ang,KIT.ref.r,30);
+  const ux=Math.cos(ang),uy=Math.sin(ang),px2=Math.round(tip[0]+ux*14),py2=Math.round(tip[1]+uy*14);line(Math.round(tip[0]-ux*3),Math.round(tip[1]-uy*3),px2,py2,INK);line(Math.round(tip[0]-ux*3)+1,Math.round(tip[1]-uy*3),px2+1,py2,22);
+  const fw=Math.round(Math.sin(t*14)*1.5);for(let j=0;j<8;j++)for(let i=0;i<10;i++)px(px2+2+i,py2+j+(i>5?fw:0),((i>>1)+(j>>1))%2?8:11);rect(px2+1,py2-1,12,1,INK);
+  shadow(x+13,y+47,8);ctext('FLAG UP!',73,88,11,INK,1);
+ }
+ drawCard(t);drawDialog(t)}
+function s3(t){ // red card: the referee's arm goes up the near side, card at the hand; Kessler protests
+ const k=t-T.s3;pitch(t,0.9);scoreBar2(t,'1-0','93:58');person(20,126,KIT.nor);
+ const h=person(76,118,KIT.ref,lerp(DOWN,1.5*Math.PI,eo(seg(k,0,0.25))),DOWN);if(k>0.18)spr(REDCARD,Math.round(h[0])-5,Math.round(h[1])-14,{k:INK,'8':REDP},false,2);
+ const w=Math.sin(t*14)*0.3;kess(124,124,UP-0.5+w,UP+0.5-w);if(Math.floor(t*6)%2)ctext('#!',137,110,26,INK,1);
+ if(k>0.25)ctext('RED CARD!',73,92,REDP,INK,2);
+ drawCard(t);drawDialog(t)}
+function s4(t){ // the real rule: violent conduct, sending off, three-match ban
+ rect(0,0,W,H,25);dith(0,0,W,H,25,24,2);win(8,72,130,104,16);text('THE RULE BOOK',14,78,11);rect(14,88,118,1,22);
+ text('VIOLENT CONDUCT',14,94,19);text('= RED CARD',14,106,19);spr(REDCARD,74,103,{k:INK,'8':REDP},false,1);
+ if(t>=T.ban){text('+ 3-MATCH BAN',14,118,GOLD);for(let i=0;i<3;i++){const X=16+i*40;win(X,132,34,38,24);ctext('HC',X+17,138,11);ctext('G'+(i+1),X+17,150,19);
+  const ti=T.ban+0.35+i*0.3;if(t>=ti){const big=t<ti+0.12;line(X+4,134,X+30,166,REDP);line(X+5,134,X+31,166,REDP);line(X+30,134,X+4,166,REDP);line(X+31,134,X+5,166,REDP);if(big)star(X+17,150,8,19)}}}
+ drawCard(t);drawDialog(t)}
+function s5(t){ if(t<T.s5b){ // Kessler walks off past Leo, towards the tunnel
+  const p=seg(t,T.s5,T.s5b);pitch(t,0.8);rect(2,96,24,14,INK);rect(4,98,20,12,25);scoreBar2(t,'1-0','94:10');
+  person(100,124,KIT.nor);const x=Math.round(170-p*200);spr(side(Math.floor(t*8)),x,128,ANGRY,true,2);shadow(x+12,171,8);
+ } else { // up in the directors' box, Harbour City's chairman stands and walks out
+  const k=t-T.chair;sky();stands(30,160,t,0.3,0,19);pitchStripes(190);rect(28,76,124,62,GOLD);rect(30,78,120,58,INK);dith(31,79,118,56,23,24,4);ctext('DIRECTORS',90,81,GOLD,-1);
+  spr(CREST,34,82,{k:INK,G:GOLD,w:19});spr(LEOSIT,38,94,KIT.suit,false,2);spr(LEOSIT,64,94,KIT.suit,false,2);
+  const open=k>0.3;rect(132,92,14,42,open&&t<T.s6-0.15?INK:24);rect(132,92,14,1,GOLD);
+  if(k<0.3)spr(LEOSIT,92,94,KIT.suit,false,2);else{const q=seg(k,0.45,1.6),x=Math.round(94+q*36);if(x<130){if(k<0.45)spr(LEO,92,90,KIT.suit,false,2);else spr(side(Math.floor(t*8)),x,94,KIT.suit,false,2)}}
+ }
+ drawCard(t);drawDialog(t)}
+function mate(x,y,t,cel=true,ph=0){const w=Math.sin(t*14+ph)*0.3;if(cel)person(x,y,KIT.norMate,UP-0.45+w,UP+0.45-w);else person(x,y,KIT.norMate)}
+function s6(t){ // full time: Northgate's players celebrate; Leo is sitting on the grass
+ const k=t-T.s6;pitch(t,1);scoreBar2(t,'1-0','FT');flashes(t,24);
+ mate(22,124-Math.round(Math.abs(Math.sin(t*9))*3),t,true,0);mate(128,124-Math.round(Math.abs(Math.sin(t*9+1))*3),t,true,1.3);spr(LEOSIT,77,132,KIT.nor,false,2);
+ if(k<0.8&&Math.floor(t*8)%2)ctext('FWEET!',73,96,19,INK,2);
+ for(let i=0;i<24;i++){const x=(hash(i*3)*W+k*30*(hash(i)>0.5?1:-1))%W,y=(hash(i*7)*60+k*90)%120+40;rect(Math.round(x),Math.round(y),2,1,[21,11,19,22][i%4])}
+ drawCard(t);drawDialog(t)}
+function s7(t){ if(t<T.s7b){ // Leo tries to stand: up on the gold left foot, a wobble, then down again
+  const k=t-T.s7;pitch(t,0.5);scoreBar2(t,'1-0','FT');mate(22,124,t,false);mate(128,124,t,false);
+  if(k<0.35)spr(LEOSIT,77,132-Math.round(seg(k,0.1,0.35)*2),KIT.nor,false,2);
+  else if(t<T.s7b-0.15){const wb=Math.round(Math.sin(t*18)*1.5);person(77+wb,126,KIT.nor,Math.PI-0.25+wb*0.1,0.25+wb*0.1);if(Math.floor(t*6)%2)ctext('?!',90,112,11,INK,1)}
+  else{spr(LEOSIT,77,132,KIT.nor,false,2);for(let i=0;i<8;i++)px(74+i*5,172-(i%2),5)}
+ } else { // close-up: the right ankle (black boot), throbbing
+  curLut=LUT.grey;const k=t-T.s7b;rect(0,0,W,H,24);dith(0,0,W,H,24,25,6);
+  rect(62,62,30,12,30);rect(62,74,30,36,19);rect(60,62,2,48,INK);rect(92,62,2,48,INK);spr(BOOT,40,108,{k:INK,n:22},true,9);
+  for(let i=0;i<3;i++){const r=((k*1.6+i/3)%1)*16+3;ring(77,102,r,REDP)}rect(74,99,7,7,REDP);
+  win(20,156,106,24,16);text('RIGHT ANKLE',26,160,11);rect(26,171,94,4,23);rect(26,171,Math.round(94-eo(seg(k,0.2,1.4))*64),4,REDP);
+ }
+ drawCard(t);drawDialog(t)}
+function s8(t){ // Sunday: Harbour City's statement on Leo's phone
+ curLut=LUT.night;const k=t-T.s8;rect(0,0,W,H,23);dith(0,0,W,H,23,24,8);
+ rect(26,62,96,120,INK);rect(28,64,92,116,22);rect(31,68,86,104,20);rect(66,175,16,2,24);
+ spr(CREST,64,72,{k:INK,G:GOLD,w:19},false,2);ctext('HARBOUR CITY FC',74,94,INK,-1);ctext('STATEMENT',74,104,7,-1);rect(36,114,76,1,21);
+ const msg=wrap('WE WILL NEVER SIGN LEO MARSH.',74);const n=Math.floor(seg(t,T.s8+0.9,at('n10').t1-0.3)*msg.join(' ').length);let m=n;msg.forEach((r,i)=>{text(r.slice(0,Math.max(0,m)),37,120+i*11,INK,-1);m-=r.length+1});
+ if(t>=wt('n10',9)+0.3)stamp('DOOR: SHUT',74,150,wt('n10',9)+0.3,t,7);
+ drawCard(t);drawDialog(t)}
+function s9(t){ // Monday: the scan on the light box
+ const k=t-T.s9;rect(0,0,W,H,16);dith(0,0,W,H,16,24,6);rect(20,62,104,90,INK);rect(22,64,100,86,15);
+ const bone=19;line(58,68,58,118,bone);line(59,68,59,118,bone);line(66,68,65,118,bone);line(67,68,66,118,bone);
+ line(62,122,100,134,bone);line(62,123,100,135,bone);line(60,122,50,134,bone);line(60,123,50,135,bone);line(50,134,100,135,20);ring(62,121,4,bone);
+ const pr=3+Math.round(Math.abs(Math.sin(k*5))*2);ring(62,121,pr+3,REDP);if(Math.floor(t*4)%2)ring(62,121,pr+5,REDP);
+ if(k>0.6){line(72,112,84,104,REDP);text('SPRAIN',86,100,REDP,INK)}
+ win(8,156,134,26,16);text('RIGHT ANKLE: SPRAINED',14,159,19);text('RIGHT FOOT GOALS: 1',14,169,GOLD);
+ drawCard(t);drawDialog(t)}
+function s10(t){ // Saturday: bottom of the table, Kingsmoor next
+ const k=t-T.s10;rect(0,0,W,H,25);dith(0,0,W,H,25,24,2);win(8,62,130,82,16);text('BOTTOM OF THE LEAGUE',14,66,11);rect(14,76,118,1,22);
+ const rows=[['17','DALEWICK','14'],['18','PORT ASH','11'],['19','KINGSMOOR','9'],['20','NORTHGATE','5']];
+ rows.forEach((r,i)=>{const ti=0.15+i*0.25;if(k<ti)return;const dx=Math.round((1-eo(seg(k,ti,ti+0.2)))*-30);const Y=82+i*14;if(i>=2&&Math.floor(t*3)%2)rect(12,Y-2,122,11,i===2?1:7);text(r[0],16+dx,Y,20);text(r[1],34+dx,Y,19);text(r[2],124-tw(r[2])+dx,Y,11)});
+ if(k>1.2){spr(LEO,44,152,KIT.nor,false,1);spr(LEO,96,152,KIT.kgm,false,1);ctext('VS',80,160,19);}
+ drawCard(t);drawDialog(t)}
+function clinic(){rect(0,0,W,H,22);dith(0,0,W,110,22,21,3);rect(0,150,W,H-150,23);rect(0,150,W,1,24);rect(4,66,30,22,20);rect(5,67,28,20,15);ctext('+',19,72,8,-1)}
+function s11(t){ // the physio holds up the injection; Leo on the treatment bench
+ const k=t-T.s11;clinic();rect(18,140,76,8,5);rect(18,140,76,1,4);rect(22,148,3,14,24);rect(86,148,3,14,24);
+ spr(LEOSIT,40,100,KIT.nor,false,2);rect(44,134,8,6,18);
+ const h=person(104,114,KIT.physio,lerp(DOWN,1.5*Math.PI-0.4,eo(seg(k,0.2,0.6))),DOWN);spr(SYR,Math.round(h[0])-2,Math.round(h[1])-12,{k:INK,w:19,b:17},false,1);
+ if(k>0.6&&Math.floor(t*5)%2)star(Math.round(h[0]),Math.round(h[1])-13,3,19);
+ if(t>=wt('n13',5))stamp('LEO CAN PLAY',73,92,wt('n13',5),t,13);
+ drawCard(t);drawDialog(t)}
+function s12(t){ // three months out: the calendar flips; Leo on crutches
+ const k=t-T.s12;rect(0,0,W,H,25);dith(0,0,W,H,25,24,2);const M=['DEC','JAN','FEB','MAR'];const i=Math.min(3,Math.floor(seg(k,0.3,T.s13-T.s12-0.4)*4));
+ win(8,64,72,80,16);rect(12,68,64,14,7);ctext(M[i],44,70,19,INK,1);for(let d=0;d<28;d++){const X=14+(d%7)*9,Y=88+Math.floor(d/7)*12;rect(X,Y,7,8,i>0&&d<28?24:21);if(i>0)line(X,Y,X+6,Y+7,REDP)}
+ ctext('OUT?',44,136,REDP,INK,1);
+ const b=Math.round(Math.abs(Math.sin(t*4))*1);const x=100,y=104-b;const hl=person(x,y,KIT.nor,DOWN+0.3,DOWN-0.3);
+ line(Math.round(hl[0]),Math.round(hl[1]),x-6,151,5);line(Math.round(hl[0])+1,Math.round(hl[1]),x-5,151,5);line(x+22+3,y+32,x+33,151,5);line(x+22+4,y+32,x+34,151,5);
+ rect(86,150,60,1,INK);
+ drawCard(t);drawDialog(t)}
+function s13(t){ // Northgate line up without Leo; he is on the bench with ice on the right ankle
+ const k=t-T.s13;pitch(t,0.3);
+ mate(4,118,t,false);mate(30,118,t,false);mate(82,118,t,false);mate(108,118,t,false);
+ if(Math.floor(t*3)%2){spr(LEO,56,118,{k:23,h:23,s:23,S:23,e:23,r:23,R:23,w:23,b:23,n:23,G:23},false,2)}ctext('?',69,104,19,INK,2);
+ rect(134,150,46,4,5);spr(LEOSIT,140,118,KIT.nor,false,2);rect(142,152,8,6,18);
+ drawCard(t);drawDialog(t)}
+function s14(t){ // the choice, top and bottom
+ rect(0,0,W,H,25);win(4,72,138,52,24);win(4,128,138,52,24);
+ spr(SYR,20,80,{k:INK,w:19,b:17},false,3);if(Math.floor(t*5)%2)star(26,80,3,19);
+ text('A PLAY INJURED',50,82,11);text('LEO PLAYS',50,96,19);text('3 MONTHS OUT?',50,108,REDP);
+ spr(LEOSIT,14,132,KIT.nor,false,2);rect(16,166,8,6,18);
+ text('B SIT IT OUT',50,138,GOLD);text('ANKLE HEALS',50,152,19);text('NO LEO ON SAT',50,164,REDP);
+ drawCard(t);drawDialog(t)}
+function s15(t){ clinic();spr(LEOSIT,124,108,KIT.nor,false,2);rect(126,142,8,6,18);spr(SYR,156,96,{k:INK,w:19,b:17},false,2);
+ win(4,62,108,72,16);ctext('LEO...',58,68,11);rect(10,79,94,1,22);
+ text('A PLAY INJURED',22,86,19);text('RISK 3 MONTHS',30,96,20);text('B SIT IT OUT',22,110,19);text('NO LEO ON SAT',30,120,20);
+ const stop=t>at('n17').t0+0.8;const sel=stop?0.5:(Math.floor((t-T.s15)*1.6)%2);const y=Math.round(84+sel*24)+(stop?0:Math.floor(t*4)%2);spr(HAND,10,y,{k:INK,w:19});
+ if(t>at('n17').t1+0.1&&Math.floor(t*3)%2===0){win(10,140,98,20,24);ctext('COMMENT A OR B',59,146,11)}
+ drawCard(t);drawDialog(t)}
+// ---------- render ----------
+let curLut=LUT.id;
+LUT.grey=makeLut(([r,g,b])=>{const y=r*0.3+g*0.59+b*0.11;return[y,y,y*1.05]});
+const SC=[['s0',s0],['s1',s1],['s2',s2],['s3',s3],['s4',s4],['s5',s5],['s6',s6],['s7',s7],['s8',s8],['s9',s9],['s10',s10],['s11',s11],['s12',s12],['s13',s13],['s14',s14],['s15',s15]];
+const CUTS=['s1','s2','s2b','s3','s4','s5','s5b','s6','s7','s7b','s8','s9','s10','s11','s12','s13','s14','s15'].map(k=>T[k]);
+function render(t){curLut=LUT.id;fb.fill(INK);
+ let f=s0;for(const[k,fn]of SC)if(t>=T[k])f=fn;f(t);
+ let lut=curLut;
+ for(const c of CUTS){const d=t-c;if(d>=0&&d<0.1)lut=d<0.05?LUT.d2:LUT.d1}
+ let ox=0,oy=0;const shk=(s,a=1)=>{const d=t-s;if(d>=0&&d<0.33){ox=Math.round(([3,-3,2,-2,1,-1,0,0][Math.floor(d*24)]||0)*a);oy=Math.round(([1,-1,1,0,-1,0,0,0][Math.floor(d*24)]||0)*a)}};
+ shk(T.s3+0.2,1.5);shk(T.s6,1);shk(T.s7b-0.15,1);shk(T.s7b,0.7);
+ const dd=img.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=clamp(x-ox,0,W-1),Y=clamp(y-oy,0,H-1);const c=PAL[lut[fb[Y*W+X]]];const o=(y*W+x)*4;dd[o]=c[0];dd[o+1]=c[1];dd[o+2]=c[2];dd[o+3]=255}
+ sx.putImageData(img,0,0);cx.drawImage(sm,0,0,W*S,H*S)}
+window.render=render;
+const EV=[];PAGES.forEach(p=>{const rate=Math.max(40,p.chars/Math.max(0.6,(p.t1-p.t0)*0.75));EV.push({t:p.t0,type:'type',dur:+(p.chars/rate).toFixed(3)})});
+CUTS.filter(t=>t>0.5).forEach(t=>EV.push({t,type:'cut'}));
+EV.push({t:0.05,type:'window'},{t:T.sticker,type:'window'},{t:T.sticker+0.4,type:'heart'},{t:T.you,type:'stamp'},{t:T.s1+0.15,type:'pop'},{t:T.s2b,type:'flag'},
+ {t:T.s3,type:'whistle1'},{t:T.s3+0.2,type:'stamp'},{t:T.s3+0.3,type:'boo'},{t:T.s6,type:'whistle'},{t:T.s6+0.2,type:'roar'},{t:T.s7b-0.15,type:'hit'},
+ {t:wt('n10',9)+0.3,type:'stamp'},{t:T.s11+0.6,type:'item'},{t:wt('n13',5),type:'stamp'},{t:T.s14,type:'freeze'});
+for(let i=0;i<3;i++)EV.push({t:+(T.ban+0.35+i*0.3).toFixed(3),type:'stamp'});
+for(let t=T.s5;t<T.s5b;t+=0.25)EV.push({t:+t.toFixed(3),type:'step'});
+for(let t=T.chair+0.45;t<T.chair+1.6;t+=0.25)EV.push({t:+t.toFixed(3),type:'step'});EV.push({t:T.s6-0.2,type:'hit'});
+for(let t=T.s7b;t<T.s8;t+=0.62)EV.push({t:+t.toFixed(3),type:'heartbeat'});
+for(let i=0;i<4;i++)EV.push({t:+(T.s10+0.15+i*0.25).toFixed(3),type:'pop'});
+for(let i=1;i<4;i++)EV.push({t:+(T.s12+0.3+(T.s13-T.s12-0.7)*i/4).toFixed(3),type:'pop'});
+for(let t=T.s8+0.9;t<at('n10').t1-0.3;t+=0.09)EV.push({t:+t.toFixed(3),type:'tick'});
+for(let t=T.s14;t<T.s15;t+=0.85)EV.push({t:+t.toFixed(3),type:'heartbeat'});
+for(let k=0;;k++){const t=T.s15+k/1.6;if(t>at('n17').t0+0.8)break;EV.push({t:+t.toFixed(3),type:'cursor'})}
+window.EV=EV.filter(e=>e.t>=0).sort((a,b)=>a.t-b.t);
+window.TEXTS=t=>{const out=[];for(const[a,b,s]of CARDS)if(t>=a+0.25&&t<b)out.push({id:'card',text:s,x0:BOXX*S,y0:40*S,x1:(BOXX+BOXW)*S,y1:70*S});return out};
+window.READY=true;
+</script></body></html>

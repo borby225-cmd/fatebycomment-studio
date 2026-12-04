@@ -1,0 +1,701 @@
+{
+ "dur": 55.55,
+ "lines": [
+  {
+   "id": "y01",
+   "t0": 0.25,
+   "t1": 1.856,
+   "text": "YOU PICKED THE TRUTH FOR LEO.",
+   "words": [
+    [
+     0.25,
+     "You"
+    ],
+    [
+     0.37,
+     "picked"
+    ],
+    [
+     0.59,
+     "the"
+    ],
+    [
+     0.81,
+     "truth"
+    ],
+    [
+     1.03,
+     "for"
+    ],
+    [
+     1.31,
+     "Leo."
+    ]
+   ]
+  },
+  {
+   "id": "y02",
+   "t0": 2.006,
+   "t1": 4.371,
+   "text": "IT COST HIM £80,000 A WEEK.",
+   "words": [
+    [
+     2.006,
+     "It"
+    ],
+    [
+     2.106,
+     "cost"
+    ],
+    [
+     2.306,
+     "him"
+    ],
+    [
+     2.586,
+     "80"
+    ],
+    [
+     3.046,
+     ",000"
+    ],
+    [
+     3.646,
+     "a"
+    ],
+    [
+     3.886,
+     "week."
+    ]
+   ]
+  },
+  {
+   "id": "n03",
+   "t0": 4.721,
+   "t1": 6.344,
+   "text": "LEO POINTS STRAIGHT AT KESSLER.",
+   "words": [
+    [
+     4.721,
+     "Leo"
+    ],
+    [
+     5.001,
+     "points"
+    ],
+    [
+     5.261,
+     "straight"
+    ],
+    [
+     5.601,
+     "at"
+    ],
+    [
+     5.781,
+     "Kessler."
+    ]
+   ]
+  },
+  {
+   "id": "n04",
+   "t0": 6.494,
+   "t1": 9.596,
+   "text": "THE REFEREE DIDN'T SEE THE SHOVE. HIS LINESMAN DID.",
+   "words": [
+    [
+     6.494,
+     "The"
+    ],
+    [
+     6.594,
+     "referee"
+    ],
+    [
+     6.854,
+     "didn't"
+    ],
+    [
+     7.314,
+     "see"
+    ],
+    [
+     7.554,
+     "the"
+    ],
+    [
+     7.734,
+     "shove,"
+    ],
+    [
+     8.414,
+     "his"
+    ],
+    [
+     8.534,
+     "linesman"
+    ],
+    [
+     9.054,
+     "did."
+    ]
+   ]
+  },
+  {
+   "id": "n05",
+   "t0": 9.896,
+   "t1": 10.867,
+   "text": "RED CARD.",
+   "words": [
+    [
+     9.896,
+     "Red"
+    ],
+    [
+     10.136,
+     "card"
+    ]
+   ]
+  },
+  {
+   "id": "n06",
+   "t0": 11.017,
+   "t1": 14.224,
+   "text": "VIOLENT CONDUCT. THAT'S AN AUTOMATIC 3-MATCH BAN.",
+   "words": [
+    [
+     11.017,
+     "Violent"
+    ],
+    [
+     11.397,
+     "conduct"
+    ],
+    [
+     11.897,
+     "that's"
+    ],
+    [
+     12.457,
+     "an"
+    ],
+    [
+     12.597,
+     "automatic"
+    ],
+    [
+     13.057,
+     "three"
+    ],
+    [
+     13.397,
+     "-match"
+    ],
+    [
+     13.617,
+     "ban."
+    ]
+   ]
+  },
+  {
+   "id": "n07",
+   "t0": 14.424,
+   "t1": 19.664,
+   "text": "KESSLER WALKS OFF PAST LEO, AND UP IN THE STANDS, HARBOUR CITY'S CHAIRMAN WALKS OUT TOO.",
+   "words": [
+    [
+     14.424,
+     "Kessler"
+    ],
+    [
+     14.704,
+     "walks"
+    ],
+    [
+     14.984,
+     "off"
+    ],
+    [
+     15.224,
+     "past"
+    ],
+    [
+     15.584,
+     "Leo,"
+    ],
+    [
+     16.404,
+     "and"
+    ],
+    [
+     16.504,
+     "up"
+    ],
+    [
+     16.624,
+     "in"
+    ],
+    [
+     16.744,
+     "the"
+    ],
+    [
+     16.844,
+     "stands,"
+    ],
+    [
+     17.744,
+     "Harbour"
+    ],
+    [
+     17.804,
+     "City's"
+    ],
+    [
+     18.284,
+     "chairman"
+    ],
+    [
+     18.524,
+     "walks"
+    ],
+    [
+     18.904,
+     "out"
+    ],
+    [
+     19.124,
+     "too."
+    ]
+   ]
+  },
+  {
+   "id": "n08",
+   "t0": 20.114,
+   "t1": 22.901,
+   "text": "FULL TIME. NORTHGATE 1, HARBOUR CITY 0.",
+   "words": [
+    [
+     20.114,
+     "Full"
+    ],
+    [
+     20.314,
+     "-time,"
+    ],
+    [
+     21.114,
+     "Northgate"
+    ],
+    [
+     21.374,
+     "1,"
+    ],
+    [
+     22.014,
+     "Harbour"
+    ],
+    [
+     22.094,
+     "City,"
+    ],
+    [
+     22.474,
+     "nil."
+    ]
+   ]
+  },
+  {
+   "id": "n09",
+   "t0": 23.301,
+   "t1": 26.359,
+   "text": "LEO TRIES TO STAND. HIS RIGHT ANKLE SAYS NO.",
+   "words": [
+    [
+     23.301,
+     "Leo"
+    ],
+    [
+     23.481,
+     "tries"
+    ],
+    [
+     23.801,
+     "to"
+    ],
+    [
+     24.041,
+     "stand,"
+    ],
+    [
+     24.781,
+     "his"
+    ],
+    [
+     24.921,
+     "right"
+    ],
+    [
+     25.201,
+     "ankle"
+    ],
+    [
+     25.501,
+     "says"
+    ],
+    [
+     25.821,
+     "no."
+    ]
+   ]
+  },
+  {
+   "id": "n10",
+   "t0": 26.809,
+   "t1": 30.536,
+   "text": "SUNDAY. HARBOUR CITY'S STATEMENT: THEY WILL NEVER SIGN LEO MARSH.",
+   "words": [
+    [
+     26.809,
+     "Sunday,"
+    ],
+    [
+     27.589,
+     "Harbor"
+    ],
+    [
+     27.629,
+     "City's"
+    ],
+    [
+     28.109,
+     "statement,"
+    ],
+    [
+     28.849,
+     "they"
+    ],
+    [
+     28.949,
+     "will"
+    ],
+    [
+     29.069,
+     "never"
+    ],
+    [
+     29.289,
+     "sign"
+    ],
+    [
+     29.669,
+     "Leo"
+    ],
+    [
+     29.929,
+     "Marsh."
+    ]
+   ]
+  },
+  {
+   "id": "n11",
+   "t0": 30.836,
+   "t1": 33.566,
+   "text": "MONDAY. THE SCAN: A SPRAINED RIGHT ANKLE.",
+   "words": [
+    [
+     30.836,
+     "Monday"
+    ],
+    [
+     31.176,
+     "the"
+    ],
+    [
+     31.416,
+     "scan"
+    ],
+    [
+     31.816,
+     "a"
+    ],
+    [
+     32.256,
+     "sprained"
+    ],
+    [
+     32.696,
+     "right"
+    ],
+    [
+     32.936,
+     "ankle"
+    ]
+   ]
+  },
+  {
+   "id": "n12",
+   "t0": 33.916,
+   "t1": 37.65,
+   "text": "SATURDAY, NORTHGATE PLAY KINGSMOOR. BOTTOM AGAINST 19TH.",
+   "words": [
+    [
+     33.916,
+     "Saturday"
+    ],
+    [
+     34.316,
+     "Northgate"
+    ],
+    [
+     34.936,
+     "play"
+    ],
+    [
+     35.196,
+     "Kingsmore"
+    ],
+    [
+     35.756,
+     "bottom"
+    ],
+    [
+     36.336,
+     "against"
+    ],
+    [
+     36.776,
+     "19th"
+    ]
+   ]
+  },
+  {
+   "id": "n13",
+   "t0": 37.95,
+   "t1": 40.751,
+   "text": "THE PHYSIO HAS AN INJECTION. LEO CAN PLAY.",
+   "words": [
+    [
+     37.95,
+     "The"
+    ],
+    [
+     38.07,
+     "physio"
+    ],
+    [
+     38.45,
+     "has"
+    ],
+    [
+     38.71,
+     "an"
+    ],
+    [
+     38.85,
+     "injection,"
+    ],
+    [
+     39.89,
+     "Leo"
+    ],
+    [
+     39.93,
+     "can"
+    ],
+    [
+     40.23,
+     "play."
+    ]
+   ]
+  },
+  {
+   "id": "n14",
+   "t0": 40.901,
+   "t1": 43.304,
+   "text": "PLAY ON IT, AND HE COULD BE OUT FOR 3 MONTHS.",
+   "words": [
+    [
+     40.901,
+     "Play"
+    ],
+    [
+     41.101,
+     "on"
+    ],
+    [
+     41.301,
+     "it,"
+    ],
+    [
+     41.701,
+     "and"
+    ],
+    [
+     41.781,
+     "he"
+    ],
+    [
+     41.901,
+     "could"
+    ],
+    [
+     42.001,
+     "be"
+    ],
+    [
+     42.141,
+     "out"
+    ],
+    [
+     42.321,
+     "for"
+    ],
+    [
+     42.521,
+     "three"
+    ],
+    [
+     42.741,
+     "months."
+    ]
+   ]
+  },
+  {
+   "id": "n15",
+   "t0": 43.454,
+   "t1": 47.059,
+   "text": "SIT IT OUT, AND NORTHGATE FACE KINGSMOOR WITHOUT THEIR MATCH-WINNER.",
+   "words": [
+    [
+     43.454,
+     "Sit"
+    ],
+    [
+     43.634,
+     "it"
+    ],
+    [
+     43.754,
+     "out"
+    ],
+    [
+     43.994,
+     "and"
+    ],
+    [
+     44.314,
+     "Northgate"
+    ],
+    [
+     44.734,
+     "face"
+    ],
+    [
+     45.054,
+     "Kingsmore"
+    ],
+    [
+     45.574,
+     "without"
+    ],
+    [
+     46.054,
+     "their"
+    ],
+    [
+     46.294,
+     "match"
+    ],
+    [
+     46.554,
+     "winner."
+    ]
+   ]
+  },
+  {
+   "id": "n16",
+   "t0": 47.459,
+   "t1": 49.266,
+   "text": "PLAY INJURED, OR SIT IT OUT?",
+   "words": [
+    [
+     47.459,
+     "Play"
+    ],
+    [
+     47.679,
+     "injured"
+    ],
+    [
+     47.999,
+     "or"
+    ],
+    [
+     48.419,
+     "sit"
+    ],
+    [
+     48.659,
+     "it"
+    ],
+    [
+     48.799,
+     "out."
+    ]
+   ]
+  },
+  {
+   "id": "n17",
+   "t0": 49.766,
+   "t1": 53.348,
+   "text": "THE MOST LIKED COMMENT DECIDES. LEO PAYS FOR IT EITHER WAY.",
+   "words": [
+    [
+     49.766,
+     "The"
+    ],
+    [
+     49.846,
+     "most"
+    ],
+    [
+     50.086,
+     "liked"
+    ],
+    [
+     50.346,
+     "comment"
+    ],
+    [
+     50.746,
+     "decides,"
+    ],
+    [
+     51.826,
+     "Leo"
+    ],
+    [
+     51.886,
+     "pays"
+    ],
+    [
+     52.186,
+     "for"
+    ],
+    [
+     52.426,
+     "it"
+    ],
+    [
+     52.606,
+     "either"
+    ],
+    [
+     52.786,
+     "way."
+    ]
+   ]
+  }
+ ]
+}
