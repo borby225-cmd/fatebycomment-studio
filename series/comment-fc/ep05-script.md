@@ -4,7 +4,7 @@ Previous vote (ep 4, counted 2026-12-05 08:46 UTC): **A PLAY INJURED**. YouTube:
 Hook: "Nobody should play on this ankle. You told Leo to risk it." (hookscore 100 STRONG). Humanizer 74.3 PASS. beats.py: about 34 s, loop on "nobody" and "ankle".
 Length: YouTube cut 34.58 s, Instagram cut 35.00 s (35 s limit).
 **Head fake (new, 2026-12-05):** 89th minute, Leo goes down and everyone looks at the ankle (the risk the vote took); the turn: nobody watched the ball, and it rolls into the net. The choice keeps its cost: when the injection wears off he is out for three weeks.
-**Second loop (new, 2026-12-05):** a man in a grey coat in the stand writes one word and leaves. Not answered in this episode; logged in STORY.md "Open loops" (pay off by ep 8).
+**Second loop (new, 2026-12-05):** a man in a grey coat in the stand writes a few words and leaves. Not answered in this episode; logged in STORY.md "Open loops" (pay off by ep 8).
 New choice: A TAKE THE DEAL (£50,000, a month of Northgate's wages; the gold boot goes in a drawer) / B KEEP THE GOLD BOOT (no deal, no money for the club). Both cost something.
 Note: the vote's payoff starts at 4 s (Leo plays, goes down) but the goal itself lands at 12.9 s, because the head fake needs the "everyone looks at the ankle" beat first.
 
