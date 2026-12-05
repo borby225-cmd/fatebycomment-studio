@@ -51,7 +51,7 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - `trig_019c96SZzVjSVB4fxRKEV3Yd` (YouTube catch-up) fired 2026-12-03 08:21 UTC and completed: ep 3 YouTube cut uploaded private (82JgDUwBgxc).
 - `trig_017ku9CKKMX8LojVfdNwKUQ1` (ep 3 retitle) and `trig_01TdvhW3PyF52RVAtZpNM8TZ` (ep 3 vote + ep 4): DISABLED 2026-12-04 08:07 UTC; the owner started the run by hand and both jobs are done.
 
-- `trig_012eXJC6ve12fcVaB2PvrQ7H`, once at **2026-12-05 08:45 UTC**: count the ep 4 vote (YouTube fP-ZNd5eaEs, Instagram 18224805286345485), produce ep 5, YouTube PRIVATE, Instagram cut not posted, report.
+- `trig_01R8bQKXvrDZoWQvxedsvtWv` (fires into the "Claude code chat skills" session, session_017fmWNmEEbEQPAyCuL9KvVs; the old copy trig_012eXJC6ve12fcVaB2PvrQ7H is disabled), once at **2026-12-05 08:45 UTC**: count the ep 4 vote (YouTube fP-ZNd5eaEs, Instagram 18224805286345485), produce ep 5, YouTube PRIVATE, Instagram cut not posted, report.
 
 ## Done
 - 2026-11-30: repo set up (skills, bootstrap, voice profile from 3 reference reels); Composio connections; upload and delivery route verified end to end.
@@ -64,7 +64,7 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - 2026-12-05: bootstrap run; WORKFLOW script paths fixed (`.claude/skills/...`); installed the animate skill and OpenMontage (`~/openmontage`); owner's two Instagram links could not be watched from the cloud (research/2026-12-05-owner-links.md).
 
 ## Next
-1. 2026-12-05 08:45 UTC: ep 4 vote count + ep 5 production (scheduled, `trig_012eXJC6ve12fcVaB2PvrQ7H`).
+1. 2026-12-05 08:45 UTC: ep 4 vote count + ep 5 production (scheduled, `trig_01R8bQKXvrDZoWQvxedsvtWv`).
 3. Compare comment rates with the research benchmark (about 1 comment per 600-2,400 views).
 4. Grow the Instagram research sample to 6+ accounts.
 5. From ep 6: animatic check before full animation (WORKFLOW.md step 3b).
