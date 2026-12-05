@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-05.
+Last updated: 2026-12-05 (ep 5 made).
 
 ## Status in one paragraph
 Comment FC episode 1 ("Money or minutes?") is published on YouTube and Instagram. The audience vote closes 2026-12-01 11:09 UTC. A scheduled task fires at 11:15 UTC that day to count the vote, credit the top commenter, and produce episode 2 (uploaded PRIVATE for the owner's review). TikTok is not connected yet.
@@ -22,8 +22,11 @@ Comment FC episode 1 ("Money or minutes?") is published on YouTube and Instagram
 | 2 | Left or right? | PUBLISHED 2026-12-01 (owner approved) | [j4ScgpWFZfY](https://www.youtube.com/watch?v=j4ScgpWFZfY) public | [Dgaa-RavPRi](https://www.instagram.com/reel/Dgaa-RavPRi/), media id `18137533519669001`, posted 16:35 UTC |
 | 3 | Tell the ref or take the money? (right foot; ending changed 2026-12-03) | Both cuts REBUILT 2026-12-03 (original style, proportional rectangle arms, new ending): Instagram `renders/comment-fc-ep03.mp4` (59 s), YouTube `renders/comment-fc-ep03-yt.mp4` (55 s). Both cuts approved and PUBLISHED | YouTube cut PUBLIC since 2026-12-03 08:45 UTC (owner approved): [82JgDUwBgxc](https://www.youtube.com/watch?v=82JgDUwBgxc). Old uploads 6QbiNncI8SM and ipcbrv0m7ug no longer exist (YouTube: not found; deleted by hand). | NEW cut PUBLISHED 2026-12-03 07:28 UTC: [Dgel88KBsU5](https://www.instagram.com/reel/Dgel88KBsU5/), media id `18112281017365123` (vote counts here). Old post [Dgdwb-PqRQw](https://www.instagram.com/reel/Dgdwb-PqRQw/) (old ending) still live: owner to delete by hand |
 | 4 | Play injured, or sit it out? | YouTube cut RENDERED 2026-12-04 (`renders/comment-fc-ep04-yt.mp4`, 55.5 s), owner approved. Instagram cut `renders/comment-fc-ep04.mp4` (58.5 s, opens "Nobody voted on Instagram. YouTube picked the truth for Leo.", owner approved the opening) | PUBLIC since 2026-12-04 08:31 UTC: [fP-ZNd5eaEs](https://www.youtube.com/watch?v=fP-ZNd5eaEs), "Telling the truth cost him £80K a week (Ep 4)" | PUBLISHED 2026-12-04 08:36 UTC (owner approved): [DghSePVBr3T](https://www.instagram.com/reel/DghSePVBr3T/), media id `18224805286345485` |
+| 5 | Take the deal, or keep the gold boot? | RENDERED 2026-12-05 (head fake + second loop): YouTube `renders/comment-fc-ep05-yt.mp4` (34.5 s), Instagram `renders/comment-fc-ep05.mp4` (35.0 s, NOBODY VOTED ON IG tab). Covers `covers/ep05-yt.jpg`, `covers/ep05.jpg`. Awaiting owner approval | PRIVATE since 2026-12-05 12:15 UTC: [CIW9aYisxXE](https://www.youtube.com/watch?v=CIW9aYisxXE), "Nobody watched the ball. It went in (Ep 5)", EP 5 thumbnail set | NOT POSTED (caption in `series/comment-fc/ep05/caption.txt`; cover_url = covers/ep05.jpg) |
 
 Ep 1 vote result: **B MINUTES** (5 votes to 1, all Instagram). Winner "Minutes!!!" by @berintan_tudor_14, 14 likes. Full tally in STORY.md.
+
+Ep 4 vote result: **A PLAY INJURED** ("A leo plays" by @NathanOkumu-y9j, YouTube, 3 likes; 2 votes, both A; Instagram had no comments).
 
 Ep 3 vote result: **A TELL THE REF** ("A" by @melvinduplessis2764, YouTube, 3 likes; Instagram had no comments). Ep 3 retitled on YouTube 2026-12-04 08:08 UTC: "The comments made him shoot with his worst foot (Ep 3)".
 
@@ -52,7 +55,7 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - `trig_017ku9CKKMX8LojVfdNwKUQ1` (ep 3 retitle) and `trig_01TdvhW3PyF52RVAtZpNM8TZ` (ep 3 vote + ep 4): DISABLED 2026-12-04 08:07 UTC; the owner started the run by hand and both jobs are done.
 
 - `trig_012eXJC6ve12fcVaB2PvrQ7H`: DISABLED 2026-12-05 04:22 UTC (moved to the new studio session).
-- `trig_01R8bQKXvrDZoWQvxedsvtWv` (fires into the "Claude code chat skills" session, session_017fmWNmEEbEQPAyCuL9KvVs), once at **2026-12-05 08:45 UTC**: same job, prompt now names the head fake + second loop; count the ep 4 vote (YouTube fP-ZNd5eaEs, Instagram 18224805286345485), produce ep 5, YouTube PRIVATE, Instagram cut not posted, report.
+- `trig_01R8bQKXvrDZoWQvxedsvtWv` fired 2026-12-05 08:45 UTC and completed (ep 4 counted, ep 5 made, YouTube private). It fired into the "Claude code chat skills" session, session_017fmWNmEEbEQPAyCuL9KvVs), once at **2026-12-05 08:45 UTC**: same job, prompt now names the head fake + second loop; count the ep 4 vote (YouTube fP-ZNd5eaEs, Instagram 18224805286345485), produce ep 5, YouTube PRIVATE, Instagram cut not posted, report.
 
 ## Done
 - 2026-11-30: repo set up (skills, bootstrap, voice profile from 3 reference reels); Composio connections; upload and delivery route verified end to end.
@@ -65,7 +68,7 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - 2026-12-05: bootstrap run; WORKFLOW script paths fixed (`.claude/skills/...`); installed the animate skill and OpenMontage (`~/openmontage`); owner's two Instagram links could not be watched from the cloud (research/2026-12-05-owner-links.md).
 
 ## Next
-1. 2026-12-05 08:45 UTC: ep 4 vote count + ep 5 production (scheduled, `trig_01R8bQKXvrDZoWQvxedsvtWv`).
+1. Owner to review ep 5 (YouTube private CIW9aYisxXE, Instagram cut not posted) and approve publishing; then schedule the ep 5 vote count + ep 6 production 24 h after the posts (ep 6 gets the animatic check, WORKFLOW step 3b).
 3. Compare comment rates with the research benchmark (about 1 comment per 600-2,400 views).
 4. Grow the Instagram research sample to 6+ accounts.
 5. From ep 6: animatic check before full animation (WORKFLOW.md step 3b).
