@@ -67,7 +67,8 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 1. 2026-12-05 08:45 UTC: ep 4 vote count + ep 5 production (scheduled, `trig_012eXJC6ve12fcVaB2PvrQ7H`).
 3. Compare comment rates with the research benchmark (about 1 comment per 600-2,400 views).
 4. Grow the Instagram research sample to 6+ accounts.
-5. Watch @segmentzerostories and reel Dgh0T2_KxNa from Fuji (or owner screenshots); owner to decide on the story-loop ideas and on the Jina route.
+5. From ep 6: animatic check before full animation (WORKFLOW.md step 3b).
+6. Watch @segmentzerostories and reel Dgh0T2_KxNa from Fuji (or owner screenshots); owner to decide on the story-loop ideas and on the Jina route.
 
 ## Covers
 `covers/epNN.jpg` (EP N band, `scripts/cover.py`). YouTube thumbnails set for eps 1-4 on 2026-12-04. Instagram: owner to change the covers of the 4 posted reels in the app (Edit > Edit cover > add from camera roll).
