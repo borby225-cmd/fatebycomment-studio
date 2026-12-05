@@ -1,0 +1,473 @@
+{
+ "dur": 34.55,
+ "lines": [
+  {
+   "id": "y01",
+   "t0": 0.25,
+   "t1": 2.162,
+   "text": "NOBODY SHOULD PLAY ON THIS ANKLE.",
+   "words": [
+    [
+     0.25,
+     "Nobody"
+    ],
+    [
+     0.49,
+     "should"
+    ],
+    [
+     0.89,
+     "play"
+    ],
+    [
+     1.19,
+     "on"
+    ],
+    [
+     1.43,
+     "this"
+    ],
+    [
+     1.57,
+     "ankle."
+    ]
+   ]
+  },
+  {
+   "id": "y02",
+   "t0": 2.262,
+   "t1": 3.925,
+   "text": "YOU TOLD LEO TO RISK IT.",
+   "words": [
+    [
+     2.262,
+     "You"
+    ],
+    [
+     2.382,
+     "told"
+    ],
+    [
+     2.642,
+     "Leo"
+    ],
+    [
+     2.982,
+     "to"
+    ],
+    [
+     3.322,
+     "risk"
+    ],
+    [
+     3.522,
+     "it."
+    ]
+   ]
+  },
+  {
+   "id": "n03",
+   "t0": 4.125,
+   "t1": 6.418,
+   "text": "89TH MINUTE. LEO GOES DOWN.",
+   "words": [
+    [
+     4.125,
+     "89th"
+    ],
+    [
+     4.765,
+     "minute,"
+    ],
+    [
+     5.485,
+     "Leo"
+    ],
+    [
+     5.545,
+     "goes"
+    ],
+    [
+     5.845,
+     "down."
+    ]
+   ]
+  },
+  {
+   "id": "n04",
+   "t0": 6.518,
+   "t1": 8.196,
+   "text": "EVERYONE LOOKS AT THE ANKLE.",
+   "words": [
+    [
+     6.518,
+     "Everyone"
+    ],
+    [
+     6.918,
+     "looks"
+    ],
+    [
+     7.298,
+     "at"
+    ],
+    [
+     7.478,
+     "the"
+    ],
+    [
+     7.598,
+     "ankle."
+    ]
+   ]
+  },
+  {
+   "id": "n05",
+   "t0": 8.496,
+   "t1": 13.154,
+   "text": "NOBODY'S WATCHING THE BALL AS IT ROLLS PAST KINGSMOOR'S KEEPER AND INTO THE NET.",
+   "words": [
+    [
+     8.496,
+     "Nobody's"
+    ],
+    [
+     8.976,
+     "watching"
+    ],
+    [
+     9.316,
+     "the"
+    ],
+    [
+     9.496,
+     "ball"
+    ],
+    [
+     9.736,
+     "as"
+    ],
+    [
+     10.136,
+     "it"
+    ],
+    [
+     10.236,
+     "rolls"
+    ],
+    [
+     10.516,
+     "past"
+    ],
+    [
+     10.896,
+     "Kingsmoor's"
+    ],
+    [
+     11.576,
+     "keeper"
+    ],
+    [
+     11.816,
+     "and"
+    ],
+    [
+     12.416,
+     "into"
+    ],
+    [
+     12.576,
+     "the"
+    ],
+    [
+     12.716,
+     "net."
+    ]
+   ]
+  },
+  {
+   "id": "n06",
+   "t0": 13.304,
+   "t1": 16.658,
+   "text": "IN THE STAND, A MAN IN A GREY COAT WRITES ONE WORD.",
+   "words": [
+    [
+     13.304,
+     "In"
+    ],
+    [
+     13.404,
+     "the"
+    ],
+    [
+     13.504,
+     "stand,"
+    ],
+    [
+     14.104,
+     "a"
+    ],
+    [
+     14.264,
+     "man"
+    ],
+    [
+     14.484,
+     "in"
+    ],
+    [
+     14.664,
+     "a"
+    ],
+    [
+     14.764,
+     "grey"
+    ],
+    [
+     14.964,
+     "coat"
+    ],
+    [
+     15.424,
+     "writes"
+    ],
+    [
+     15.764,
+     "one"
+    ],
+    [
+     16.104,
+     "word."
+    ]
+   ]
+  },
+  {
+   "id": "n07",
+   "t0": 16.808,
+   "t1": 19.527,
+   "text": "THEN THE INJECTION WEARS OFF. 3 WEEKS OUT.",
+   "words": [
+    [
+     16.808,
+     "Then"
+    ],
+    [
+     16.968,
+     "the"
+    ],
+    [
+     17.148,
+     "injection"
+    ],
+    [
+     17.588,
+     "wears"
+    ],
+    [
+     17.968,
+     "off,"
+    ],
+    [
+     18.668,
+     "three"
+    ],
+    [
+     18.788,
+     "weeks"
+    ],
+    [
+     19.008,
+     "out."
+    ]
+   ]
+  },
+  {
+   "id": "n08",
+   "t0": 19.677,
+   "t1": 22.795,
+   "text": "MONDAY. A BOOT COMPANY OFFERS £50,000.",
+   "words": [
+    [
+     19.677,
+     "Monday,"
+    ],
+    [
+     20.357,
+     "a"
+    ],
+    [
+     20.377,
+     "boot"
+    ],
+    [
+     20.557,
+     "company"
+    ],
+    [
+     20.937,
+     "offers"
+    ],
+    [
+     21.337,
+     "£50"
+    ],
+    [
+     21.777,
+     ",000."
+    ]
+   ]
+  },
+  {
+   "id": "n09",
+   "t0": 22.895,
+   "t1": 25.25,
+   "text": "THAT'S NORTHGATE'S WAGES FOR A MONTH.",
+   "words": [
+    [
+     22.895,
+     "That's"
+    ],
+    [
+     23.175,
+     "Northgate's"
+    ],
+    [
+     23.855,
+     "Wages"
+    ],
+    [
+     24.415,
+     "for"
+    ],
+    [
+     24.675,
+     "a"
+    ],
+    [
+     24.835,
+     "Month."
+    ]
+   ]
+  },
+  {
+   "id": "n10",
+   "t0": 25.35,
+   "t1": 27.344,
+   "text": "BUT THEY WANT THE GOLD BOOT GONE.",
+   "words": [
+    [
+     25.35,
+     "But"
+    ],
+    [
+     25.45,
+     "they"
+    ],
+    [
+     25.61,
+     "want"
+    ],
+    [
+     25.87,
+     "the"
+    ],
+    [
+     26.21,
+     "gold"
+    ],
+    [
+     26.47,
+     "boot"
+    ],
+    [
+     26.75,
+     "gone."
+    ]
+   ]
+  },
+  {
+   "id": "n11",
+   "t0": 27.494,
+   "t1": 29.782,
+   "text": "TAKE THE DEAL, OR KEEP THE GOLD BOOT?",
+   "words": [
+    [
+     27.494,
+     "Take"
+    ],
+    [
+     27.694,
+     "the"
+    ],
+    [
+     27.894,
+     "deal,"
+    ],
+    [
+     28.554,
+     "or"
+    ],
+    [
+     28.634,
+     "keep"
+    ],
+    [
+     28.834,
+     "the"
+    ],
+    [
+     28.994,
+     "gold"
+    ],
+    [
+     29.214,
+     "boot."
+    ]
+   ]
+  },
+  {
+   "id": "n12",
+   "t0": 29.982,
+   "t1": 33.453,
+   "text": "THE MOST LIKED COMMENT DECIDES. NOBODY ASKS THE ANKLE.",
+   "words": [
+    [
+     29.982,
+     "The"
+    ],
+    [
+     30.082,
+     "most"
+    ],
+    [
+     30.302,
+     "-liked"
+    ],
+    [
+     30.562,
+     "comment"
+    ],
+    [
+     31.002,
+     "decides"
+    ],
+    [
+     31.542,
+     "nobody"
+    ],
+    [
+     32.222,
+     "asks"
+    ],
+    [
+     32.682,
+     "the"
+    ],
+    [
+     32.902,
+     "ankle."
+    ]
+   ]
+  }
+ ]
+}

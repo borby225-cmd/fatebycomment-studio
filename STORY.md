@@ -14,6 +14,7 @@ One footballer's whole career, decided by the most-liked comment. Chosen 2026-11
 - **Dane Kessler**: Harbour City captain (gold armband). Fouled Leo in the 89th minute of his debut; shoved him in the 93rd and offered him Harbour City's doubled money (£80,000 a week) to stay quiet.
 - Harbour City's keeper (green kit) has studied all 31 of Leo's school goals.
 - **Leo's right ankle** (ep 4): sprained when Kessler's shove put him down; found at full time, confirmed by Monday's scan. Next match: Saturday vs Kingsmoor (19th).
+- **Ep 5 canon:** Leo played vs Kingsmoor on a painkilling injection. 89th minute, 0-0: he went down, and while everyone looked at his ankle, his poke rolled past Kingsmoor's keeper: **Kingsmoor 0-1 Northgate** (Northgate 8 pts, still 20th; Kingsmoor 9). The injection wore off: **out 3 weeks** (not 3 months). Monday: **Voltra Boots** (fictional, neon cyan boots) offer £50,000, enough for a month of Northgate's wages, if the gold boot goes in a drawer. A **man in a grey coat** in the stand wrote one word in a notebook and left (open loop).
 - **Kessler** (ep 4): sent off for violent conduct on the linesman's word (automatic 3-match ban). Harbour City's chairman walked out; Sunday statement: "We will never sign Leo Marsh."
 - **Leo's first professional goal** (ep 3): 90th-minute penalty vs Harbour City with his RIGHT foot, his first right-footed goal ever: scuffed, rolled down the middle at about four miles an hour while the keeper, who had dived for the left foot's corner, lay on the floor. Northgate 1-0 Harbour City: the champions' first loss of the season. Right foot record: 1 goal.
 - Northgate: 4 goals all season before ep 2 (5 after ep 3), two of them own goals by other teams (Dalewick in purple).
@@ -33,7 +34,8 @@ One footballer's whole career, decided by the most-liked comment. Chosen 2026-11
 | 1 | A = MONEY (Harbour City) / B = MINUTES (Northgate Rovers) | **B: MINUTES. Leo signs for Northgate Rovers** (£900 a week, debut Saturday vs Harbour City). Vote closed 2026-12-01 11:09 UTC. Tally: B 5 votes, A 1 (all on Instagram; YouTube had none) | "Minutes!!!" by @berintan_tudor_14 (Instagram, 14 likes) |
 | 2 | A = LEFT FOOT (the keeper knows) / B = RIGHT FOOT (0 goals ever) for Leo's first penalty | **B: RIGHT FOOT** (owner ruling 2026-12-02: likes on our "B = Right foot" comment, 3 on Instagram, beat the only real vote, 0 likes; the owner reports viewers on both platforms chose right foot) | the comment section (our B explainer, 3 likes on Instagram); runner-up credited in ep 3: @davidbr0wn51 (0 likes, "Sorry, David") |
 | 3 | A = TELL THE REF (Kessler sent off; Harbour City's door shuts for good) / B = SAY NOTHING (Harbour City double their offer to £80,000 a week; Kessler stays on) | **A: TELL THE REF.** Counted 2026-12-04 08:08 UTC (owner started the run). Tally: A 1 vote (YouTube), B 0; Instagram (new post) no comments | "A" by @melvinduplessis2764 (YouTube, 3 likes) |
-| 4 | A = PLAY INJURED (painkilling injection; risk 3 months out) / B = SIT IT OUT (ankle heals; Northgate play Kingsmoor without their match-winner) | vote open: YouTube from 2026-12-04 08:31 UTC, Instagram from 08:36 UTC; counted 2026-12-05 08:45 UTC | |
+| 4 | A = PLAY INJURED (painkilling injection; risk 3 months out) / B = SIT IT OUT (ankle heals; Northgate play Kingsmoor without their match-winner) | **A: PLAY INJURED.** Counted 2026-12-05 08:46 UTC. Tally: A 2 votes (YouTube), B 0; Instagram no comments | "A leo plays" by @NathanOkumu-y9j (YouTube, 3 likes) |
+| 5 | A = TAKE THE DEAL (Voltra Boots, £50,000: a month of Northgate's wages; the gold boot goes in a drawer) / B = KEEP THE GOLD BOOT (no deal, no money) | vote opens when posted | |
 
 ## Episode 1: "Money or minutes?" (published 2026-11-30)
 Script: `series/comment-fc/ep01-script.md`. Hook: "Pick wrong and Leo's career is over." Two clubs call Leo on Monday morning; Mum asks what he actually wants; he says he'll check the comments. Ends on the menu: WHAT WILL LEO DO? A MONEY (HARBOUR CITY) / B MINUTES (NORTHGATE).
@@ -67,8 +69,17 @@ Script: `series/comment-fc/ep03-script.md`. Cold open: @davidbr0wn51's comment, 
 ## Episode 4: "Play injured, or sit it out?" (YouTube cut rendered 2026-12-04)
 Script: `series/comment-fc/ep04-script.md`. Opens (stranger-first) on THE TRUTH / COST HIM £80K A WEEK / WORTH IT?, with @melvinduplessis2764's "A" (3 likes, YT) as a sticker and YOU CHOSE: TELL THE REF. Leo points at Kessler; the referee didn't see it, the linesman did; red card for violent conduct (automatic 3-match ban); Kessler walks off and Harbour City's chairman walks out of the directors' box. Full time 1-0. Leo tries to stand: right ankle. Sunday: Harbour City's statement, "We will never sign Leo Marsh." Monday: sprained right ankle. Saturday: Kingsmoor (19th) vs Northgate (20th). The physio can inject it so he plays, but he could be out three months; or he sits out and Northgate play without their match-winner. Ends on the menu: A PLAY INJURED (RISK 3 MONTHS) / B SIT IT OUT (NO LEO ON SAT).
 
+## Episode 4 vote, full tally (counted 2026-12-05 08:46 UTC)
+- YouTube (fP-ZNd5eaEs): @NathanOkumu-y9j "A leo plays" = A, 3 likes; @gamer-bx9sp "a, because he needs to know if he can play on it before giving up" = A, 0 likes.
+- Instagram (media 18224805286345485): no comments.
+- Result: A PLAY INJURED. Both cuts of ep 5 credit the YouTube comment; the Instagram cut's sticker carries a "NOBODY VOTED ON IG" tab (spoken "YouTube told Leo to risk it.").
+
+## Episode 5: "Take the deal, or keep the gold boot?" (made 2026-12-05)
+Script: `series/comment-fc/ep05-script.md`. Opens (stranger-first) on PLAYING ON / A BAD ANKLE / WHAT COULD GO WRONG? with @NathanOkumu-y9j's sticker and YOU CHOSE: PLAY INJURED. 89th minute: Leo goes down; everyone looks at the ankle (head fake); nobody watched the ball, which rolls past Kingsmoor's keeper: 0-1. A man in a grey coat writes one word (second loop). The injection wears off: three weeks out. Monday: Voltra Boots offer £50,000, Northgate's wages for a month, but the gold boot goes in a drawer. Ends on the menu: A TAKE THE DEAL / B KEEP THE BOOT.
+
 ## Open loops
 Small questions opened mid-episode and not yet answered (WORKFLOW.md, "Head fake + second loop"). Add each one when it opens; mark it closed with the episode that pays it off.
 
 | Opened | Loop | Pay off by | Closed |
 |---|---|---|---|
+| ep 5 (13.3 s) | A man in a grey coat in the stand at Kingsmoor writes one word in a notebook and leaves. Who is he, and what did he write? (Planned answer: a national youth-team scout; the bible's next stake.) | ep 8 | |

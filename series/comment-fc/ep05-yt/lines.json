@@ -1,0 +1,101 @@
+[
+ {
+  "id": "y01",
+  "text": "Nobody should play on this ankle.",
+  "sub": "Nobody should play on this ankle.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "y02",
+  "text": "You told Leo to risk it.",
+  "sub": "You told Leo to risk it.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n03",
+  "text": "Eighty-ninth minute. Leo goes down.",
+  "sub": "89th minute. Leo goes down.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "89th minute. Leo goes down."
+ },
+ {
+  "id": "n04",
+  "text": "Everyone looks at the ankle.",
+  "sub": "Everyone looks at the ankle.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n05",
+  "text": "Nobody's watching the ball as it rolls past Kingsmoor's keeper and into the net.",
+  "sub": "Nobody's watching the ball as it rolls past Kingsmoor's keeper and into the net.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n06",
+  "text": "In the stand, a man in a grey coat writes one word.",
+  "sub": "In the stand, a man in a grey coat writes one word.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n07",
+  "text": "Then the injection wears off. Three weeks out.",
+  "sub": "Then the injection wears off. 3 weeks out.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "Then the injection wears off. 3 weeks out."
+ },
+ {
+  "id": "n08",
+  "text": "Monday. A boot company offers fifty thousand pounds.",
+  "sub": "Monday. A boot company offers £50,000.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb",
+  "asr": "Monday. A boot company offers £50,000."
+ },
+ {
+  "id": "n09",
+  "text": "That's Northgate's wages for a month.",
+  "sub": "That's Northgate's wages for a month.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n10",
+  "text": "But they want the gold boot gone.",
+  "sub": "But they want the gold boot gone.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n11",
+  "text": "Take the deal, or keep the gold boot?",
+  "sub": "Take the deal, or keep the gold boot?",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ },
+ {
+  "id": "n12",
+  "text": "The most liked comment decides. Nobody asks the ankle.",
+  "sub": "The most liked comment decides. Nobody asks the ankle.",
+  "voice": "bm_george",
+  "speed": 1.15,
+  "lang": "en-gb"
+ }
+]
