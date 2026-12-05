@@ -28,6 +28,10 @@ How every job in this project is done. Verified methods only; if one changes, up
   - re-cut and repost any episode that beats the channel median by 2x+ about a month later; never publish a weak episode to keep a schedule.
 - Read `channel/voice.md` and `STORY.md` first. Continue the canon; never undo a choice.
 - **35 seconds or less (owner, 2026-12-04, from research/2026-12-04-audit.md):** viewers watched ~11-15 s of every episode while episodes grew from 45 s to 59 s. The previous vote's payoff lands inside the first 10 s; one beat per scene; no recap beyond one line; the new choice still closes the episode. Check with `beats.py --target 33`; anything over 35 s is cut before production.
+- **Head fake + second loop (owner, 2026-12-05, from research/2026-12-05-owner-links.md), from ep 5 on:**
+  - *Head fake* inside the vote payoff (first 10 s): set the viewer up to expect the obvious result of the choice they made, then turn it within 1-2 beats. The turn must follow from canon and the choice (never undo or cheat it); the choice still has the cost the episode promised. One head fake per episode.
+  - *Second loop*: open one smaller question mid-episode (about 12-25 s; a visual or a line, e.g. someone watching from the stand, an unread message) that is NOT answered in this episode, so the new A/B choice closes one loop while this one stays open. Pay it off in a later episode (within 3 episodes). Record every open loop and its payoff in STORY.md under "Open loops".
+  - Both must fit inside the 35 s limit: they replace beats, they don't add time.
 - Three hooks, score with `python3 .claude/skills/ig-reel/hookscore.py hooks.txt`; the winner must be **70+** (ep 1: 83).
 - Time with `beats.py script.txt --target <s>`: hook under 3 s, no beat over 4 s without a visual change, last line echoes a hook word (the loop).
 - `python3 .claude/skills/ig-human/detect.py script.txt` must PASS (ep 1: 81.1). No em dashes.

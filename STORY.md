@@ -66,3 +66,9 @@ Script: `series/comment-fc/ep03-script.md`. Cold open: @davidbr0wn51's comment, 
 
 ## Episode 4: "Play injured, or sit it out?" (YouTube cut rendered 2026-12-04)
 Script: `series/comment-fc/ep04-script.md`. Opens (stranger-first) on THE TRUTH / COST HIM £80K A WEEK / WORTH IT?, with @melvinduplessis2764's "A" (3 likes, YT) as a sticker and YOU CHOSE: TELL THE REF. Leo points at Kessler; the referee didn't see it, the linesman did; red card for violent conduct (automatic 3-match ban); Kessler walks off and Harbour City's chairman walks out of the directors' box. Full time 1-0. Leo tries to stand: right ankle. Sunday: Harbour City's statement, "We will never sign Leo Marsh." Monday: sprained right ankle. Saturday: Kingsmoor (19th) vs Northgate (20th). The physio can inject it so he plays, but he could be out three months; or he sits out and Northgate play without their match-winner. Ends on the menu: A PLAY INJURED (RISK 3 MONTHS) / B SIT IT OUT (NO LEO ON SAT).
+
+## Open loops
+Small questions opened mid-episode and not yet answered (WORKFLOW.md, "Head fake + second loop"). Add each one when it opens; mark it closed with the episode that pays it off.
+
+| Opened | Loop | Pay off by | Closed |
+|---|---|---|---|
