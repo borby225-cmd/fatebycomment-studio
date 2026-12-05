@@ -80,3 +80,4 @@ Newest at the bottom. Each entry: date, decision, who decided, why.
 - **Ep 5's goal lands at 12.9 s**, past the 10 s payoff mark, because the head fake needs the "everyone looks at the ankle" beat first; Leo playing (the vote) is on screen from 0 s and goes down at 5.4 s. Flagged to the owner (ours).
 - **Second loop opened:** the man in the grey coat (planned payoff: a national youth-team scout, by ep 8). STORY.md "Open loops".
 - **Ep 5 notebook changed** (owner, 2026-12-05): the line is now "writes a few words" (was "one word") and the notebook shows meaningless scribbles instead of letters. Both cuts re-rendered (34.58 s / 35.00 s) and the YouTube cut re-uploaded private.
+- **Ep 5 published on both platforms and the first private upload CIW9aYisxXE deleted** (owner approved, 2026-12-05 ~12:33 UTC). Ep 5 vote count + ep 6 production scheduled for 2026-12-06 12:40 UTC (trig_01JqUngVbSnRMQH64T5QJTgK), 24 h after the Instagram post.

@@ -4,3 +4,4 @@
 2026-12-03  Comment FC ep03 (new ending)  YT 82JgDUwBgxc (cold open: YT comment, 4 likes)  IG Dgel88KBsU5 (cold open: David + IG comment)
 
 - 2026-12-04 08:31 UTC YouTube fP-ZNd5eaEs, 08:36 UTC Instagram DghSePVBr3T: Comment FC ep 4 "Telling the truth cost him £80K a week" (play injured / sit it out).
+- 2026-12-05 12:33 UTC YouTube FiXhRXOppyM, 12:34 UTC Instagram DgkSjvqBLmP: Comment FC ep 5 "Nobody watched the ball. It went in" (take the deal / keep the gold boot). Formula: Binary Cliffhanger, stakes-first hook "Nobody should play on this ankle. You told Leo to risk it." First episode with a head fake + second loop, 35 s.

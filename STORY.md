@@ -35,7 +35,7 @@ One footballer's whole career, decided by the most-liked comment. Chosen 2026-11
 | 2 | A = LEFT FOOT (the keeper knows) / B = RIGHT FOOT (0 goals ever) for Leo's first penalty | **B: RIGHT FOOT** (owner ruling 2026-12-02: likes on our "B = Right foot" comment, 3 on Instagram, beat the only real vote, 0 likes; the owner reports viewers on both platforms chose right foot) | the comment section (our B explainer, 3 likes on Instagram); runner-up credited in ep 3: @davidbr0wn51 (0 likes, "Sorry, David") |
 | 3 | A = TELL THE REF (Kessler sent off; Harbour City's door shuts for good) / B = SAY NOTHING (Harbour City double their offer to £80,000 a week; Kessler stays on) | **A: TELL THE REF.** Counted 2026-12-04 08:08 UTC (owner started the run). Tally: A 1 vote (YouTube), B 0; Instagram (new post) no comments | "A" by @melvinduplessis2764 (YouTube, 3 likes) |
 | 4 | A = PLAY INJURED (painkilling injection; risk 3 months out) / B = SIT IT OUT (ankle heals; Northgate play Kingsmoor without their match-winner) | **A: PLAY INJURED.** Counted 2026-12-05 08:46 UTC. Tally: A 2 votes (YouTube), B 0; Instagram no comments | "A leo plays" by @NathanOkumu-y9j (YouTube, 3 likes) |
-| 5 | A = TAKE THE DEAL (Voltra Boots, £50,000: a month of Northgate's wages; the gold boot goes in a drawer) / B = KEEP THE GOLD BOOT (no deal, no money) | vote opens when posted | |
+| 5 | A = TAKE THE DEAL (Voltra Boots, £50,000: a month of Northgate's wages; the gold boot goes in a drawer) / B = KEEP THE GOLD BOOT (no deal, no money) | vote open: YouTube from 2026-12-05 12:33 UTC (FiXhRXOppyM), Instagram from 12:34 UTC (DgkSjvqBLmP); count 2026-12-06 12:40 UTC | |
 
 ## Episode 1: "Money or minutes?" (published 2026-11-30)
 Script: `series/comment-fc/ep01-script.md`. Hook: "Pick wrong and Leo's career is over." Two clubs call Leo on Monday morning; Mum asks what he actually wants; he says he'll check the comments. Ends on the menu: WHAT WILL LEO DO? A MONEY (HARBOUR CITY) / B MINUTES (NORTHGATE).
@@ -74,7 +74,7 @@ Script: `series/comment-fc/ep04-script.md`. Opens (stranger-first) on THE TRUTH 
 - Instagram (media 18224805286345485): no comments.
 - Result: A PLAY INJURED. Both cuts of ep 5 credit the YouTube comment; the Instagram cut's sticker carries a "NOBODY VOTED ON IG" tab (spoken "YouTube told Leo to risk it.").
 
-## Episode 5: "Take the deal, or keep the gold boot?" (made 2026-12-05)
+## Episode 5: "Take the deal, or keep the gold boot?" (published 2026-12-05)
 Script: `series/comment-fc/ep05-script.md`. Opens (stranger-first) on PLAYING ON / A BAD ANKLE / WHAT COULD GO WRONG? with @NathanOkumu-y9j's sticker and YOU CHOSE: PLAY INJURED. 89th minute: Leo goes down; everyone looks at the ankle (head fake); nobody watched the ball, which rolls past Kingsmoor's keeper: 0-1. A man in a grey coat writes a few words (second loop). The injection wears off: three weeks out. Monday: Voltra Boots offer £50,000, Northgate's wages for a month, but the gold boot goes in a drawer. Ends on the menu: A TAKE THE DEAL / B KEEP THE BOOT.
 
 ## Open loops
