@@ -75,11 +75,11 @@ Script: `series/comment-fc/ep04-script.md`. Opens (stranger-first) on THE TRUTH 
 - Result: A PLAY INJURED. Both cuts of ep 5 credit the YouTube comment; the Instagram cut's sticker carries a "NOBODY VOTED ON IG" tab (spoken "YouTube told Leo to risk it.").
 
 ## Episode 5: "Take the deal, or keep the gold boot?" (made 2026-12-05)
-Script: `series/comment-fc/ep05-script.md`. Opens (stranger-first) on PLAYING ON / A BAD ANKLE / WHAT COULD GO WRONG? with @NathanOkumu-y9j's sticker and YOU CHOSE: PLAY INJURED. 89th minute: Leo goes down; everyone looks at the ankle (head fake); nobody watched the ball, which rolls past Kingsmoor's keeper: 0-1. A man in a grey coat writes one word (second loop). The injection wears off: three weeks out. Monday: Voltra Boots offer £50,000, Northgate's wages for a month, but the gold boot goes in a drawer. Ends on the menu: A TAKE THE DEAL / B KEEP THE BOOT.
+Script: `series/comment-fc/ep05-script.md`. Opens (stranger-first) on PLAYING ON / A BAD ANKLE / WHAT COULD GO WRONG? with @NathanOkumu-y9j's sticker and YOU CHOSE: PLAY INJURED. 89th minute: Leo goes down; everyone looks at the ankle (head fake); nobody watched the ball, which rolls past Kingsmoor's keeper: 0-1. A man in a grey coat writes a few words (second loop). The injection wears off: three weeks out. Monday: Voltra Boots offer £50,000, Northgate's wages for a month, but the gold boot goes in a drawer. Ends on the menu: A TAKE THE DEAL / B KEEP THE BOOT.
 
 ## Open loops
 Small questions opened mid-episode and not yet answered (WORKFLOW.md, "Head fake + second loop"). Add each one when it opens; mark it closed with the episode that pays it off.
 
 | Opened | Loop | Pay off by | Closed |
 |---|---|---|---|
-| ep 5 (13.3 s) | A man in a grey coat in the stand at Kingsmoor writes one word in a notebook and leaves. Who is he, and what did he write? (Planned answer: a national youth-team scout; the bible's next stake.) | ep 8 | |
+| ep 5 (13.3 s) | A man in a grey coat in the stand at Kingsmoor writes a few words (unreadable scribble) in a notebook and leaves. Who is he, and what did he write? (Planned answer: a national youth-team scout; the bible's next stake.) | ep 8 | |

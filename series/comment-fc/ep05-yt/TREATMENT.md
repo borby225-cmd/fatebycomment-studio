@@ -2,7 +2,7 @@
 
 Engine: built from `../ep04-yt/index.html` (helpers, rectangle arms `rArm`/`person`, cards, dialog); 11 new scenes. Script: `../ep05-script.md`.
 The cut is detected from the first line id (`y01` = YouTube, `i01` = Instagram); the Instagram cut (`../ep05`) uses the same engine and adds a NOBODY VOTED ON IG tab to the sticker.
-Length: 34.55 s (35 s limit). First episode with a head fake and a second loop (WORKFLOW.md section 2).
+Length: 34.58 s (35 s limit). First episode with a head fake and a second loop (WORKFLOW.md section 2).
 
 ## Structure (chosen of three)
 1. Chosen: head fake. The vote's risk (the ankle) is set up as the result, then turned (the ball goes in); the cost still arrives (three weeks out); a new money-vs-identity choice.
@@ -16,7 +16,7 @@ Length: 34.55 s (35 s limit). First episode with a head fake and a second loop (
 | s1 | 4.1 | 89th minute: Leo runs left to right with the ball; a Kingsmoor defender comes the other way | run cycles both ways, ball bouncing; on "goes" Leo falls forward (head leading, to the right), puff, shake; the ball rolls on |
 | s2 | 6.5 | everyone looks at the ankle (grey palette) | throbbing red ring; physio runs in; "?" over the players; heartbeats, crowd hushed |
 | s3 | 8.5 | the turn: Leo down in the foreground, everyone looking at him; the ball rolls up the pitch, past the keeper, into the net | ball travels the whole line; net ripple; white flash; GOAL!; keeper turns to look at the net; away end jumps, home end goes quiet; score 0-1 |
-| s4 | 13.3 | the stand: a man in a grey coat, still, among silent home fans; cut on "writes" to the notebook | pen scratches one hidden word under his hand (second loop) |
+| s4 | 13.3 | the stand: a man in a grey coat, still, among silent home fans; cut on "writes" to the notebook | pen scribbles a few unreadable words (no letters, second loop) |
 | s5 | 16.8 | the injection wears off: Leo on the bench, ankle ring grows, the syringe empties; cut to 3 MONTHS crossed out, 3 WEEKS | grey palette fades in; days fill in red |
 | s6 | 19.7 | Monday: Voltra Boots' offer on the phone | message types; £50,000 lands big with a shake |
 | s7 | 22.9 | Northgate's wages: 18 pay envelopes fill, WAGES PAID | envelopes pop in one by one |
@@ -37,5 +37,5 @@ Checked on two contact sheets of every shot and 0.3 s strips of the sticker, the
 | text | all text inside the safe zone (x <= 142, y 38-240); the dialog box doubles as subtitles; no action hidden behind it |
 | completeness | every card, prop and effect in the shot table is drawn; REDP (ring, crosses) and GOLD (boot, title, money) stay coloured in grey |
 | fixed during the check | stills first rendered at the wrong size (re-rendered); score clock overflowed its box; the defender stood on top of Leo after the fall; the physio overlapped a teammate; the goal shot's foreground (Leo, players) and the drawer shot's neon boot were behind the subtitle box (both re-laid out above it); "DECEMBER: PAID" stamp ran off screen (now "WAGES PAID"); "CLICK" sat in the right-hand UI strip (moved inside the safe zone); end-card text overflowed its window |
-| 35 s limit | YouTube 34.54 s, Instagram 34.96 s |
+| 35 s limit | YouTube 34.58 s, Instagram 35.00 s |
 | head fake / second loop | the fall at 5.4 s, the ankle beat at 6.5 s, the turn (ball in) at 12.9 s; the grey-coat man at 13.3-16.8 s, not answered |

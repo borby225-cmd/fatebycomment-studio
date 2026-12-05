@@ -1,8 +1,8 @@
 # Comment FC, Episode 5: "Take the deal, or keep the gold boot?"
 
 Previous vote (ep 4, counted 2026-12-05 08:46 UTC): **A PLAY INJURED**. YouTube: "A leo plays" by @NathanOkumu-y9j, 3 likes (plus "a, because he needs to know if he can play on it before giving up" by @gamer-bx9sp, 0 likes). Instagram: no comments.
-Hook: "Nobody should play on this ankle. You told Leo to risk it." (hookscore 100 STRONG). Humanizer 72.5 PASS. beats.py: about 34 s, loop on "nobody" and "ankle".
-Length: YouTube cut 34.55 s, Instagram cut 34.95 s (35 s limit).
+Hook: "Nobody should play on this ankle. You told Leo to risk it." (hookscore 100 STRONG). Humanizer 74.3 PASS. beats.py: about 34 s, loop on "nobody" and "ankle".
+Length: YouTube cut 34.58 s, Instagram cut 35.00 s (35 s limit).
 **Head fake (new, 2026-12-05):** 89th minute, Leo goes down and everyone looks at the ankle (the risk the vote took); the turn: nobody watched the ball, and it rolls into the net. The choice keeps its cost: when the injection wears off he is out for three weeks.
 **Second loop (new, 2026-12-05):** a man in a grey coat in the stand writes one word and leaves. Not answered in this episode; logged in STORY.md "Open loops" (pay off by ep 8).
 New choice: A TAKE THE DEAL (£50,000, a month of Northgate's wages; the gold boot goes in a drawer) / B KEEP THE GOLD BOOT (no deal, no money for the club). Both cost something.
@@ -15,7 +15,7 @@ You told Leo to risk it.
 89th minute. Leo goes down.
 Everyone looks at the ankle.
 Nobody's watching the ball as it rolls past Kingsmoor's keeper and into the net.
-In the stand, a man in a grey coat writes one word.
+In the stand, a man in a grey coat writes a few words.
 Then the injection wears off. 3 weeks out.
 Monday. A boot company offers £50,000.
 That's Northgate's wages for a month.

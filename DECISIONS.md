@@ -79,3 +79,4 @@ Newest at the bottom. Each entry: date, decision, who decided, why.
 - **Ep 5 Instagram cut keeps the YouTube hook and says "YouTube told Leo to risk it."**, with a NOBODY VOTED ON IG tab on the sticker, instead of the spoken ep 4 line "Nobody voted on Instagram": the spoken version made the cut 37 s, over the 35 s limit (ours).
 - **Ep 5's goal lands at 12.9 s**, past the 10 s payoff mark, because the head fake needs the "everyone looks at the ankle" beat first; Leo playing (the vote) is on screen from 0 s and goes down at 5.4 s. Flagged to the owner (ours).
 - **Second loop opened:** the man in the grey coat (planned payoff: a national youth-team scout, by ep 8). STORY.md "Open loops".
+- **Ep 5 notebook changed** (owner, 2026-12-05): the line is now "writes a few words" (was "one word") and the notebook shows meaningless scribbles instead of letters. Both cuts re-rendered (34.58 s / 35.00 s) and the YouTube cut re-uploaded private.
