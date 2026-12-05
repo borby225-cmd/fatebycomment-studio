@@ -25,4 +25,14 @@ command -v agent-reach >/dev/null || uv tool install https://github.com/Panniant
 sh "$REPO/.claude/skills/lemo-opuscar/scripts/setup.sh"
 sh "$REPO/.claude/skills/lemo-opuscar/scripts/setup.sh" deps voice
 
+# 5. OpenMontage (AGPL video-production toolkit), outside the repo, pinned. Not merged into .claude/skills.
+OM_REV=ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745
+if [ ! -d "$HOME/openmontage/.git" ]; then
+  git clone -q https://github.com/openmontageinc/openmontage "$HOME/openmontage"
+fi
+git -C "$HOME/openmontage" fetch -q origin "$OM_REV" 2>/dev/null || true
+git -C "$HOME/openmontage" checkout -q --detach "$OM_REV"
+[ -x "$HOME/openmontage/.venv/bin/python" ] || python3 -m venv "$HOME/openmontage/.venv"
+"$HOME/openmontage/.venv/bin/pip" install -q -r "$HOME/openmontage/requirements.txt"
+
 echo "bootstrap done"

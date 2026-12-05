@@ -8,12 +8,14 @@ How every job in this project is done. Verified methods only; if one changes, up
 - **agent-reach** CLI (`uv tool install`), the skill is in `.claude/skills/agent-reach`.
 - **lemo-opuscar** library at `~/lemo-opuscar` (`$LIB`) with the core and voice packages (Kokoro TTS, faster-whisper).
 - copies `channel/voice.md` to `~/.claude/instagram/voice.md` (read by the ig-* skills).
+- **OpenMontage** at `~/openmontage` (pinned commit ba0f204, AGPL-3.0, Python venv at `~/openmontage/.venv`). A full agentic video pipeline (stock-footage montage, Remotion composer, ink-theater mocap puppets, many paid AI providers). Kept outside the repo and NOT added to `.claude/skills` (141 skills with broad triggers, and its own CLAUDE.md that tries to take over the session). Use it by reading `~/openmontage/AGENT_GUIDE.md` for a specific job; its paid providers need keys we don't have, so only the free/local tools work. Never run its publish steps (our approval rule).
+- The **animate** skill (cth9191/animate, MIT, commit 7e5eb56) is in `.claude/skills/animate`: procedural canvas animation with a `pixel` style, story/look/storyboard check-ins and measured review (`tools/review.mjs`). Needs Node, Playwright (pre-installed) and ffmpeg. Pieces go in `pieces/<name>/`.
 
 ## 1. Research (start of every content cycle): `/ig-viral`
 - Rank by **outlier multiple** = views / that account's median. 2x+ is a hit, 5x+ is what we reference.
 - **YouTube** (works from the cloud): `~/.local/share/uv/tools/agent-reach/bin/yt-dlp --flat-playlist -J "ytsearch30:<query>"` and `.../channel/<UC id>/shorts` for view counts. Full video pages and auto-captions are bot-checked from this machine, so hooks come from titles.
-- **Instagram**: not reachable from the cloud. The skill forbids scraping services for research. Do it from a session on the owner's computer (signed in), or from owner screenshots of Reels tabs.
-- Write a dated note in `research/`, the raw TSV, and run `python3 ~/.claude/skills/ig-viral/swipe.py <tsv> --out research/swipe-<date>.md`.
+- **Instagram**: not reachable from the cloud (profiles and video redirect to login). `agent-reach read <reel url>` returns a reel's caption and top comments through the Jina reader (r.jina.ai, a third-party service), but not the video; profiles return the login page. The skill forbids scraping services for research. Do it from a session on the owner's computer (signed in), or from owner screenshots of Reels tabs.
+- Write a dated note in `research/`, the raw TSV, and run `python3 .claude/skills/ig-viral/swipe.py <tsv> --out research/swipe-<date>.md`.
 
 ## 2. Script: `/ig-reel` then `/ig-human`
 - **Stranger-first opening (yt-audit, 2026-12-03):** the first frame shows Leo and this episode's situation with one big readable line stating the premise and the question; the commenter credit appears at ~1.5-4 s as a smaller sticker over the action, never as the opening frame. YouTube titles: premise first, under ~55 characters, episode number last and short ("(Ep 4)"), no " | Comment FC Ep N" suffix.
@@ -26,9 +28,9 @@ How every job in this project is done. Verified methods only; if one changes, up
   - re-cut and repost any episode that beats the channel median by 2x+ about a month later; never publish a weak episode to keep a schedule.
 - Read `channel/voice.md` and `STORY.md` first. Continue the canon; never undo a choice.
 - **35 seconds or less (owner, 2026-12-04, from research/2026-12-04-audit.md):** viewers watched ~11-15 s of every episode while episodes grew from 45 s to 59 s. The previous vote's payoff lands inside the first 10 s; one beat per scene; no recap beyond one line; the new choice still closes the episode. Check with `beats.py --target 33`; anything over 35 s is cut before production.
-- Three hooks, score with `python3 ~/.claude/skills/ig-reel/hookscore.py hooks.txt`; the winner must be **70+** (ep 1: 83).
+- Three hooks, score with `python3 .claude/skills/ig-reel/hookscore.py hooks.txt`; the winner must be **70+** (ep 1: 83).
 - Time with `beats.py script.txt --target <s>`: hook under 3 s, no beat over 4 s without a visual change, last line echoes a hook word (the loop).
-- `python3 ~/.claude/skills/ig-human/detect.py script.txt` must PASS (ep 1: 81.1). No em dashes.
+- `python3 .claude/skills/ig-human/detect.py script.txt` must PASS (ep 1: 81.1). No em dashes.
 - End on a binary choice spoken once ("A or B?"), then the "most liked comment decides" line.
 - Show the owner the script for approval unless the run is the scheduled post-vote production (then it goes with the private review upload).
 - Save as `series/comment-fc/epNN-script.md` (voiceover + on-screen cards with times).

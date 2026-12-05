@@ -16,7 +16,7 @@ This file and the four below are the project's memory. A new session must be abl
 **Update protocol:** after significant progress, update the right file(s) in the same commit as the work, then push to `main`. Never store API keys, passwords, tokens or client secrets anywhere in this repo (account and video IDs are fine).
 
 ## Resume checklist (fresh session)
-1. Run `sh scripts/bootstrap.sh` from the repo root (installs ffmpeg 7, the agent-reach CLI, the lemo-opuscar library at `~/lemo-opuscar` with core + voice packages, and copies `channel/voice.md` to `~/.claude/instagram/voice.md`).
+1. Run `sh scripts/bootstrap.sh` from the repo root (installs ffmpeg 7, the agent-reach CLI, the lemo-opuscar library at `~/lemo-opuscar` with core + voice packages, OpenMontage at `~/openmontage`, and copies `channel/voice.md` to `~/.claude/instagram/voice.md`).
 2. Read `PROGRESS.md` ("Next" and "Open problems"), then `STORY.md`, then the part of `WORKFLOW.md` you need.
 3. Check the Composio connections (YouTube, Instagram, GitHub) are active: `COMPOSIO_MANAGE_CONNECTIONS` with action `list`.
 4. If a scheduled task is due or has fired, `PROGRESS.md` says what it does.
@@ -38,5 +38,5 @@ This file and the four below are the project's memory. A new session must be abl
 - `research/`: `/ig-viral` research passes (YouTube and Instagram), raw captures and the swipe file.
 - `series/comment-fc/epNN/`: one folder per episode (script, treatment, engine `index.html`, voice, mix, build.sh, final mp4, CREDITS, subtitles). `series/comment-fc/epNN-script.md`: approved scripts.
 - `renders/`: final videos, pulled from GitHub by the uploader.
-- `.claude/skills/`: ig-* (MIT, Jakeschincariol/instagram-agent-skill), yt-* (MIT, Jakeschincariol/youtube-agent-skill), lemo-opuscar, agent-reach, skill-inspector.
+- `.claude/skills/`: ig-* (MIT, Jakeschincariol/instagram-agent-skill), yt-* (MIT, Jakeschincariol/youtube-agent-skill), lemo-opuscar, agent-reach, skill-inspector, animate (MIT, cth9191/animate). OpenMontage lives outside the repo at `~/openmontage` (installed by bootstrap).
 - `scripts/bootstrap.sh`: one-command setup for a fresh session.

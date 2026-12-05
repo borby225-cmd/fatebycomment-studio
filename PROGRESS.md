@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-05.
 
 ## Status in one paragraph
 Comment FC episode 1 ("Money or minutes?") is published on YouTube and Instagram. The audience vote closes 2026-12-01 11:09 UTC. A scheduled task fires at 11:15 UTC that day to count the vote, credit the top commenter, and produce episode 2 (uploaded PRIVATE for the owner's review). TikTok is not connected yet.
@@ -61,10 +61,13 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - 2026-12-01: ep 1 vote counted (B MINUTES); test video deleted; ep 2 scripted (hook 100, humanizer 78), produced to the new standard (46.5 s), approved and published on both platforms with explainer comments.
 - 2026-12-02: ep 2 vote counted on Instagram (A LEFT FOOT, @davidbr0wn51); YouTube comments blocked by quota; ep 3 made for A, then remade for B RIGHT FOOT after the owner's ruling (hook 80.8, humanizer 75.9, 54 s, logic check passed), uploaded PRIVATE.
 
+- 2026-12-05: bootstrap run; WORKFLOW script paths fixed (`.claude/skills/...`); installed the animate skill and OpenMontage (`~/openmontage`); owner's two Instagram links could not be watched from the cloud (research/2026-12-05-owner-links.md).
+
 ## Next
 1. 2026-12-05 08:45 UTC: ep 4 vote count + ep 5 production (scheduled, `trig_012eXJC6ve12fcVaB2PvrQ7H`).
 3. Compare comment rates with the research benchmark (about 1 comment per 600-2,400 views).
 4. Grow the Instagram research sample to 6+ accounts.
+5. Watch @segmentzerostories and reel Dgh0T2_KxNa from Fuji (or owner screenshots); owner to decide on the story-loop ideas and on the Jina route.
 
 ## Covers
 `covers/epNN.jpg` (EP N band, `scripts/cover.py`). YouTube thumbnails set for eps 1-4 on 2026-12-04. Instagram: owner to change the covers of the 4 posted reels in the app (Edit > Edit cover > add from camera roll).
