@@ -52,7 +52,7 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 - `trig_017ku9CKKMX8LojVfdNwKUQ1` (ep 3 retitle) and `trig_01TdvhW3PyF52RVAtZpNM8TZ` (ep 3 vote + ep 4): DISABLED 2026-12-04 08:07 UTC; the owner started the run by hand and both jobs are done.
 
 - `trig_012eXJC6ve12fcVaB2PvrQ7H`: DISABLED 2026-12-05 04:22 UTC (moved to the new studio session).
-- `trig_01R8bQKXvrDZoWQvxedsvtWv` (fires into session_017fmWNmEEbEQPAyCuL9KvVs), once at **2026-12-05 08:45 UTC**: same job, prompt now names the head fake + second loop; count the ep 4 vote (YouTube fP-ZNd5eaEs, Instagram 18224805286345485), produce ep 5, YouTube PRIVATE, Instagram cut not posted, report.
+- `trig_01R8bQKXvrDZoWQvxedsvtWv` (fires into the "Claude code chat skills" session, session_017fmWNmEEbEQPAyCuL9KvVs), once at **2026-12-05 08:45 UTC**: same job, prompt now names the head fake + second loop; count the ep 4 vote (YouTube fP-ZNd5eaEs, Instagram 18224805286345485), produce ep 5, YouTube PRIVATE, Instagram cut not posted, report.
 
 ## Done
 - 2026-11-30: repo set up (skills, bootstrap, voice profile from 3 reference reels); Composio connections; upload and delivery route verified end to end.
