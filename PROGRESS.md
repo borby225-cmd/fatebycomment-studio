@@ -73,6 +73,13 @@ Ep 2 (for reference): vote closed 2026-12-02 16:35 UTC. Explainer comments poste
 ## Covers
 `covers/epNN.jpg` (EP N band, `scripts/cover.py`). YouTube thumbnails set for eps 1-4 on 2026-12-04. Instagram: owner to change the covers of the 4 posted reels in the app (Edit > Edit cover > add from camera roll).
 
+## Owner to-dos (by hand, in the apps)
+- Instagram: change the covers of the 4 posted reels to `covers/ep01.jpg`, `ep02.jpg`, `ep03.jpg`, `ep04.jpg` (Edit > Edit cover > add from camera roll).
+- Instagram: pin Ep 1 to the grid; make the bio say what the account is (audit 2026-12-04).
+
+## Measure next
+Ep 4 (stranger-first opening, 56-58 s) vs ep 5 (35 s limit): Instagram skip rate and avg watch %, YouTube avg view %. Baseline in `research/2026-12-04-audit.md`.
+
 ## Open problems
 - **YouTube quota:** the Composio-managed YouTube app shares a daily quota. It blocked deleting the test video twice on 2026-11-30 (deleted on 2026-12-01); uploads could fail the same way on a busy day. Fix: the owner creates their own Google Cloud project (YouTube Data API v3 + OAuth client) and enters it as a custom auth config in Composio. Pending the owner.
 - **TikTok:** Composio has no managed TikTok auth; the owner's own TikTok developer app lacks the scopes. Needs the Content Posting API product with Direct Post, scopes `video.upload`, `video.publish`, `user.info.basic`. Unaudited apps can only post privately. Until then, deliver a TikTok-ready file for manual upload.

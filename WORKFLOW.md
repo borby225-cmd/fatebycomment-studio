@@ -99,3 +99,12 @@ Run from `$LIB=~/lemo-opuscar`, project folder `P=series/comment-fc/epNN` (absol
 
 ## 6. Scheduling
 - Use `create_trigger` with `run_once_at` (UTC) to fire into the session, for vote counts. Write the prompt so it works from a fresh container: point it at `CLAUDE.md`'s resume checklist.
+
+## 7. Verified tricks and fixes (from the ep 4 run, 2026-12-04)
+- **Engine reuse:** `series/comment-fc/ep04-yt/index.html` is self-contained (helpers, `rArm`/`person`, `kess()`, `sticker()` for long handles, `pitch()`, `ring()`, `clinic()`, 16 scenes `s0`-`s15` dispatched from table `SC`, cuts in `CUTS`). It picks the cut from the first line id (`y01` YouTube, `i01` Instagram). Copy the folder, replace scenes and `T`.
+- **Timeline:** `tl.py` in the episode folder builds `timeline.json/js` from `voice/dur.json` + `voice/words.json` (per-line gaps in `GAP`). `voice/words.json` is written by `asr_check.py`, not by `tts.py`.
+- **Instagram cut reusing YouTube voices:** copy `n*.wav`, copy `y02.wav` to `i03.wav` if the text is the same, TTS only the new lines into a scratch folder, merge `dur.json`, then run `asr_check.py` on the full list (it rewrites `words.json`).
+- **Subtitles:** cues from `timeline.json` using each line's `sub` field (sentence case), then `core/render/srt.py cues.json subtitles_en.srt`.
+- **Kokoro mishearings fixed:** "Leo points at" was heard as "Poyntz" (now "points straight at"); "Play hurt" was heard as "Play heard" (now "Play injured"); "Most liked comment decides" was heard as "Most like" at sentence start (now "The most liked comment decides"). "Harbour" is heard as "Harbor" and "Kingsmoor" as "Kingsmore": use the `asr` field.
+- **Never `rm -rf` the shell's current directory** (the safety check blocks it); `stills/` is in each episode's `.gitignore`.
+- **Insights in one call:** Instagram `INSTAGRAM_GET_IG_USER_MEDIA` with fields `id,permalink,timestamp,like_count,comments_count,insights.metric(views,reach,saved,shares,total_interactions,ig_reels_avg_watch_time,reels_skip_rate)`; account level `INSTAGRAM_GET_USER_INSIGHTS` (`metric_type: total_value`, unix `since`/`until`). YouTube `YOUTUBE_QUERY_ANALYTICS` (`ids: channel==MINE`, dimensions `video`, or `elapsedVideoTimeRatio` with `filters: video==ID` for retention; Analytics lags ~2 days).
